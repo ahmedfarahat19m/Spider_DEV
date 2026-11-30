@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPIDER_DEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&family=Rubik:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#E23B4E;--bg:#14111F;--ink:#F2EDE4;--mut:#9A95B0;
+--card:color-mix(in srgb,var(--bg) 88%,#fff 12%);--line:color-mix(in srgb,var(--bg) 75%,#fff 25%)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg) center/cover fixed;color:var(--ink);line-height:1.8;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:980px;margin:auto;padding:0 18px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-block:10px}
+.logo{font-family:Rubik,sans-serif;font-weight:800;margin-inline-end:auto;color:var(--accent);white-space:nowrap}
+nav a.l{padding:4px 14px;border-radius:8px;text-decoration:none;color:var(--mut);white-space:nowrap}
+nav a.l.on{color:var(--ink);background:var(--card)}
+h1,h2,h3{line-height:1.3}
+.hero{position:relative;padding:90px 0 60px;overflow:hidden}
+.thread{position:absolute;top:0;inset-inline-start:40px;width:2px;background:var(--mut);height:0;animation:drop 1.4s ease-out forwards}
+.thread::after{content:"🕷";position:absolute;bottom:-26px;inset-inline-start:-11px;font-size:22px}
+@keyframes drop{to{height:70px}}
+.hero h1{font-family:Rubik,Tajawal,sans-serif;font-size:clamp(34px,8vw,64px);font-weight:800;max-width:14ch}
+.hero p{max-width:55ch;color:var(--mut);margin:16px 0 26px;font-size:18px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;background:var(--accent);color:#fff;padding:10px 24px;border-radius:10px;text-decoration:none}
+.btn.g{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.btn.s{padding:4px 14px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding:28px 0}
+section>h2{font-size:26px;margin-bottom:14px}
+.stats{display:flex;gap:30px;flex-wrap:wrap}
+.stats div{border-inline-start:3px solid var(--accent);padding-inline-start:12px}
+.stats b{display:block;font-size:30px;font-family:Rubik,sans-serif}
+.stats span{color:var(--mut);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.ann{border-inline-start:4px solid var(--accent)}
+.ann small,.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.tag{display:inline-block;font-size:13px;padding:0 10px;border-radius:99px;border:1px solid var(--line);margin-inline-end:6px}
+.tag.ok{border-color:#3fbf7f;color:#3fbf7f}.tag.wip{border-color:#e0a93b;color:#e0a93b}
+.ul{list-style:none;padding:0}.ul li{padding:8px 0;border-bottom:1px dashed var(--line)}
+label{display:block;margin:10px 0 4px;color:var(--mut);font-size:14px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+textarea{min-height:90px;resize:vertical}
+.msg{padding:8px 12px;border-radius:10px;margin:6px 0;max-width:85%}
+.msg.admin{background:color-mix(in srgb,var(--accent) 25%,var(--bg));margin-inline-start:auto}
+.msg.user{background:var(--card)}
+.msg small{display:block;color:var(--mut);font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 14px}
+.tabs button.on{background:var(--accent);border-color:var(--accent)}
+.toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:fit-content;background:var(--ink);color:#111;padding:8px 20px;border-radius:99px;z-index:9}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--mut);font-size:14px}
+.maint{min-height:80vh;display:grid;place-content:center;text-align:center;gap:12px}
+@media (prefers-reduced-motion:reduce){.thread{animation:none;height:70px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+const ADMIN_USER="spider", ADMIN_PASS="1234567891011";
+const STATUSES=["جديد","قيد التنفيذ","مكتمل","مرفوض"];
+const TYPES=["ماب","GUI","سكربت","نظام"];
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const defCfg={
+  welcome:"أهلاً بك في عالم SPIDER_DEV",
+  intro:"مبرمج ومطوّر ألعاب Roblox. أصمّم الخرائط والواجهات وأبرمج الأنظمة داخل Roblox Studio، وأطوّر مشروعك أو أعدّل عليه.",
+  cta:"طلب خدمة",
+  tiktok:"spider.and.roblox.1",
+  accent:"#E23B4E", bg:"#14111F", bgImg:"",
+  updates:["إطلاق الموقع الجديد","فتح استقبال طلبات الخدمات"],
+  services:[
+    {t:"تصميم خرائط Roblox",d:"خرائط كاملة بتفاصيل وأجواء تناسب فكرة لعبتك."},
+    {t:"تصميم واجهات GUI",d:"واجهات واضحة وسهلة الاستخدام للقوائم والمتاجر والـ HUD."},
+    {t:"برمجة أنظمة داخل Roblox Studio",d:"أنظمة مثل المتاجر والحفظ والأحداث والصلاحيات."},
+    {t:"تطوير وتعديل المشاريع",d:"إصلاح الأخطاء وإضافة ميزات لمشروعك الحالي."}
+  ],
+  announcements:[], maintenance:{on:false,msg:"الموقع تحت الصيانة، نرجع لكم قريباً."}
+};
+let cfg=Object.assign({},defCfg,store.get("sp_cfg",{}));
+let projects=store.get("sp_projects",[
+  {name:"Hackers Event",desc:"ماب حدث الهاكرز مع شاشة تحميل وضيوف ونهاية خاصة.",type:"ماب",link:"",status:"قيد التطوير"}
+]);
+let orders=store.get("sp_orders",[]);
+let stats=store.get("sp_stats",{visits:0});
+if(!sessionStorage.getItem("sp_v")){stats.visits++;store.set("sp_stats",stats);sessionStorage.setItem("sp_v","1")}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>new Date(t).toLocaleString("ar");
+const isAdmin=()=>sessionStorage.getItem("sp_admin")==="1";
+const save=()=>{store.set("sp_cfg",cfg);store.set("sp_projects",projects);store.set("sp_orders",orders)};
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function theme(){
+  document.documentElement.style.setProperty("--accent",cfg.accent);
+  document.documentElement.style.setProperty("--bg",cfg.bg);
+  document.body.style.backgroundImage=cfg.bgImg?`linear-gradient(color-mix(in srgb,${cfg.bg} 80%,transparent),color-mix(in srgb,${cfg.bg} 80%,transparent)),url("${cfg.bgImg.replace(/"/g,"")}")`:"none";
+}
+
+/* ---------- pages ---------- */
+function home(){
+  const anns=cfg.announcements.slice().reverse().map(a=>`<div class="box ann"><small>${fmt(a.t)}</small><div>${esc(a.text)}</div></div>`).join("");
+  return `<div class="hero"><div class="thread"></div>
+    <h1>${esc(cfg.welcome)}</h1><p>${esc(cfg.intro)}</p>
+    <a class="btn" href="#contact">${esc(cfg.cta)}</a>
+    <a class="btn g" href="#projects">شاهد الأعمال</a></div>
+  ${anns?`<section><h2>إعلانات</h2>${anns}</section>`:""}
+  <section><h2>آخر التحديثات</h2><div class="box"><ul class="ul">${cfg.updates.map(u=>`<li>${esc(u)}</li>`).join("")||'<li class="mut">لا توجد تحديثات بعد.</li>'}</ul></div></section>
+  <section><h2>إحصائيات الموقع</h2><div class="stats">
+    <div><b>${stats.visits}</b><span>زيارة</span></div>
+    <div><b>${orders.length}</b><span>طلب</span></div>
+    <div><b>${projects.length}</b><span>مشروع</span></div>
+    <div><b>${projects.filter(p=>p.status==="مكتمل").length}</b><span>مشروع مكتمل</span></div></div></section>`;
+}
+function projectsPage(){
+  return `<section><h2>الأعمال</h2><div class="grid">${projects.map(p=>`
+    <div class="box"><h3>${esc(p.name)}</h3>
+    <p class="mut">${esc(p.desc)}</p>
+    <p><span class="tag">${esc(p.type)}</span><span class="tag ${p.status==="مكتمل"?"ok":"wip"}">${esc(p.status)}</span></p>
+    ${p.link?`<p><a class="btn s" href="${esc(p.link)}" target="_blank" rel="noopener">جرّب المشروع</a></p>`:'<p class="mut">رابط التجربة غير متوفر بعد.</p>'}</div>`).join("")||'<p class="mut">لا توجد مشاريع بعد.</p>'}</div></section>`;
+}
+function servicesPage(){
+  return `<section><h2>الخدمات</h2><div class="grid">${cfg.services.map(s=>`<div class="box"><h3>${esc(s.t)}</h3><p class="mut">${esc(s.d)}</p></div>`).join("")}</div>
+  <a class="btn" href="#contact">${esc(cfg.cta)}</a></section>`;
+}
+function thread(o){
+  return o.messages.map(m=>`<div class="msg ${m.from}"><small>${m.from==="admin"?"SPIDER ADMIN":esc(o.name)} • ${fmt(m.t)}</small>${esc(m.text)}</div>`).join("");
+}
+function contactPage(){
+  return `<section><h2>طلب جديد</h2><div class="box">
+    <label>الاسم</label><input id="o_name">
+    <label>طريقة التواصل (يوزر Roblox أو تيك توك)</label><input id="o_contact">
+    <label>الخدمة</label><select id="o_service">${cfg.services.map(s=>`<option>${esc(s.t)}</option>`).join("")}</select>
+    <label>تفاصيل الطلب</label><textarea id="o_details"></textarea>
+    <p><button class="btn" onclick="newOrder()">إرسال الطلب</button></p></div></section>
+  <section><h2>متابعة طلب</h2><div class="box">
+    <label>رقم الطلب</label><div class="row"><input id="t_code" style="flex:1;min-width:160px" placeholder="SP-XXXXXX" value="${esc(sessionStorage.getItem("sp_last")||"")}">
+    <button class="btn g" onclick="track()">عرض الطلب</button></div><div id="tracked"></div></div></section>`;
+}
+function newOrder(){
+  const name=$("#o_name").value.trim(),contact=$("#o_contact").value.trim(),details=$("#o_details").value.trim();
+  if(!name||!contact||!details)return toast("عبّي الاسم والتواصل والتفاصيل");
+  const id="SP-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  orders.push({id,name,contact,service:$("#o_service").value,status:"جديد",created:Date.now(),messages:[{from:"user",text:details,t:Date.now()}]});
+  save();sessionStorage.setItem("sp_last",id);toast("تم الإرسال. رقم طلبك: "+id);route();
+  setTimeout(track,50);
+}
+function track(){
+  const code=($("#t_code").value||"").trim().toUpperCase(),o=orders.find(x=>x.id===code),el=$("#tracked");
+  if(!o){el.innerHTML='<p class="mut">ما لقينا طلب بهذا الرقم. تأكد من الرقم وحاول مرة ثانية.</p>';return}
+  sessionStorage.setItem("sp_last",o.id);
+  el.innerHTML=`<hr style="border-color:var(--line);margin:14px 0"><p><b>${esc(o.service)}</b> <span class="tag wip">${esc(o.status)}</span></p>
+   ${thread(o)}<label>رسالة إضافية على نفس الطلب</label><textarea id="t_msg"></textarea>
+   <p><button class="btn" onclick="userMsg('${o.id}')">إرسال الرسالة</button></p>`;
+}
+function userMsg(id){
+  const o=orders.find(x=>x.id===id),t=$("#t_msg").value.trim();if(!o||!t)return;
+  o.messages.push({from:"user",text:t,t:Date.now()});save();toast("تم إرسال الرسالة");track();
+}
+
+/* ---------- admin ---------- */
+let tab="orders";
+function adminPage(){
+  if(!isAdmin())return `<section><h2>دخول SPIDER ADMIN</h2><div class="box" style="max-width:380px">
+    <label>اسم المستخدم</label><input id="a_u" autocomplete="username">
+    <label>كلمة المرور</label><input id="a_p" type="password" autocomplete="current-password">
+    <p><button class="btn" onclick="login()">دخول</button></p></div></section>`;
+  const T={orders:"الطلبات",stats:"الإحصائيات",design:"التصميم",pages:"الصفحات",ann:"صندوق الإعلانات",maint:"وضع الصيانة"};
+  return `<section><div class="row" style="justify-content:space-between"><h2>لوحة تحكم SPIDER ADMIN</h2><button class="btn g s" onclick="logout()">خروج</button></div>
+  <div class="tabs">${Object.keys(T).map(k=>`<button class="${tab===k?"on":""}" onclick="tab='${k}';route()">${T[k]}</button>`).join("")}</div>
+  ${adminTab()}</section>`;
+}
+function login(){
+  if($("#a_u").value.trim()===ADMIN_USER&&$("#a_p").value===ADMIN_PASS){sessionStorage.setItem("sp_admin","1");route()}
+  else toast("اسم المستخدم أو كلمة المرور غير صحيحة");
+}
+function logout(){sessionStorage.removeItem("sp_admin");location.hash="#home"}
+function adminTab(){
+  if(tab==="orders")return orders.slice().reverse().map(o=>`<div class="box">
+    <div class="row" style="justify-content:space-between"><b>${esc(o.id)} • ${esc(o.name)}</b><span class="mut">${fmt(o.created)}</span></div>
+    <p class="mut">${esc(o.service)} — تواصل: ${esc(o.contact)}</p>${thread(o)}
+    <label>الرد</label><textarea id="r_${o.id}" style="min-height:60px"></textarea>
+    <div class="row"><button class="btn s" onclick="reply('${o.id}')">إرسال الرد</button>
+    <select style="width:auto" onchange="setStatus('${o.id}',this.value)">${STATUSES.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select>
+    <button class="btn g s" onclick="delOrder('${o.id}')">حذف</button></div></div>`).join("")||'<p class="mut">لا توجد طلبات بعد.</p>';
+  if(tab==="stats")return `<div class="stats"><div><b>${stats.visits}</b><span>الزيارات</span></div><div><b>${orders.length}</b><span>الطلبات</span></div>
+    ${STATUSES.map(s=>`<div><b>${orders.filter(o=>o.status===s).length}</b><span>${s}</span></div>`).join("")}</div>`;
+  if(tab==="design")return `<div class="box"><label>لون التمييز</label><input type="color" id="d_acc" value="${cfg.accent}">
+    <label>لون الخلفية (يفضّل لون غامق)</label><input type="color" id="d_bg" value="${cfg.bg}">
+    <label>رابط صورة الخلفية (اختياري)</label><input id="d_img" value="${esc(cfg.bgImg)}" placeholder="https://...">
+    <p><button class="btn" onclick="saveDesign()">حفظ التصميم</button> <button class="btn g" onclick="resetDesign()">استرجاع الافتراضي</button></p></div>`;
+  if(tab==="pages")return `<div class="box"><h3>نصوص الرئيسية</h3>
+    <label>عبارة الترحيب</label><input id="p_w" value="${esc(cfg.welcome)}">
+    <label>التعريف بالموقع</label><textarea id="p_i">${esc(cfg.intro)}</textarea>
+    <label>نص زر طلب الخدمة</label><input id="p_c" value="${esc(cfg.cta)}">
+    <label>حساب تيك توك (بدون @)</label><input id="p_t" value="${esc(cfg.tiktok)}">
+    <label>آخر التحديثات (سطر لكل تحديث)</label><textarea id="p_u">${esc(cfg.updates.join("\n"))}</textarea>
+    <label>الخدمات (سطر لكل خدمة: العنوان | الوصف)</label><textarea id="p_s">${esc(cfg.services.map(s=>s.t+" | "+s.d).join("\n"))}</textarea>
+    <p><button class="btn" onclick="savePages()">حفظ النصوص</button></p></div>
+    <div class="box"><h3>إضافة مشروع</h3>
+    <label>اسم المشروع</label><input id="n_name"><label>الوصف</label><textarea id="n_desc"></textarea>
+    <label>النوع</label><select id="n_type">${TYPES.map(t=>`<option>${t}</option>`).join("")}</select>
+    <label>رابط التجربة</label><input id="n_link" placeholder="https://www.roblox.com/games/...">
+    <label>الحالة</label><select id="n_status"><option>مكتمل</option><option>قيد التطوير</option></select>
+    <p><button class="btn" onclick="addProject()">إضافة</button></p></div>
+    ${projects.map((p,i)=>`<div class="box row" style="justify-content:space-between"><span><b>${esc(p.name)}</b> <span class="tag">${esc(p.type)}</span><span class="tag">${esc(p.status)}</span></span>
+    <span><button class="btn g s" onclick="toggleProject(${i})">تبديل الحالة</button> <button class="btn g s" onclick="delProject(${i})">حذف</button></span></div>`).join("")}`;
+  if(tab==="ann")return `<div class="box"><label>نص الإعلان (يظهر في الرئيسية)</label><textarea id="an_t"></textarea>
+    <p><button class="btn" onclick="addAnn()">نشر الإعلان</button></p></div>
+    ${cfg.announcements.map((a,i)=>`<div class="box ann row" style="justify-content:space-between"><span>${esc(a.text)}</span><button class="btn g s" onclick="delAnn(${i})">حذف</button></div>`).join("")}`;
+  if(tab==="maint")return `<div class="box"><label><input type="checkbox" id="m_on" style="width:auto" ${cfg.maintenance.on?"checked":""}> تفعيل وضع الصيانة (يقفل الموقع للزوار)</label>
+    <label>رسالة الصيانة</label><textarea id="m_msg">${esc(cfg.maintenance.msg)}</textarea>
+    <p><button class="btn" onclick="saveMaint()">حفظ</button></p><p class="mut">صفحة الأدمن تبقى مفتوحة لك عبر الرابط #admin</p></div>`;
+}
+function reply(id){const o=orders.find(x=>x.id===id),t=$("#r_"+id).value.trim();if(!t)return;o.messages.push({from:"admin",text:t,t:Date.now()});if(o.status==="جديد")o.status="قيد التنفيذ";save();toast("تم إرسال الرد");route()}
+function setStatus(id,s){orders.find(x=>x.id===id).status=s;save();toast("تم تحديث الحالة")}
+function delOrder(id){if(confirm("حذف الطلب نهائياً؟")){orders=orders.filter(x=>x.id!==id);save();route()}}
+function saveDesign(){cfg.accent=$("#d_acc").value;cfg.bg=$("#d_bg").value;cfg.bgImg=$("#d_img").value.trim();save();theme();toast("تم حفظ التصميم")}
+function resetDesign(){cfg.accent=defCfg.accent;cfg.bg=defCfg.bg;cfg.bgImg="";save();theme();route()}
+function savePages(){
+  cfg.welcome=$("#p_w").value;cfg.intro=$("#p_i").value;cfg.cta=$("#p_c").value;cfg.tiktok=$("#p_t").value.replace("@","").trim();
+  cfg.updates=$("#p_u").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  cfg.services=$("#p_s").value.split("\n").map(s=>s.trim()).filter(Boolean).map(l=>{const [t,...d]=l.split("|");return{t:t.trim(),d:d.join("|").trim()}});
+  save();toast("تم حفظ النصوص");route();
+}
+function addProject(){
+  const name=$("#n_name").value.trim();if(!name)return toast("اكتب اسم المشروع");
+  projects.push({name,desc:$("#n_desc").value.trim(),type:$("#n_type").value,link:$("#n_link").value.trim(),status:$("#n_status").value});
+  save();toast("تمت الإضافة");route();
+}
+function toggleProject(i){projects[i].status=projects[i].status==="مكتمل"?"قيد التطوير":"مكتمل";save();route()}
+function delProject(i){if(confirm("حذف المشروع؟")){projects.splice(i,1);save();route()}}
+function addAnn(){const t=$("#an_t").value.trim();if(!t)return;cfg.announcements.push({text:t,t:Date.now()});save();toast("تم النشر");route()}
+function delAnn(i){cfg.announcements.splice(i,1);save();route()}
+function saveMaint(){cfg.maintenance={on:$("#m_on").checked,msg:$("#m_msg").value};save();toast("تم الحفظ")}
+
+/* ---------- router ---------- */
+const PAGES={home:["الرئيسية",home],projects:["الأعمال",projectsPage],services:["الخدمات",servicesPage],contact:["التواصل",contactPage],admin:["الأدمن",adminPage]};
+function route(){
+  const p=(location.hash.slice(1)||"home");const key=PAGES[p]?p:"home";
+  theme();
+  $("#nav").innerHTML=`<span class="logo">SPIDER_DEV</span>`+Object.keys(PAGES).filter(k=>k!=="admin"||isAdmin()||key==="admin").map(k=>`<a class="l ${k===key?"on":""}" href="#${k}">${PAGES[k][0]}</a>`).join("");
+  $("#foot").innerHTML=`SPIDER_DEV • تيك توك: <a href="https://www.tiktok.com/@${esc(cfg.tiktok)}" target="_blank" rel="noopener">@${esc(cfg.tiktok)}</a> • <a href="#admin">SPIDER ADMIN</a>`;
+  if(cfg.maintenance.on&&key!=="admin"&&!isAdmin()){
+    $("#app").innerHTML=`<div class="maint"><h1>🛠 تحت الصيانة</h1><p class="mut">${esc(cfg.maintenance.msg)}</p></div>`;return;
+  }
+  $("#app").innerHTML=PAGES[key][1]();
+  if(key==="contact"&&sessionStorage.getItem("sp_last"))track();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
