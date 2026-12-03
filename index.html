@@ -197,28 +197,30 @@ $("#app").innerHTML=PG[k][1]();
 if(k=="contact"&&sessionStorage.l)track()}
 addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
 
-/* ---------- التشغيل ---------- */
-if(FB.apiKey.startsWith("PUT")){
-$("#app").innerHTML='<div class="bx"><h2>باقي خطوة واحدة</h2><p>الصق إعدادات Firebase في أول السكربت (const FB) عشان تظهر تغييرات الأدمن للجميع.</p></div>';
-}else{
-firebase.initializeApp(FB);db=firebase.firestore();auth=firebase.auth();
-db.doc("config/site").onSnapshot(s=>{C={...D,...(s.exists?s.data():{})};soft()},err);
-db.collection("projects").orderBy("ts").onSnapshot(s=>{
-P=s.docs.map(d=>({id:d.id,...d.data()}));
-projectCount=P.length;
-statsReady=true;
-saveStatsCache();
-soft()
-},err);
-db.doc("stats/site").onSnapshot(s=>{
-const d=s.exists?s.data():{};
-V=Number(d.visits)||0;
-completedCount=Number(d.completed)||0;
-statsReady=true;
-saveStatsCache();
-soft();
-},()=>{statsReady=true;saveStatsCache();soft()});
+/* ---------- التشغيل الآمن ---------- */
+// اعرض الموقع فوراً قبل محاولة الاتصال بـ Firebase
+route();
 
-if(!sessionStorage.v){
-sessionStorage.v=1;
-db.doc("stats/site").set({visits:firebase.firestore.FieldValue.increment(1)},{me
+if(FB.apiKey.startsWith("PUT")){
+  T("إعدادات Firebase غير مكتملة");
+}else if(typeof firebase==="undefined"){
+  console.error("Firebase SDK لم يتم تحميله");
+  T("الموقع يعمل، لكن خدمات الطلبات غير متاحة حالياً");
+}else{
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(FB);
+    db=firebase.firestore();
+    auth=firebase.auth();
+
+    db.doc("config/site").onSnapshot(s=>{
+      C={...D,...(s.exists?s.data():{})};
+      soft();
+    },error=>{console.error("Config listener:",error);T("تعذر تحديث إعدادات الموقع")});
+
+    db.collection("projects").orderBy("ts").onSnapshot(s=>{
+      P=s.docs.map(d=>({id:d.id,...d.data()}));
+      projectCount=P.length;
+      statsReady=true;
+      saveStatsCache();
+      soft();
+    },error=>{console.error("Projects listener:",error);statsReady=true;saveSta
