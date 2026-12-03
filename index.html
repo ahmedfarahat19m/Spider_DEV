@@ -60,14 +60,15 @@ footer{border-top:1px solid #fff2;margin-top:30px;padding:20px 0;color:#aaa;font
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-/* ===== 1) الصق إعدادات Firebase هنا ===== */
+/* ===== Firebase ===== */
 const FB={apiKey:"AIzaSyB4g-iE-CRjNOEpcu8iJ0QzUgaM9j0dZVM",authDomain:"spider-7d364.firebaseapp.com",projectId:"spider-7d364",appId:"1:507159418903:web:4640b231dbc6de36a86452"};
-const ADMIN_EMAIL="spider@spiderdev.site"; /* حساب الأدمن في Firebase Authentication */
+const ADMIN_EMAIL="spider@spiderdev.site";
 
 const ST=["جديد","قيد التنفيذ","مكتمل","مرفوض"],TY=["ماب","GUI","سكربت","نظام"];
 const D={w:"أهلاً بك في عالم SPIDER_DEV",i:"مبرمج ومطوّر ألعاب Roblox. أصمّم الخرائط والواجهات وأبرمج الأنظمة داخل Roblox Studio، وأطوّر مشروعك أو أعدّل عليه.",c:"طلب خدمة",t:"spider.and.roblox.1",a:"#E23B4E",b:"#12101c",img:"",u:["إطلاق الموقع الجديد","فتح استقبال طلبات الخدمات"],
 s:[{n:"تصميم خرائط Roblox",d:"خرائط كاملة بتفاصيل وأجواء تناسب فكرة لعبتك."},{n:"تصميم واجهات GUI",d:"واجهات واضحة للقوائم والمتاجر والـ HUD."},{n:"برمجة أنظمة داخل Roblox Studio",d:"متاجر وحفظ وأحداث وصلاحيات."},{n:"تطوير وتعديل المشاريع",d:"إصلاح الأخطاء وإضافة ميزات لمشروعك."}],
 n:[],m:{on:false,msg:"الموقع تحت الصيانة، نرجع لكم قريباً."}};
+
 let C={...D},P=[],O=[],V=0,tb="o",user=null,tUn=null,oUn=null,db,auth;
 const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),f=t=>new Date(t).toLocaleString("ar"),adm=()=>!!user&&user.email===ADMIN_EMAIL;
 const T=m=>{let x=document.createElement("div");x.className="t";x.textContent=m;document.body.append(x);setTimeout(()=>x.remove(),2600)};
@@ -75,30 +76,36 @@ const err=x=>{console.error(x);T("ما تم الحفظ. تأكد من الصلا
 const th=o=>(o.messages||[]).map(m=>`<div class="m ${m.f}"><small>${m.f=="a"?"SPIDER ADMIN":e(o.name)} • ${f(m.t)}</small>${e(m.x)}</div>`).join("");
 const inp=(id,l,v="")=>`<label>${l}</label><input id="${id}" value="${e(v)}">`;
 const ta=(id,l,v="")=>`<label>${l}</label><textarea id="${id}">${e(v)}</textarea>`;
+const done=p=>/مكتمل|completed|done/i.test(String((p&&p.s)||""));
 const soft=()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;route()};
 const saveC=()=>db.doc("config/site").set(C).then(()=>T("تم الحفظ، ويظهر للجميع")).catch(err);
 
-/* ---------- الصفحات ---------- */
+/* الصفحات */
 function home(){
 return `<div class="hero"><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><a class="b" href="#contact">${e(C.c)}</a> <a class="b g" href="#projects">الأعمال</a></div>
 ${C.n.length?`<section><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:""}
 <section><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")||'<span class="mu">لا توجد تحديثات.</span>'}</div></section>
-<section><h2>إحصائيات الموقع</h2><div class="st"><div><b>${V}</b>زيارة</div><div><b>${P.length}</b>مشروع</div><div><b>${P.filter(p=>p.s=="مكتمل").length}</b>مكتمل</div></div></section>`}
+<section><h2>إحصائيات الموقع</h2><div class="st"><div><b>${V}</b>زيارة</div><div><b>${P.length}</b>مشروع</div><div><b>${P.filter(done).length}</b>مكتمل</div></div></section>`}
+
 function projects(){
-return `<section><h2>الأعمال</h2><div class="gr">${P.map(p=>`<div class="bx"><h3>${e(p.n)}</h3><p class="mu">${e(p.d)}</p><p><span class="tg">${e(p.t)}</span><span class="tg ${p.s=="مكتمل"?"ok":"wp"}">${e(p.s)}</span></p>${p.l?`<a class="b s" href="${e(p.l)}" target="_blank" rel="noopener">جرّب المشروع</a>`:'<span class="mu">رابط التجربة غير متوفر.</span>'}</div>`).join("")||'<p class="mu">لا توجد مشاريع.</p>'}</div></section>`}
+return `<section><h2>الأعمال</h2><div class="gr">${P.map(p=>`<div class="bx"><h3>${e(p.n)}</h3><p class="mu">${e(p.d)}</p><p><span class="tg">${e(p.t)}</span><span class="tg ${done(p)?"ok":"wp"}">${e(p.s)}</span></p>${p.l?`<a class="b s" href="${e(p.l)}" target="_blank" rel="noopener">جرّب المشروع</a>`:'<span class="mu">رابط التجربة غير متوفر.</span>'}</div>`).join("")||'<p class="mu">لا توجد مشاريع.</p>'}</div></section>`}
+
 function services(){
 return `<section><h2>الخدمات</h2><div class="gr">${C.s.map(s=>`<div class="bx"><h3>${e(s.n)}</h3><p class="mu">${e(s.d)}</p></div>`).join("")}</div><a class="b" href="#contact">${e(C.c)}</a></section>`}
+
 function contact(){
 return `<section><h2>طلب جديد</h2><div class="bx">${inp("on","الاسم")}${inp("oc","التواصل (يوزر Roblox أو تيك توك)")}
 <label>الخدمة</label><select id="os">${C.s.map(s=>`<option>${e(s.n)}</option>`).join("")}</select>${ta("od","تفاصيل الطلب")}
 <p><button class="b" onclick="newO()">إرسال الطلب</button></p></div></section>
 <section><h2>متابعة طلب</h2><div class="bx"><label>رقم الطلب</label><div class="r"><input id="tc" style="flex:1" placeholder="SP-XXXXXX" value="${e(sessionStorage.l||"")}"><button class="b g" onclick="track()">عرض</button></div><div id="tr"></div></div></section>`}
+
 function newO(){
 const name=$("#on").value.trim(),c=$("#oc").value.trim(),d=$("#od").value.trim();
 if(!name||!c||!d)return T("عبّي الاسم والتواصل والتفاصيل");
 const id="SP-"+Math.random().toString(36).slice(2,8).toUpperCase();
 db.doc("orders/"+id).set({name,contact:c,service:$("#os").value,st:"جديد",created:Date.now(),messages:[{f:"u",x:d,t:Date.now()}]})
 .then(()=>{sessionStorage.l=id;T("وصل طلبك. رقمه: "+id);route()}).catch(err)}
+
 function track(){
 const id=$("#tc").value.trim().toUpperCase(),el=$("#tr");if(!id)return;
 tUn&&tUn();
@@ -106,48 +113,72 @@ tUn=db.doc("orders/"+id).onSnapshot(s=>{
 if(!s.exists){el.innerHTML='<p class="mu">ما لقينا طلب بهذا الرقم.</p>';return}
 const o=s.data();sessionStorage.l=id;const keep=($("#tm")||{}).value||"";
 el.innerHTML=`<hr style="margin:12px 0;border-color:#fff2"><p><b>${e(o.service)}</b> <span class="tg wp">${e(o.st)}</span></p>${th(o)}${ta("tm","رسالة إضافية على نفس الطلب",keep)}<p><button class="b" onclick="umsg('${id}')">إرسال</button></p>`},()=>{el.innerHTML='<p class="mu">تعذّر عرض الطلب.</p>'})}
-function umsg(id){const t=$("#tm").value.trim();if(!t)return;db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"u",x:t,t:Date.now()})}).then(()=>{$("#tm").value="";T("تم الإرسال")}).catch(err)}
 
-/* ---------- الأدمن ---------- */
+function umsg(id){
+const t=$("#tm").value.trim();if(!t)return;
+db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"u",x:t,t:Date.now()})}).then(()=>{$("#tm").value="";T("تم الإرسال")}).catch(err)}
+
+/* الأدمن */
 const banLeft=()=>Math.max(0,(+localStorage.sp_ban||0)-Date.now());
+
 function admin(){
 if(!adm()){const bl=banLeft();return `<section><h2>دخول SPIDER ADMIN</h2><div class="bx" style="max-width:360px">${bl?`<p>تم حظر الدخول بسبب محاولات خاطئة. المتبقي حوالي ${Math.ceil(bl/36e5)} ساعة.</p>`:`${inp("au","اسم المستخدم")}<label>كلمة المرور</label><input id="ap" type="password"><p><button class="b" onclick="login()">دخول</button></p>`}</div></section>`}
 const N={o:"الطلبات",s:"الإحصائيات",d:"التصميم",p:"الصفحات",a:"الإعلانات",m:"الصيانة"};
 return `<section><div class="r" style="justify-content:space-between"><h2>لوحة SPIDER ADMIN</h2><button class="b g s" onclick="auth.signOut();location.hash='#h'">خروج</button></div>
 <div class="tb">${Object.keys(N).map(k=>`<button class="${tb==k?"on":""}" onclick="tb='${k}';route()">${N[k]}</button>`).join("")}</div>${tabs()}</section>`}
-function fail(){const n=(+localStorage.sp_fail||0)+1;
+
+function fail(){
+const n=(+localStorage.sp_fail||0)+1;
 if(n>=4){localStorage.sp_ban=Date.now()+864e5;localStorage.sp_fail=0;T("تم حظرك يوم كامل");route()}
 else{localStorage.sp_fail=n;T("بيانات غير صحيحة. المحاولات المتبقية: "+(4-n))}}
+
 function login(){
 if(banLeft())return route();
 const u=$("#au").value.trim(),p=$("#ap").value;
 if(u!=="spider")return fail();
 auth.signInWithEmailAndPassword(ADMIN_EMAIL,p).then(()=>{localStorage.sp_fail=0}).catch(fail)}
+
 function tabs(){
 if(tb=="o")return O.map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b><span class="mu">${f(o.created)}</span></div><p class="mu">${e(o.service)} — ${e(o.contact)}</p>${th(o)}${ta("r"+o.id,"الرد")}
 <div class="r" style="margin-top:8px"><button class="b s" onclick="rep('${o.id}')">إرسال الرد</button><select style="width:auto" onchange="setSt('${o.id}',this.value)">${ST.map(s=>`<option ${s==o.st?"selected":""}>${s}</option>`).join("")}</select><button class="b g s" onclick="delO('${o.id}')">حذف</button></div></div>`).join("")||'<p class="mu">لا توجد طلبات.</p>';
+
 if(tb=="s")return `<div class="st"><div><b>${V}</b>الزيارات</div><div><b>${O.length}</b>الطلبات</div>${ST.map(s=>`<div><b>${O.filter(o=>o.st==s).length}</b>${s}</div>`).join("")}</div>`;
+
 if(tb=="d")return `<div class="bx"><label>لون التمييز</label><input type="color" id="da" value="${C.a}"><label>لون الخلفية (غامق)</label><input type="color" id="db" value="${C.b}">${inp("di","رابط صورة الخلفية (اختياري)",C.img)}<p><button class="b" onclick="saveD()">حفظ</button> <button class="b g" onclick="C.a=D.a;C.b=D.b;C.img='';saveC()">افتراضي</button></p></div>`;
+
 if(tb=="p")return `<div class="bx">${inp("pw","عبارة الترحيب",C.w)}${ta("pi","التعريف",C.i)}${inp("pc","نص زر الطلب",C.c)}${inp("pt","تيك توك (بدون @)",C.t)}${ta("pu","التحديثات (سطر لكل تحديث)",C.u.join("\n"))}${ta("ps","الخدمات (سطر لكل خدمة: العنوان | الوصف)",C.s.map(s=>s.n+" | "+s.d).join("\n"))}<p><button class="b" onclick="saveP()">حفظ النصوص</button></p></div>
 <div class="bx"><h3>إضافة مشروع</h3>${inp("nn","الاسم")}${ta("nd","الوصف")}<label>النوع</label><select id="nt">${TY.map(t=>`<option>${t}</option>`).join("")}</select>${inp("nl","رابط التجربة")}<label>الحالة</label><select id="ns"><option>مكتمل</option><option>قيد التطوير</option></select><p><button class="b" onclick="addP()">إضافة</button></p></div>
 ${P.map(p=>`<div class="bx r" style="justify-content:space-between"><span><b>${e(p.n)}</b> <span class="tg">${e(p.t)}</span><span class="tg">${e(p.s)}</span></span><span><button class="b g s" onclick="togP('${p.id}','${p.s}')">الحالة</button> <button class="b g s" onclick="delP('${p.id}')">حذف</button></span></div>`).join("")}`;
+
 if(tb=="a")return `<div class="bx">${ta("an","نص الإعلان (يظهر للجميع في الرئيسية)")}<p><button class="b" onclick="addA()">نشر</button></p></div>${C.n.map((a,i)=>`<div class="bx an r" style="justify-content:space-between"><span>${e(a.x)}</span><button class="b g s" onclick="C.n.splice(${i},1);saveC()">حذف</button></div>`).join("")}`;
+
 if(tb=="m")return `<div class="bx"><label><input type="checkbox" id="mo" style="width:auto" ${C.m.on?"checked":""}> تفعيل وضع الصيانة (يقفل الموقع لكل الزوار)</label>${ta("mm","رسالة الصيانة",C.m.msg)}<p><button class="b" onclick="C.m={on:$('#mo').checked,msg:$('#mm').value};saveC()">حفظ</button></p><p class="mu">الأدمن يدخل دائماً من الرابط #admin</p></div>`}
-function rep(id){const t=$("#r"+id).value.trim();if(!t)return;const o=O.find(x=>x.id==id);
+
+function rep(id){
+const t=$("#r"+id).value.trim();if(!t)return;
+const o=O.find(x=>x.id==id);
 db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"a",x:t,t:Date.now()}),st:o.st=="جديد"?"قيد التنفيذ":o.st}).then(()=>T("تم الرد")).catch(err)}
+
 function setSt(id,s){db.doc("orders/"+id).update({st:s}).then(()=>T("تم التحديث")).catch(err)}
 function delO(id){if(confirm("حذف الطلب؟"))db.doc("orders/"+id).delete().catch(err)}
 function saveD(){C.a=$("#da").value;C.b=$("#db").value;C.img=$("#di").value.trim();saveC()}
-function saveP(){C.w=$("#pw").value;C.i=$("#pi").value;C.c=$("#pc").value;C.t=$("#pt").value.replace("@","").trim();
+
+function saveP(){
+C.w=$("#pw").value;C.i=$("#pi").value;C.c=$("#pc").value;C.t=$("#pt").value.replace("@","").trim();
 C.u=$("#pu").value.split("\n").map(s=>s.trim()).filter(Boolean);
 C.s=$("#ps").value.split("\n").map(s=>s.trim()).filter(Boolean).map(l=>{const [a,...b]=l.split("|");return{n:a.trim(),d:b.join("|").trim()}});saveC()}
-function addP(){const n=$("#nn").value.trim();if(!n)return T("اكتب اسم المشروع");db.collection("projects").add({n,d:$("#nd").value.trim(),t:$("#nt").value,l:$("#nl").value.trim(),s:$("#ns").value,ts:Date.now()}).then(()=>T("تمت الإضافة")).catch(err)}
-function togP(id,s){db.doc("projects/"+id).update({s:s=="مكتمل"?"قيد التطوير":"مكتمل"}).catch(err)}
+
+function addP(){
+const n=$("#nn").value.trim();if(!n)return T("اكتب اسم المشروع");
+db.collection("projects").add({n,d:$("#nd").value.trim(),t:$("#nt").value,l:$("#nl").value.trim(),s:$("#ns").value,ts:Date.now()}).then(()=>T("تمت الإضافة")).catch(err)}
+
+function togP(id,s){db.doc("projects/"+id).update({s:done({s})?"قيد التطوير":"مكتمل"}).catch(err)}
 function delP(id){if(confirm("حذف المشروع؟"))db.doc("projects/"+id).delete().catch(err)}
 function addA(){const x=$("#an").value.trim();if(!x)return;C.n.push({x,t:Date.now()});saveC()}
 
-/* ---------- التوجيه ---------- */
+/* التوجيه */
 const PG={h:["الرئيسية",home],projects:["الأعمال",projects],services:["الخدمات",services],contact:["التواصل",contact],admin:["الأدمن",admin]};
+
 function route(){
 let k=location.hash.slice(1)||"h";if(!PG[k])k="h";
 const r=document.documentElement.style;r.setProperty("--a",C.a);r.setProperty("--bg",C.b);
@@ -157,9 +188,10 @@ $("#ft").innerHTML=`SPIDER_DEV • تيك توك: <a href="https://www.tiktok.co
 if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
 $("#app").innerHTML=PG[k][1]();
 if(k=="contact"&&sessionStorage.l)track()}
+
 addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
 
-/* ---------- التشغيل ---------- */
+/* التشغيل */
 if(FB.apiKey.startsWith("PUT")){
 $("#app").innerHTML='<div class="bx"><h2>باقي خطوة واحدة</h2><p>الصق إعدادات Firebase في أول السكربت (const FB) عشان تظهر تغييرات الأدمن للجميع.</p></div>';
 }else{
