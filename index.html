@@ -79,6 +79,8 @@ body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .gr.sg{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fab{display:none}
+@media (max-width:640px){body:not([data-k=contact]):not([data-k=admin]) .fab{display:block;position:fixed;bottom:14px;inset-inline:16px;text-align:center;z-index:6;padding:12px 22px;box-shadow:0 8px 28px -6px var(--a),0 0 0 1px #0006}footer{padding-bottom:84px}}
 .hero{padding:64px 0 36px}
 .hero h1{max-width:16ch}
 .bdg{display:inline-block;font-size:14px;color:var(--a);border:1px solid var(--a);padding:2px 14px;border-radius:99px;margin-bottom:14px;background:color-mix(in srgb,var(--a) 10%,transparent)}
@@ -99,12 +101,31 @@ details p{margin-top:8px;color:#b5b0c4}
 .wn{background:#e0a93b22;border:1px solid #e0a93b;border-radius:12px;padding:10px 14px;margin:14px 0}
 @media (max-width:480px){.hero{padding:40px 0 24px}nav a{padding:4px 10px}.lg{font-size:17px}.cta .b{flex:1;text-align:center}.hero p{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* ===== premium pass ===== */
+h2{font-size:clamp(22px,4.6vw,28px);font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+h2::before{content:"";width:5px;height:1.1em;border-radius:4px;background:var(--a);box-shadow:0 0 14px var(--a)}
+section{padding:28px 0}
+.hero{padding:76px 0 46px}
+.hero p{line-height:1.9}
+.bx{background:linear-gradient(160deg,#ffffff16,#ffffff06);border-color:#ffffff24;box-shadow:0 1px 0 #ffffff12 inset,0 12px 32px -20px #000}
+.bx:hover{border-color:color-mix(in srgb,var(--a) 55%,#ffffff24)}
+nav a{transition:background .2s,color .2s}nav a:hover{color:#fff;background:#ffffff14}nav a.on:hover{background:var(--a)}
+.b:active{transform:scale(.97)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 30%,transparent)}
+footer{background:linear-gradient(transparent,#00000040)}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sc div{padding:20px 14px;border-radius:18px;border:1px solid #ffffff24;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 24%,transparent),#ffffff08);text-align:center;color:#cfc9dc;box-shadow:0 14px 34px -22px var(--a)}
+.sc b{display:block;font-size:clamp(34px,9vw,46px);line-height:1.15;font-weight:800;color:#fff;text-shadow:0 0 22px var(--a);font-variant-numeric:tabular-nums}
+@media (max-width:480px){.sc{grid-template-columns:1fr 1fr}.sc div:last-child:nth-child(odd){grid-column:1/-1}.hero{padding:44px 0 28px}}
 </style>
 </head>
 <body>
 <nav><div class="w" id="nav"></div></nav>
 <main class="w" id="app"></main>
 <footer><div class="w" id="ft"></div></footer>
+<a class="b fab" id="fab" href="#contact"></a>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -118,7 +139,7 @@ const ST=["جديد","قيد التنفيذ","مكتمل","مرفوض"],TY=["م�
 const D={w:"أهلاً بك في عالم SPIDER_DEV",i:"مبرمج ومطوّر ألعاب Roblox. أصمّم الخرائط والواجهات وأبرمج الأنظمة داخل Roblox Studio، وأطوّر مشروعك أو أعدّل عليه.",c:"طلب خدمة",t:"spider.and.roblox.1",a:"#E23B4E",b:"#12101c",img:"",u:["إطلاق الموقع الجديد","فتح استقبال طلبات الخدمات"],
 s:[{n:"تصميم خرائط Roblox",d:"خرائط كاملة بتفاصيل وأجواء تناسب فكرة لعبتك."},{n:"تصميم واجهات GUI",d:"واجهات واضحة للقوائم والمتاجر والـ HUD."},{n:"برمجة أنظمة داخل Roblox Studio",d:"متاجر وحفظ وأحداث وصلاحيات."},{n:"تطوير وتعديل المشاريع",d:"إصلاح الأخطاء وإضافة ميزات لمشروعك."}],
 n:[],m:{on:false,msg:"الموقع تحت الصيانة، نرجع لكم قريباً."}};
-let C={...D},P=[],G=[],O=[],V=0,tb="o",user=null,tUn=null,oUn=null,db,auth;
+let C={...D},P=[],G=[],O=[],V=0,OD=null,SHOWN={},tb="o",user=null,tUn=null,oUn=null,db,auth;
 const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),f=t=>new Date(t).toLocaleString("ar"),adm=()=>!!user&&user.email===ADMIN_EMAIL;
 const T=m=>{let x=document.createElement("div");x.className="t";x.textContent=m;document.body.append(x);setTimeout(()=>x.remove(),2600)};
 const err=x=>{console.error(x);T("ما تم الحفظ. تأكد من الصلاحيات والاتصال")};
@@ -137,7 +158,8 @@ function home(){
 const ap=C.n.length?`<section class="rv"><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:"";
 const up=C.u.length?`<section class="rv"><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")}</div></section>`:"";
 const gl=G.length?`<div class="ga">${G.map(g=>`<figure><img loading="lazy" src="${e(g.src)}" alt="${e(g.cap||"عمل من SPIDER_DEV")}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:`<div class="empty">المعرض قيد التجهيز. الأعمال الجديدة تنزل هنا قريباً.</div>`;
-const st=P.length?`<section class="rv"><h2>إحصائيات</h2><div class="st"><div><b>${P.length}</b>مشروع</div><div><b>${P.filter(done).length}</b>مكتمل</div>${V?`<div><b>${V}</b>زيارة</div>`:""}</div></section>`:"";
+const nd=P.filter(done).length,cs=[["p",P.length,"مشروع"],["d",nd,"مشروع مكتمل"]];if(OD>0)cs.push(["o",OD,"طلب مكتمل"]);if(V)cs.push(["v",V,"زيارة"]);
+const st=P.length||V?`<section class="rv"><h2>إحصائيات</h2><div class="sc">${cs.map(c=>`<div><b class="cu" data-k="${c[0]}" data-n="${+c[1]||0}">${SHOWN[c[0]]??0}</b>${c[2]}</div>`).join("")}</div></section>`:"";
 return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك @${e(C.t)}</a></div></div>
 ${ap}
 <section class="rv"><h2>الخدمات</h2><div class="gr sg">${C.s.map((x,i)=>`<div class="bx"><div class="sv">${IC[i%IC.length]}</div><h3>${e(x.n)}</h3><p class="mu">${e(x.d)}</p></div>`).join("")}</div></section>
@@ -220,11 +242,13 @@ let k=location.hash.slice(1)||"h";if(!PG[k])k="h";
 const r=document.documentElement.style;r.setProperty("--a",C.a);r.setProperty("--bg",C.b);
 document.body.style.backgroundImage=C.img?`linear-gradient(#000a,#000a),url("${C.img.replace(/"/g,"")}")`:"";
 $("#nav").innerHTML='<span class="lg">SPIDER_DEV</span>'+Object.keys(PG).filter(x=>x!="admin"||adm()||k=="admin").map(x=>`<a class="${x==k?"on":""}" href="#${x}">${PG[x][0]}</a>`).join("");
+document.body.dataset.k=k;$("#fab").textContent=C.c;
 $("#ft").innerHTML=`SPIDER_DEV • <a href="#contact">طلب خدمة</a> • تيك توك: <a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener">@${e(C.t)}</a> • <a href="#admin">SPIDER ADMIN</a>`;
 if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
 $("#app").innerHTML=PG[k][1]();
 if(k=="contact"&&localStorage.l&&db)track();reveal()}
-function reveal(){const x=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){x.forEach(n=>n.classList.add('in'));return}const o=new IntersectionObserver(l=>l.forEach(y=>{if(y.isIntersecting){y.target.classList.add('in');o.unobserve(y.target)}}),{threshold:.08});x.forEach(n=>o.observe(n));setTimeout(()=>x.forEach(n=>n.classList.add('in')),1800)}
+function countUp(){document.querySelectorAll('.cu').forEach(el=>{const k=el.dataset.k,n=+el.dataset.n,from=SHOWN[k]??0;if(from===n){el.textContent=n;return}const go=()=>{SHOWN[k]=n;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n;return}const t0=performance.now(),d=1100;(function tick(t){const p=Math.min(1,(t-t0)/d),v=Math.round(from+(n-from)*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(tick)})(t0)};if(!('IntersectionObserver' in window)){go();return}const o=new IntersectionObserver(l=>{if(l[0].isIntersecting){o.disconnect();go()}},{threshold:.4});o.observe(el)})}
+function reveal(){countUp();const x=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){x.forEach(n=>n.classList.add('in'));return}const o=new IntersectionObserver(l=>l.forEach(y=>{if(y.isIntersecting){y.target.classList.add('in');o.unobserve(y.target)}}),{threshold:.08});x.forEach(n=>o.observe(n));setTimeout(()=>x.forEach(n=>n.classList.add('in')),1800)}
 addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
 
 /* ---------- التشغيل ---------- */
@@ -234,10 +258,10 @@ else if(!FB.apiKey.startsWith("PUT")){try{
 firebase.initializeApp(FB);db=firebase.firestore();auth=firebase.auth();
 db.doc("config/site").onSnapshot(s=>{C={...D,...(s.exists?s.data():{})};soft()},err);
 db.collection("projects").orderBy("ts").onSnapshot(s=>{const a=s.docs.map(d=>({id:d.id,...d.data()}));P=a.filter(x=>x.kind!="g");G=a.filter(x=>x.kind=="g");soft()},err);
-db.doc("stats/site").onSnapshot(s=>{V=s.exists?s.data().visits:0;soft()},()=>{});
+db.doc("stats/site").onSnapshot(s=>{const d=s.exists?s.data():{};V=d.visits||0;OD=typeof d.ordersDone=="number"?d.ordersDone:null;soft()},()=>{});
 if(!sessionStorage.v){sessionStorage.v=1;db.doc("stats/site").set({visits:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(()=>{})}
 auth.onAuthStateChanged(u=>{user=u;oUn&&oUn();O=[];
-if(adm())oUn=db.collection("orders").orderBy("created","desc").onSnapshot(s=>{O=s.docs.map(d=>({id:d.id,...d.data()}));soft()},err);
+if(adm())oUn=db.collection("orders").orderBy("created","desc").onSnapshot(s=>{O=s.docs.map(d=>({id:d.id,...d.data()}));const n=O.filter(o=>o.st==="مكتمل").length;if(n!==OD)db.doc("stats/site").set({ordersDone:n},{merge:true}).catch(()=>{});soft()},err);
 route()})}catch(x){console.error(x)}}
 </script>
 </body>
