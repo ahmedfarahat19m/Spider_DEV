@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://ahmedfarahat19m.github.io/Spider_DEV/1-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2312101c'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle'%3E%F0%9F%95%B7%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -184,7 +185,7 @@ s:[{n:"تصميم خرائط Roblox",d:"خرائط كاملة بتفاصيل و�
 n:[],fr:{on:true,t:"كل الخدمات مجانية دلوقتي",s:"مفيش أي رسوم ولا دفع، أرسل طلبك وخلنا نبدأ."},tst:[],m:{on:false,msg:"الموقع تحت الصيانة، نرجع لكم قريباً."}};
 let C={...D},P=[],G=[],O=[],V=0,OD=null,SHOWN={},tb="o",user=null,tUn=null,oUn=null,db,auth;
 const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),f=t=>new Date(t).toLocaleString("ar"),adm=()=>!!user&&user.email===ADMIN_EMAIL;
-const T=m=>{let x=document.createElement("div");x.className="t";x.textContent=m;document.body.append(x);setTimeout(()=>x.remove(),2600)};
+const T=m=>{let x=document.createElement("div");x.className="t";x.setAttribute("role","status");x.textContent=m;document.body.append(x);setTimeout(()=>x.remove(),2600)};
 const err=x=>{console.error(x);T("ما تم الحفظ. تأكد من الصلاحيات والاتصال")};
 const th=o=>(o.messages||[]).map(m=>`<div class="m ${m.f}"><small>${m.f=="a"?"SPIDER ADMIN":e(o.name)} • ${f(m.t)}</small>${e(m.x)}</div>`).join("");
 const inp=(id,l,v="")=>`<label>${l}</label><input id="${id}" value="${e(v)}">`;
@@ -311,7 +312,7 @@ function route(){
 let k=location.hash.slice(1)||"h";if(!PG[k])k="h";
 const r=document.documentElement.style;r.setProperty("--a",C.a);r.setProperty("--bg",C.b);
 document.body.style.backgroundImage=C.img?`linear-gradient(#000a,#000a),url("${C.img.replace(/"/g,"")}")`:"";
-$("#nav").innerHTML='<span class="lg">SPIDER_DEV</span>'+Object.keys(PG).filter(x=>x!="admin"||adm()||k=="admin").map(x=>`<a class="${x==k?"on":""}" href="#${x}">${PG[x][0]}</a>`).join("");
+$("#nav").innerHTML='<span class="lg">SPIDER_DEV</span>'+Object.keys(PG).filter(x=>x!="admin"||adm()||k=="admin").map(x=>`<a class="${x==k?"on":""}"${x==k?' aria-current="page"':""} href="#${x}">${PG[x][0]}</a>`).join("");
 document.body.dataset.k=k;$("#fab").textContent=C.c;
 $("#ft").innerHTML=`SPIDER_DEV • <a href="#contact">طلب خدمة</a> • تيك توك: <a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener"><bdi dir="ltr">@${e(C.t)}</bdi></a> • <a href="#admin">SPIDER ADMIN</a>`;
 if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
@@ -381,6 +382,7 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
 
 
 
