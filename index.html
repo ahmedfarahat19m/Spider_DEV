@@ -3,11 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SPIDER_DEV</title>
+<title>SPIDER_DEV | مبرمج ومطوّر ألعاب Roblox</title>
+<meta name="description" content="SPIDER_DEV: تصميم خرائط Roblox، واجهات GUI، وبرمجة أنظمة داخل Roblox Studio. اطلب خدمتك وتابع طلبك من نفس الصفحة.">
+<meta name="theme-color" content="#12101c">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="SPIDER_DEV | مبرمج ومطوّر ألعاب Roblox">
+<meta property="og:description" content="خرائط، واجهات GUI، وأنظمة داخل Roblox Studio. اطلب خدمتك الآن.">
+<meta property="og:url" content="https://ahmedfarahat19m.github.io/Spider_DEV/">
+<meta property="og:image" content="https://ahmedfarahat19m.github.io/Spider_DEV/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2312101c'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle'%3E%F0%9F%95%B7%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--a:#E23B4E;--bg:#12101c}
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,Tahoma,sans-serif;color:#f2ede4;line-height:1.7;min-height:100vh;
+body{font-family:Cairo,system-ui,Tahoma,sans-serif;color:#f2ede4;line-height:1.7;min-height:100vh;
 background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--a) 28%,transparent),transparent),var(--bg) center/cover fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
 background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='white'%3E%3Cpath d='M0 0L160 160M160 0L0 160M80 0V160M0 80H160'/%3E%3Ccircle cx='80' cy='80' r='30'/%3E%3Ccircle cx='80' cy='80' r='60'/%3E%3C/svg%3E")}
@@ -66,6 +77,27 @@ body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%
 .ga figure:hover img{transform:scale(1.08)}
 .ga figcaption{position:absolute;bottom:0;inset-inline:0;padding:6px 10px;font-size:13px;background:linear-gradient(transparent,#000c)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hero{padding:64px 0 36px}
+.hero h1{max-width:16ch}
+.bdg{display:inline-block;font-size:14px;color:var(--a);border:1px solid var(--a);padding:2px 14px;border-radius:99px;margin-bottom:14px;background:color-mix(in srgb,var(--a) 10%,transparent)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.b{transition:transform .2s,box-shadow .2s}.b:hover{transform:translateY(-2px)}
+.hero::after{display:none}
+.sv{font-size:34px;line-height:1;margin-bottom:8px}
+.stp{counter-reset:s}.stp .bx{position:relative;padding-inline-start:64px}
+.stp .bx::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--a);display:grid;place-items:center;font-weight:800}
+details.bx{cursor:pointer}details summary{font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details summary::after{content:"+";color:var(--a);font-size:22px;line-height:1}details[open] summary::after{content:"\2212"}
+details p{margin-top:8px;color:#b5b0c4}
+.band{text-align:center;padding:30px 18px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 35%,transparent),#ffffff0a);border:1px solid #ffffff1f}
+.band h2{margin-bottom:6px}.band p{color:#cfc9dc;margin-bottom:16px}.band .cta{justify-content:center}
+.okb{border-color:#3fbf7f;background:#3fbf7f18}.okb code{font-size:22px;font-weight:800;letter-spacing:1px;color:#fff;background:#0006;padding:2px 12px;border-radius:10px;display:inline-block;direction:ltr}
+.empty{border:1px dashed #fff3;border-radius:16px;padding:22px;text-align:center;color:#aaa}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.wn{background:#e0a93b22;border:1px solid #e0a93b;border-radius:12px;padding:10px 14px;margin:14px 0}
+@media (max-width:480px){.hero{padding:40px 0 24px}nav a{padding:4px 10px}.lg{font-size:17px}.cta .b{flex:1;text-align:center}.hero p{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -94,38 +126,49 @@ const inp=(id,l,v="")=>`<label>${l}</label><input id="${id}" value="${e(v)}">`;
 const ta=(id,l,v="")=>`<label>${l}</label><textarea id="${id}">${e(v)}</textarea>`;
 const done=p=>/مكتمل|completed|done/i.test(String((p&&p.s)||""));
 function pick(el,max,q,cb){const f=el&&el.files[0];if(!f)return cb("");const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",q);u.length>900000?T("الصورة كبيرة، اختر صورة أصغر"):cb(u)};i.onerror=()=>T("الملف مو صورة صالحة");i.src=r.result};r.readAsDataURL(f)}
-const soft=()=>{const k=location.hash.slice(1)||"h",a=document.activeElement;if(["contact","admin"].includes(k)&&a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;route()};
+const soft=()=>{const k=location.hash.slice(1)||"h",a=document.activeElement;if(["contact","admin"].includes(k)&&a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if(k=="contact"&&["on","oc","od"].some(i=>($("#"+i)||{}).value))return;route()};
 const saveC=()=>db.doc("config/site").set(C).then(()=>T("تم الحفظ، ويظهر للجميع")).catch(err);
 
 /* ---------- الصفحات ---------- */
+const IC=["🗺️","🎛️","⚙️","🛠️"],ttk=()=>`https://www.tiktok.com/@${e(C.t)}`;
+const FQ=[["كيف أطلب خدمة؟","افتح صفحة طلب خدمة، اكتب اسمك ووسيلة التواصل (يوزر Roblox أو تيك توك) واختر الخدمة واشرح فكرتك، ثم اضغط إرسال."],["كيف أعرف حالة طلبي؟","بعد الإرسال يظهر لك رقم طلب. احتفظ به وادخله في خانة متابعة طلب لتشوف الحالة والردود وتكتب رسائل إضافية."],["نسيت رقم الطلب، وش أسوي؟","راسلني على تيك توك @"+"${e(C.t)}"+" وقل لي اسمك وتفاصيل طلبك."],["كم السعر؟","السعر يتحدد حسب تفاصيل طلبك. اكتب فكرتك في الطلب وأرد عليك."]];
 function home(){
-return `<div class="hero"><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><a class="b" href="#contact">${e(C.c)}</a> <a class="b g" href="#projects">الأعمال</a></div>
-${C.n.length?`<section><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:""}
-<section><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")||'<span class="mu">لا توجد تحديثات.</span>'}</div></section>
-${G.length?`<section><h2>المعرض</h2><div class="ga">${G.map(g=>`<figure><img src="${e(g.src)}" alt="${e(g.cap)}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div></section>`:""}
-<section><h2>إحصائيات الموقع</h2><div class="st"><div><b>${V}</b>زيارة</div><div><b>${P.length}</b>مشروع</div><div><b>${P.filter(done).length}</b>مكتمل</div></div></section>`}
+const ap=C.n.length?`<section class="rv"><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:"";
+const up=C.u.length?`<section class="rv"><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")}</div></section>`:"";
+const gl=G.length?`<div class="ga">${G.map(g=>`<figure><img loading="lazy" src="${e(g.src)}" alt="${e(g.cap||"عمل من SPIDER_DEV")}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:`<div class="empty">المعرض قيد التجهيز. الأعمال الجديدة تنزل هنا قريباً.</div>`;
+const st=P.length?`<section class="rv"><h2>إحصائيات</h2><div class="st"><div><b>${P.length}</b>مشروع</div><div><b>${P.filter(done).length}</b>مكتمل</div>${V?`<div><b>${V}</b>زيارة</div>`:""}</div></section>`:"";
+return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك @${e(C.t)}</a></div></div>
+${ap}
+<section class="rv"><h2>الخدمات</h2><div class="gr">${C.s.map((x,i)=>`<div class="bx"><div class="sv">${IC[i%IC.length]}</div><h3>${e(x.n)}</h3><p class="mu">${e(x.d)}</p></div>`).join("")}</div></section>
+<section class="rv"><h2>كيف تطلب؟</h2><div class="stp"><div class="bx"><h3>اكتب طلبك</h3><p class="mu">اختر الخدمة وشرح فكرتك مع يوزر Roblox أو تيك توك.</p></div><div class="bx"><h3>احتفظ برقم الطلب</h3><p class="mu">يظهر لك رقم طلب فور الإرسال.</p></div><div class="bx"><h3>تابع من نفس الصفحة</h3><p class="mu">تشوف الحالة والردود وتكتب رسائل إضافية على نفس الطلب.</p></div></div></section>
+<section class="rv"><h2>المعرض</h2>${gl}</section>
+${up}${st}
+<section class="rv"><h2>أسئلة شائعة</h2>${FQ.map(q=>`<details class="bx"><summary>${q[0]}</summary><p>${q[1].replace("${e(C.t)}",e(C.t))}</p></details>`).join("")}</section>
+<section class="rv"><div class="band"><h2>عندك فكرة لعبة؟</h2><p>خلنا نحولها لواقع داخل Roblox Studio.</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">راسلني على تيك توك</a></div></div></section>`}
 function projects(){
 return `<section><h2>الأعمال</h2><div class="gr">${P.map(p=>`<div class="bx">${p.img?`<img class="cv" src="${e(p.img)}" alt="">`:""}<h3>${e(p.n)}</h3><p class="mu">${e(p.d)}</p><p><span class="tg">${e(p.t)}</span><span class="tg ${done(p)?"ok":"wp"}">${e(p.s)}</span></p>${p.l?`<a class="b s" href="${e(p.l)}" target="_blank" rel="noopener">جرّب المشروع</a>`:'<span class="mu">رابط التجربة غير متوفر.</span>'}</div>`).join("")||'<p class="mu">لا توجد مشاريع.</p>'}</div></section>`}
 function services(){
-return `<section><h2>الخدمات</h2><div class="gr">${C.s.map(s=>`<div class="bx"><h3>${e(s.n)}</h3><p class="mu">${e(s.d)}</p></div>`).join("")}</div><a class="b" href="#contact">${e(C.c)}</a></section>`}
+return `<section><h2>الخدمات</h2><div class="gr">${C.s.map((s,i)=>`<div class="bx"><div class="sv">${IC[i%IC.length]}</div><h3>${e(s.n)}</h3><p class="mu">${e(s.d)}</p></div>`).join("")}</div><a class="b" href="#contact">${e(C.c)}</a></section>`}
+let LO="";
+const cp=()=>{navigator.clipboard&&navigator.clipboard.writeText(LO).then(()=>T("تم نسخ رقم الطلب"),()=>T(LO))};
 function contact(){
-return `<section><h2>طلب جديد</h2><div class="bx">${inp("on","الاسم")}${inp("oc","التواصل (يوزر Roblox أو تيك توك)")}
+return `${LO?`<section><div class="bx okb"><h2>وصل طلبك ✅</h2><p>رقم طلبك: <code>${e(LO)}</code> <button class="b g s" onclick="cp()">نسخ</button></p><p class="mu">احتفظ بالرقم، تتابع به الطلب من خانة "متابعة طلب" تحت. لو نسيته راسلني على <a href="${ttk()}" target="_blank" rel="noopener">تيك توك</a>.</p></div></section>`:""}<section><h2>طلب جديد</h2><div class="bx">${inp("on","الاسم")}${inp("oc","التواصل (يوزر Roblox أو تيك توك)")}
 <label>الخدمة</label><select id="os">${C.s.map(s=>`<option>${e(s.n)}</option>`).join("")}</select>${ta("od","تفاصيل الطلب")}
-<p><button class="b" onclick="newO()">إرسال الطلب</button></p></div></section>
-<section><h2>متابعة طلب</h2><div class="bx"><label>رقم الطلب</label><div class="r"><input id="tc" style="flex:1" placeholder="SP-XXXXXX" value="${e(sessionStorage.l||"")}"><button class="b g" onclick="track()">عرض</button></div><div id="tr"></div></div></section>`}
+<p><button class="b" onclick="newO()">إرسال الطلب</button> <a class="b g" href="${ttk()}" target="_blank" rel="noopener">أو راسلني على تيك توك</a></p></div></section>
+<section><h2>متابعة طلب</h2><div class="bx"><label>رقم الطلب</label><div class="r"><input id="tc" style="flex:1" placeholder="SP-XXXXXX" value="${e(localStorage.l||"")}"><button class="b g" onclick="track()">عرض</button></div><div id="tr"></div></div></section>`}
 function newO(){
 const name=$("#on").value.trim(),c=$("#oc").value.trim(),d=$("#od").value.trim();
 if(!name||!c||!d)return T("عبّي الاسم والتواصل والتفاصيل");
 const id="SP-"+Math.random().toString(36).slice(2,8).toUpperCase();
 db.doc("orders/"+id).set({name,contact:c,service:$("#os").value,st:"جديد",created:Date.now(),messages:[{f:"u",x:d,t:Date.now()}]})
-.then(()=>{sessionStorage.l=id;T("وصل طلبك. رقمه: "+id);route()}).catch(err)}
+.then(()=>{localStorage.l=id;LO=id;T("وصل طلبك. رقمه: "+id);route();window.scrollTo(0,0)}).catch(err)}
 function track(){
 const id=$("#tc").value.trim().toUpperCase(),el=$("#tr");if(!id)return;
 tUn&&tUn();
 tUn=db.doc("orders/"+id).onSnapshot(s=>{
 if(!s.exists){el.innerHTML='<p class="mu">ما لقينا طلب بهذا الرقم.</p>';return}
-const o=s.data();sessionStorage.l=id;const keep=($("#tm")||{}).value||"";
-el.innerHTML=`<hr style="margin:12px 0;border-color:#fff2"><p><b>${e(o.service)}</b> <span class="tg wp">${e(o.st)}</span></p>${th(o)}${ta("tm","رسالة إضافية على نفس الطلب",keep)}<p><button class="b" onclick="umsg('${id}')">إرسال</button></p>`},()=>{el.innerHTML='<p class="mu">تعذّر عرض الطلب.</p>'})}
+const o=s.data();localStorage.l=id;const keep=($("#tm")||{}).value||"";
+el.innerHTML=`<hr style="margin:12px 0;border-color:#fff2"><p><b>${e(o.service)}</b> <span class="tg wp">${e(o.st)}</span></p>${th(o)}${ta("tm","رسالة إضافية على نفس الطلب",keep)}<p><button class="b" data-id="${e(id)}" onclick="umsg(this.dataset.id)">إرسال</button></p>`},()=>{el.innerHTML='<p class="mu">تعذّر عرض الطلب.</p>'})}
 function umsg(id){const t=$("#tm").value.trim();if(!t)return;db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"u",x:t,t:Date.now()})}).then(()=>{$("#tm").value="";T("تم الإرسال")}).catch(err)}
 
 /* ---------- الأدمن ---------- */
@@ -145,14 +188,14 @@ if(u!=="spider")return fail();
 auth.signInWithEmailAndPassword(ADMIN_EMAIL,p).then(()=>{localStorage.sp_fail=0}).catch(fail)}
 function tabs(){
 if(tb=="o")return O.map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b><span class="mu">${f(o.created)}</span></div><p class="mu">${e(o.service)} — ${e(o.contact)}</p>${th(o)}${ta("r"+o.id,"الرد")}
-<div class="r" style="margin-top:8px"><button class="b s" onclick="rep('${o.id}')">إرسال الرد</button><select style="width:auto" onchange="setSt('${o.id}',this.value)">${ST.map(s=>`<option ${s==o.st?"selected":""}>${s}</option>`).join("")}</select><button class="b g s" onclick="delO('${o.id}')">حذف</button></div></div>`).join("")||'<p class="mu">لا توجد طلبات.</p>';
+<div class="r" style="margin-top:8px"><button class="b s" data-id="${e(o.id)}" onclick="rep(this.dataset.id)">إرسال الرد</button><select style="width:auto" data-id="${e(o.id)}" onchange="setSt(this.dataset.id,this.value)">${ST.map(s=>`<option ${s==o.st?"selected":""}>${s}</option>`).join("")}</select><button class="b g s" data-id="${e(o.id)}" onclick="delO(this.dataset.id)">حذف</button></div></div>`).join("")||'<p class="mu">لا توجد طلبات.</p>';
 if(tb=="s")return `<div class="st"><div><b>${V}</b>الزيارات</div><div><b>${O.length}</b>الطلبات</div>${ST.map(s=>`<div><b>${O.filter(o=>o.st==s).length}</b>${s}</div>`).join("")}</div>`;
 if(tb=="d")return `<div class="bx"><label>لون التمييز</label><input type="color" id="da" value="${C.a}"><label>لون الخلفية (غامق)</label><input type="color" id="db" value="${C.b}">${inp("di","رابط صورة الخلفية (اختياري)",(C.img||"").startsWith("data:")?"":C.img)}<label>أو ارفع صورة خلفية من جهازك</label><input type="file" id="dbf" accept="image/*"><p><button class="b" onclick="saveD()">حفظ</button> <button class="b g" onclick="C.a=D.a;C.b=D.b;C.img='';saveC()">افتراضي</button></p></div>`;
 if(tb=="p")return `<div class="bx">${inp("pw","عبارة الترحيب",C.w)}${ta("pi","التعريف",C.i)}${inp("pc","نص زر الطلب",C.c)}${inp("pt","تيك توك (بدون @)",C.t)}${ta("pu","التحديثات (سطر لكل تحديث)",C.u.join("\n"))}${ta("ps","الخدمات (سطر لكل خدمة: العنوان | الوصف)",C.s.map(s=>s.n+" | "+s.d).join("\n"))}<p><button class="b" onclick="saveP()">حفظ النصوص</button></p></div>
 <div class="bx"><h3>إضافة مشروع</h3>${inp("nn","الاسم")}${ta("nd","الوصف")}<label>النوع</label><select id="nt">${TY.map(t=>`<option>${t}</option>`).join("")}</select>${inp("nl","رابط التجربة")}<label>صورة الغلاف (اختياري)</label><input type="file" id="ni" accept="image/*"><label>الحالة</label><select id="ns"><option>مكتمل</option><option>قيد التطوير</option></select><p><button class="b" onclick="addP()">إضافة</button></p></div>
-${P.map(p=>`<div class="bx r" style="justify-content:space-between"><span><b>${e(p.n)}</b> <span class="tg">${e(p.t)}</span><span class="tg">${e(p.s)}</span></span><span><label class="b g s" style="cursor:pointer">صورة<input type="file" accept="image/*" hidden onchange="setImg('${p.id}',this)"></label> <button class="b g s" onclick="togP('${p.id}','${p.s}')">الحالة</button> <button class="b g s" onclick="delP('${p.id}')">حذف</button></span></div>`).join("")}`;
+${P.map(p=>`<div class="bx r" style="justify-content:space-between"><span><b>${e(p.n)}</b> <span class="tg">${e(p.t)}</span><span class="tg">${e(p.s)}</span></span><span><label class="b g s" style="cursor:pointer">صورة<input type="file" accept="image/*" hidden data-id="${e(p.id)}" onchange="setImg(this.dataset.id,this)"></label> <button class="b g s" data-id="${e(p.id)}" data-s="${e(p.s)}" onclick="togP(this.dataset.id,this.dataset.s)">الحالة</button> <button class="b g s" data-id="${e(p.id)}" onclick="delP(this.dataset.id)">حذف</button></span></div>`).join("")}`;
 if(tb=="a")return `<div class="bx">${ta("an","نص الإعلان (يظهر للجميع في الرئيسية)")}<p><button class="b" onclick="addA()">نشر</button></p></div>${C.n.map((a,i)=>`<div class="bx an r" style="justify-content:space-between"><span>${e(a.x)}</span><button class="b g s" onclick="C.n.splice(${i},1);saveC()">حذف</button></div>`).join("")}`;
-if(tb=="g")return `<div class="bx"><label>اختر صورة من جهازك</label><input type="file" id="gf" accept="image/*">${inp("gc","وصف الصورة (اختياري)")}<p><button class="b" onclick="addG()">رفع للمعرض</button></p></div><div class="ga">${G.map(g=>`<figure><img src="${e(g.src)}" alt=""><figcaption><button class="b g s" onclick="delP('${g.id}')">حذف</button></figcaption></figure>`).join("")}</div>`;
+if(tb=="g")return `<div class="bx"><label>اختر صورة من جهازك</label><input type="file" id="gf" accept="image/*">${inp("gc","وصف الصورة (اختياري)")}<p><button class="b" onclick="addG()">رفع للمعرض</button></p></div><div class="ga">${G.map(g=>`<figure><img src="${e(g.src)}" alt=""><figcaption><button class="b g s" data-id="${e(g.id)}" onclick="delP(this.dataset.id)">حذف</button></figcaption></figure>`).join("")}</div>`;
 if(tb=="m")return `<div class="bx"><label><input type="checkbox" id="mo" style="width:auto" ${C.m.on?"checked":""}> تفعيل وضع الصيانة (يقفل الموقع لكل الزوار)</label>${ta("mm","رسالة الصيانة",C.m.msg)}<p><button class="b" onclick="C.m={on:$('#mo').checked,msg:$('#mm').value};saveC()">حفظ</button></p><p class="mu">الأدمن يدخل دائماً من الرابط #admin</p></div>`}
 function rep(id){const t=$("#r"+id).value.trim();if(!t)return;const o=O.find(x=>x.id==id);
 db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"a",x:t,t:Date.now()}),st:o.st=="جديد"?"قيد التنفيذ":o.st}).then(()=>T("تم الرد")).catch(err)}
@@ -176,16 +219,17 @@ let k=location.hash.slice(1)||"h";if(!PG[k])k="h";
 const r=document.documentElement.style;r.setProperty("--a",C.a);r.setProperty("--bg",C.b);
 document.body.style.backgroundImage=C.img?`linear-gradient(#000a,#000a),url("${C.img.replace(/"/g,"")}")`:"";
 $("#nav").innerHTML='<span class="lg">SPIDER_DEV</span>'+Object.keys(PG).filter(x=>x!="admin"||adm()||k=="admin").map(x=>`<a class="${x==k?"on":""}" href="#${x}">${PG[x][0]}</a>`).join("");
-$("#ft").innerHTML=`SPIDER_DEV • تيك توك: <a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener">@${e(C.t)}</a> • <a href="#admin">SPIDER ADMIN</a>`;
+$("#ft").innerHTML=`SPIDER_DEV • <a href="#contact">طلب خدمة</a> • تيك توك: <a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener">@${e(C.t)}</a> • <a href="#admin">SPIDER ADMIN</a>`;
 if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
 $("#app").innerHTML=PG[k][1]();
-if(k=="contact"&&sessionStorage.l)track()}
+if(k=="contact"&&localStorage.l&&db)track();reveal()}
+function reveal(){const x=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){x.forEach(n=>n.classList.add('in'));return}const o=new IntersectionObserver(l=>l.forEach(y=>{if(y.isIntersecting){y.target.classList.add('in');o.unobserve(y.target)}}),{threshold:.08});x.forEach(n=>o.observe(n));setTimeout(()=>x.forEach(n=>n.classList.add('in')),1800)}
 addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
 
 /* ---------- التشغيل ---------- */
-if(FB.apiKey.startsWith("PUT")){
-$("#app").innerHTML='<div class="bx"><h2>باقي خطوة واحدة</h2><p>الصق إعدادات Firebase في أول السكربت (const FB) عشان تظهر تغييرات الأدمن للجميع.</p></div>';
-}else{
+route();
+if(typeof firebase==="undefined"){$("#app").insertAdjacentHTML("afterbegin",'<div class="wn">تعذّر الاتصال بالخادم. قد لا يعمل إرسال الطلبات الآن، حدّث الصفحة أو راسلني على تيك توك.</div>')}
+else if(!FB.apiKey.startsWith("PUT")){try{
 firebase.initializeApp(FB);db=firebase.firestore();auth=firebase.auth();
 db.doc("config/site").onSnapshot(s=>{C={...D,...(s.exists?s.data():{})};soft()},err);
 db.collection("projects").orderBy("ts").onSnapshot(s=>{const a=s.docs.map(d=>({id:d.id,...d.data()}));P=a.filter(x=>x.kind!="g");G=a.filter(x=>x.kind=="g");soft()},err);
@@ -193,9 +237,7 @@ db.doc("stats/site").onSnapshot(s=>{V=s.exists?s.data().visits:0;soft()},()=>{})
 if(!sessionStorage.v){sessionStorage.v=1;db.doc("stats/site").set({visits:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(()=>{})}
 auth.onAuthStateChanged(u=>{user=u;oUn&&oUn();O=[];
 if(adm())oUn=db.collection("orders").orderBy("created","desc").onSnapshot(s=>{O=s.docs.map(d=>({id:d.id,...d.data()}));soft()},err);
-route()});
-route();
-}
+route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
