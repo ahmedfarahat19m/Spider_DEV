@@ -6,6 +6,10 @@
 <title>SPIDER_DEV | مبرمج ومطوّر ألعاب Roblox</title>
 <meta name="description" content="SPIDER_DEV: تصميم خرائط Roblox، واجهات GUI، وبرمجة أنظمة داخل Roblox Studio. اطلب خدمتك وتابع طلبك من نفس الصفحة.">
 <meta name="theme-color" content="#12101c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="8-apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SPIDER_DEV"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="canonical" href="https://ahmedfarahat19m.github.io/Spider_DEV/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="SPIDER_DEV | مبرمج ومطوّر ألعاب Roblox">
@@ -140,6 +144,12 @@ footer{background:linear-gradient(transparent,#00000040)}
 @media (max-width:480px){.dh{grid-template-columns:1fr 1fr}}
 .ofb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.ofb input{grid-column:1/-1}.ofb .b{grid-column:1/-1;text-align:center}
 @media (min-width:640px){.ofb{grid-template-columns:2fr 1fr 1fr auto}.ofb input,.ofb .b{grid-column:auto}}
+/* ===== install prompt ===== */
+.ins{position:fixed;inset-inline:12px;bottom:76px;z-index:8;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;border:1px solid color-mix(in srgb,var(--a) 55%,#ffffff24);background:color-mix(in srgb,var(--bg) 92%,#000);box-shadow:0 14px 40px -12px #000;animation:up .5s both}
+.ins img{width:42px;height:42px;border-radius:11px;flex:none}
+.ins div{flex:1;font-size:14px;line-height:1.5}.ins b{display:block;font-size:15px}
+.ins .b{padding:6px 16px;flex:none}.ins .x{background:none;border:0;color:#aaa;font-size:22px;cursor:pointer;padding:0 6px;line-height:1}
+@media (min-width:641px){.ins{display:none}}
 </style>
 </head>
 <body>
@@ -296,6 +306,23 @@ $("#app").innerHTML=PG[k][1]();
 if(k=="contact"&&localStorage.l&&db)track();reveal()}
 function countUp(){document.querySelectorAll('.cu').forEach(el=>{const k=el.dataset.k,n=+el.dataset.n,from=SHOWN[k]??0;if(from===n){el.textContent=n;return}const go=()=>{SHOWN[k]=n;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n;return}const t0=performance.now(),d=1100;(function tick(t){const p=Math.min(1,(t-t0)/d),v=Math.round(from+(n-from)*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(tick)})(t0)};if(!('IntersectionObserver' in window)){go();return}const o=new IntersectionObserver(l=>{if(l[0].isIntersecting){o.disconnect();go()}},{threshold:.4});o.observe(el)})}
 function reveal(){countUp();const x=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){x.forEach(n=>n.classList.add('in'));return}const o=new IntersectionObserver(l=>l.forEach(y=>{if(y.isIntersecting){y.target.classList.add('in');o.unobserve(y.target)}}),{threshold:.08});x.forEach(n=>o.observe(n));setTimeout(()=>x.forEach(n=>n.classList.add('in')),1800)}
+/* ---------- تثبيت التطبيق ---------- */
+(function(){
+if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(x=>console.warn("sw",x)));
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+let ev=null;
+const hide=()=>{const n=document.getElementById("ins");n&&n.remove()};
+const show=ios=>{if(document.getElementById("ins")||standalone()||localStorage.pwa_x||location.hash=="#admin")return;
+const d=document.createElement("div");d.className="ins";d.id="ins";d.setAttribute("role","dialog");
+d.innerHTML='<img src="8-apple-touch-icon.png" alt="">'+(ios?'<div><b>ثبّت الموقع</b>اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".</div>':'<div><b>ثبّت الموقع</b>افتحه مثل أي تطبيق من شاشتك.</div><button class="b" id="insb">تثبيت</button>')+'<button class="x" id="insx" aria-label="إغلاق">×</button>';
+document.body.append(d);
+document.getElementById("insx").onclick=()=>{localStorage.pwa_x=1;hide()};
+const b=document.getElementById("insb");if(b)b.onclick=()=>{if(!ev)return;ev.prompt();ev.userChoice.finally(()=>{ev=null;hide()})}};
+addEventListener("beforeinstallprompt",x=>{x.preventDefault();ev=x;setTimeout(()=>show(false),4000)});
+addEventListener("appinstalled",hide);
+if(ios&&!standalone())setTimeout(()=>show(true),5000);
+})();
 addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
 
 /* ---------- التشغيل ---------- */
@@ -313,6 +340,7 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
 
 
 
