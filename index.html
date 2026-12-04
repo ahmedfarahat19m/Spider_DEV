@@ -156,6 +156,10 @@ body[data-k=contact] .ins,body[data-k=admin] .ins{display:none}
 @media (hover:hover){.bx:hover::after{opacity:1}}
 @keyframes fall{from{transform:translateY(-12vh) rotate(0);opacity:1}to{transform:translateY(112vh) rotate(380deg);opacity:.9}}
 .rain{position:fixed;top:0;z-index:20;pointer-events:none;animation:fall 2.4s ease-in forwards}
+html{scroll-behavior:smooth}
+#pb{position:fixed;top:0;inset-inline:0;height:3px;z-index:9;background:var(--a);box-shadow:0 0 10px var(--a);transform:scaleX(0);transform-origin:right;pointer-events:none}
+.pg{animation:up .4s both}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#pb{display:none}}
 </style>
 </head>
 <body>
@@ -340,7 +344,10 @@ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return T("🕷 اكتش
 T("🕷 اكتشفت السر!");
 for(let i=0;i<16;i++){const s=document.createElement("span");s.className="rain";s.textContent="🕷";s.style.left=Math.random()*94+"%";s.style.fontSize=(18+Math.random()*22)+"px";s.style.animationDelay=(Math.random()*.9)+"s";document.body.append(s);setTimeout(()=>s.remove(),3600)}})
 })();
-addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
+addEventListener("hashchange",()=>{window.scrollTo(0,0);route();const a=document.getElementById("app");a.classList.remove("pg");void a.offsetWidth;a.classList.add("pg")});
+(function(){const b=document.createElement("div");b.id="pb";document.body.append(b);let q=0;
+const u=()=>{q=0;const h=document.documentElement.scrollHeight-innerHeight;b.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")"};
+addEventListener("scroll",()=>{q||(q=requestAnimationFrame(u))},{passive:true});addEventListener("resize",u)})();
 
 /* ---------- التشغيل ---------- */
 route();
@@ -357,6 +364,7 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
 
 
 
