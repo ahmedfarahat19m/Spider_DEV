@@ -150,6 +150,12 @@ footer{background:linear-gradient(transparent,#00000040)}
 .ins div{flex:1;font-size:14px;line-height:1.5}.ins b{display:block;font-size:15px}
 .ins .b{padding:6px 16px;flex:none}.ins .x{background:none;border:0;color:#aaa;font-size:22px;cursor:pointer;padding:0 6px;line-height:1}
 @media (min-width:641px){.ins{display:none}}
+body[data-k=contact] .ins,body[data-k=admin] .ins{display:none}
+.bx{position:relative}
+.bx::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--a) 22%,transparent),transparent 70%)}
+@media (hover:hover){.bx:hover::after{opacity:1}}
+@keyframes fall{from{transform:translateY(-12vh) rotate(0);opacity:1}to{transform:translateY(112vh) rotate(380deg);opacity:.9}}
+.rain{position:fixed;top:0;z-index:20;pointer-events:none;animation:fall 2.4s ease-in forwards}
 </style>
 </head>
 <body>
@@ -323,6 +329,15 @@ addEventListener("beforeinstallprompt",x=>{x.preventDefault();ev=x;setTimeout(()
 addEventListener("appinstalled",hide);
 if(ios&&!standalone())setTimeout(()=>show(true),5000);
 })();
+/* ---------- لمسات تفاعلية ---------- */
+(function(){
+if(matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",ev=>{const b=ev.target.closest&&ev.target.closest(".bx");if(b){const r=b.getBoundingClientRect();b.style.setProperty("--mx",ev.clientX-r.left+"px");b.style.setProperty("--my",ev.clientY-r.top+"px")}},{passive:true});
+let n=0,t0=0;
+document.addEventListener("click",ev=>{const h=ev.target.closest&&ev.target.closest(".hero h1");if(!h)return;const now=Date.now();if(now-t0>2500)n=0;t0=now;if(++n<5)return;n=0;
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return T("🕷 اكتشفت السر!");
+T("🕷 اكتشفت السر!");
+for(let i=0;i<16;i++){const s=document.createElement("span");s.className="rain";s.textContent="🕷";s.style.left=Math.random()*94+"%";s.style.fontSize=(18+Math.random()*22)+"px";s.style.animationDelay=(Math.random()*.9)+"s";document.body.append(s);setTimeout(()=>s.remove(),3600)}})
+})();
 addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
 
 /* ---------- التشغيل ---------- */
@@ -340,6 +355,7 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
 
 
 
