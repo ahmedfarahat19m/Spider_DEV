@@ -320,7 +320,23 @@ function countUp(){document.querySelectorAll('.cu').forEach(el=>{const k=el.data
 function reveal(){countUp();const x=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){x.forEach(n=>n.classList.add('in'));return}const o=new IntersectionObserver(l=>l.forEach(y=>{if(y.isIntersecting){y.target.classList.add('in');o.unobserve(y.target)}}),{threshold:.08});x.forEach(n=>o.observe(n));setTimeout(()=>x.forEach(n=>n.classList.add('in')),1800)}
 /* ---------- تثبيت التطبيق ---------- */
 (function(){
-if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(x=>console.warn("sw",x)));
+/* تحديث تلقائي للتطبيق */
+(function(){
+if(location.protocol!=="https:"||!("serviceWorker" in navigator))return;
+let pend=false,base=null,reg=null;const had=!!navigator.serviceWorker.controller;
+const dirty=()=>{const a=document.activeElement;if(a&&a.tagName==="TEXTAREA")return true;return [...document.querySelectorAll("#app textarea,#app input")].some(i=>i.id!=="tc"&&!/hidden|file|checkbox|color/.test(i.type)&&i.value)};
+const go=()=>{pend=false;const l=+sessionStorage.up_t||0;if(Date.now()-l<6e4)return;sessionStorage.up_t=Date.now();T("تم تحديث الموقع");setTimeout(()=>location.reload(),1200)};
+const upd=()=>{if(dirty()){pend=true;return}go()};
+const tryPend=()=>{if(pend&&!dirty())go()};
+const hs=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h};
+const chk=()=>fetch(location.pathname+"?_chk="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():null).then(t=>{if(!t)return;const h=hs(t);if(base===null)base=h;else if(h!==base)upd()}).catch(()=>{});
+const ru=()=>{reg&&reg.update().catch(()=>{})};
+navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)upd()});
+addEventListener("hashchange",()=>{if(pend)go()});
+document.addEventListener("focusout",()=>setTimeout(tryPend,800));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){chk();ru()}else tryPend()});
+addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(r=>{reg=r;ru();setInterval(ru,18e5)}).catch(x=>console.warn("sw",x));chk();setInterval(chk,6e5)});
+})();
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
 let ev=null;
@@ -364,6 +380,7 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
 
 
 
