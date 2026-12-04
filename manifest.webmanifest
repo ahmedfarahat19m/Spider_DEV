@@ -1,0 +1,18 @@
+{
+  "name": "SPIDER_DEV | مبرمج ومطوّر ألعاب Roblox",
+  "short_name": "SPIDER_DEV",
+  "description": "خرائط وواجهات وأنظمة داخل Roblox Studio. اطلب خدمتك وتابع طلبك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12101c",
+  "theme_color": "#12101c",
+  "icons": [
+    {"src": "1-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "2-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "3-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
