@@ -221,7 +221,7 @@ return `<section class="rv"><h2>آراء العملاء</h2><div class="gr">${t.
 function home(){
 const ap=C.n.length?`<section class="rv"><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:"";
 const up=C.u.length?`<section class="rv"><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")}</div></section>`:"";
-const gl=G.length?`<div class="ga">${G.map(g=>`<figure><img loading="lazy" src="${e(g.src)}" alt="${e(g.cap||"عمل من SPIDER_DEV")}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:`<div class="empty">المعرض قيد التجهيز. الأعمال الجديدة تنزل هنا قريباً.</div>`;
+const gl=G.length?`<div class="ga">${G.map(g=>`<figure><img loading="lazy" decoding="async" src="${e(g.src)}" alt="${e(g.cap||"عمل من SPIDER_DEV")}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:`<div class="empty">المعرض قيد التجهيز. الأعمال الجديدة تنزل هنا قريباً.</div>`;
 const cs=[["p",P.length,"مشروع"]];if(OD>0)cs.push(["o",OD,"طلب مكتمل"]);if(V)cs.push(["v",V,"زيارة"]);
 const st=P.length||V?`<section class="rv"><h2>إحصائيات</h2><div class="sc">${cs.map(c=>`<div><b class="cu" data-k="${c[0]}" data-n="${+c[1]||0}">${SHOWN[c[0]]??0}</b>${c[2]}</div>`).join("")}</div></section>`:"";
 return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك <bdi dir="ltr">@${e(C.t)}</bdi></a></div></div>
@@ -235,7 +235,7 @@ ${up}${st}
 <section class="rv"><h2>أسئلة شائعة</h2>${FQ.map(q=>`<details class="bx"><summary>${q[0]}</summary><p>${q[1].replace("${e(C.t)}",e(C.t))}</p></details>`).join("")}</section>
 <section class="rv"><div class="band"><h2>عندك فكرة لعبة؟</h2><p>خلنا نحولها لواقع داخل Roblox Studio.</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">راسلني على تيك توك</a></div></div></section>`}
 function projects(){
-return `<section><h2>الأعمال</h2><div class="gr">${P.map(p=>`<div class="bx">${p.img?`<img class="cv" src="${e(p.img)}" alt="">`:""}<h3>${e(p.n)}</h3><p class="mu">${e(p.d)}</p><p><span class="tg">${e(p.t)}</span><span class="tg ${done(p)?"ok":"wp"}">${e(p.s)}</span></p>${p.l?`<a class="b s" href="${e(p.l)}" target="_blank" rel="noopener">جرّب المشروع</a>`:'<span class="mu">رابط التجربة غير متوفر.</span>'}</div>`).join("")||'<p class="mu">لا توجد مشاريع.</p>'}</div></section>`}
+return `<section><h2>الأعمال</h2><div class="gr">${P.map(p=>`<div class="bx">${p.img?`<img class="cv" loading="lazy" decoding="async" src="${e(p.img)}" alt="">`:""}<h3>${e(p.n)}</h3><p class="mu">${e(p.d)}</p><p><span class="tg">${e(p.t)}</span><span class="tg ${done(p)?"ok":"wp"}">${e(p.s)}</span></p>${p.l?`<a class="b s" href="${e(p.l)}" target="_blank" rel="noopener">جرّب المشروع</a>`:'<span class="mu">رابط التجربة غير متوفر.</span>'}</div>`).join("")||'<p class="mu">لا توجد مشاريع.</p>'}</div></section>`}
 function services(){
 return `<section><h2>الخدمات</h2><div class="gr">${C.s.map((s,i)=>`<div class="bx"><div class="sv">${IC[i%IC.length]}</div><h3>${e(s.n)}</h3><p class="mu">${e(s.d)}</p></div>`).join("")}</div><a class="b" href="#contact">${e(C.c)}</a></section>${freeBar()}`}
 let LO="";
@@ -382,6 +382,7 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
 
 
 
