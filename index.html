@@ -78,6 +78,7 @@ body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%
 .ga figcaption{position:absolute;bottom:0;inset-inline:0;padding:6px 10px;font-size:13px;background:linear-gradient(transparent,#000c)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+.gr.sg{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .hero{padding:64px 0 36px}
 .hero h1{max-width:16ch}
 .bdg{display:inline-block;font-size:14px;color:var(--a);border:1px solid var(--a);padding:2px 14px;border-radius:99px;margin-bottom:14px;background:color-mix(in srgb,var(--a) 10%,transparent)}
@@ -139,7 +140,7 @@ const gl=G.length?`<div class="ga">${G.map(g=>`<figure><img loading="lazy" src="
 const st=P.length?`<section class="rv"><h2>إحصائيات</h2><div class="st"><div><b>${P.length}</b>مشروع</div><div><b>${P.filter(done).length}</b>مكتمل</div>${V?`<div><b>${V}</b>زيارة</div>`:""}</div></section>`:"";
 return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك @${e(C.t)}</a></div></div>
 ${ap}
-<section class="rv"><h2>الخدمات</h2><div class="gr">${C.s.map((x,i)=>`<div class="bx"><div class="sv">${IC[i%IC.length]}</div><h3>${e(x.n)}</h3><p class="mu">${e(x.d)}</p></div>`).join("")}</div></section>
+<section class="rv"><h2>الخدمات</h2><div class="gr sg">${C.s.map((x,i)=>`<div class="bx"><div class="sv">${IC[i%IC.length]}</div><h3>${e(x.n)}</h3><p class="mu">${e(x.d)}</p></div>`).join("")}</div></section>
 <section class="rv"><h2>كيف تطلب؟</h2><div class="stp"><div class="bx"><h3>اكتب طلبك</h3><p class="mu">اختر الخدمة وشرح فكرتك مع يوزر Roblox أو تيك توك.</p></div><div class="bx"><h3>احتفظ برقم الطلب</h3><p class="mu">يظهر لك رقم طلب فور الإرسال.</p></div><div class="bx"><h3>تابع من نفس الصفحة</h3><p class="mu">تشوف الحالة والردود وتكتب رسائل إضافية على نفس الطلب.</p></div></div></section>
 <section class="rv"><h2>المعرض</h2>${gl}</section>
 ${up}${st}
@@ -241,3 +242,4 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
