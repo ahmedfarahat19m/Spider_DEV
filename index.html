@@ -157,14 +157,14 @@ const saveC=()=>db.doc("config/site").set(C).then(()=>T("تم الحفظ، وي�
 
 /* ---------- الصفحات ---------- */
 const IC=["🗺️","🎛️","⚙️","🛠️"],ttk=()=>`https://www.tiktok.com/@${e(C.t)}`;
-const FQ=[["كيف أطلب خدمة؟","افتح صفحة طلب خدمة، اكتب اسمك ووسيلة التواصل (يوزر Roblox أو تيك توك) واختر الخدمة واشرح فكرتك، ثم اضغط إرسال."],["كيف أعرف حالة طلبي؟","بعد الإرسال يظهر لك رقم طلب. احتفظ به وادخله في خانة متابعة طلب لتشوف الحالة والردود وتكتب رسائل إضافية."],["نسيت رقم الطلب، وش أسوي؟","راسلني على تيك توك @"+"${e(C.t)}"+" وقل لي اسمك وتفاصيل طلبك."],["كم السعر؟","السعر يتحدد حسب تفاصيل طلبك. اكتب فكرتك في الطلب وأرد عليك."]];
+const FQ=[["كيف أطلب خدمة؟","افتح صفحة طلب خدمة، اكتب اسمك ووسيلة التواصل (يوزر Roblox أو تيك توك) واختر الخدمة واشرح فكرتك، ثم اضغط إرسال."],["كيف أعرف حالة طلبي؟","بعد الإرسال يظهر لك رقم طلب. احتفظ به وادخله في خانة متابعة طلب لتشوف الحالة والردود وتكتب رسائل إضافية."],["نسيت رقم الطلب، وش أسوي؟","راسلني على تيك توك <bdi dir=\"ltr\">@"+"${e(C.t)}"+"</bdi> وقل لي اسمك وتفاصيل طلبك."],["كم السعر؟","السعر يتحدد حسب تفاصيل طلبك. اكتب فكرتك في الطلب وأرد عليك."]];
 function home(){
 const ap=C.n.length?`<section class="rv"><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:"";
 const up=C.u.length?`<section class="rv"><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")}</div></section>`:"";
 const gl=G.length?`<div class="ga">${G.map(g=>`<figure><img loading="lazy" src="${e(g.src)}" alt="${e(g.cap||"عمل من SPIDER_DEV")}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:`<div class="empty">المعرض قيد التجهيز. الأعمال الجديدة تنزل هنا قريباً.</div>`;
 const cs=[["p",P.length,"مشروع"]];if(OD>0)cs.push(["o",OD,"طلب مكتمل"]);if(V)cs.push(["v",V,"زيارة"]);
 const st=P.length||V?`<section class="rv"><h2>إحصائيات</h2><div class="sc">${cs.map(c=>`<div><b class="cu" data-k="${c[0]}" data-n="${+c[1]||0}">${SHOWN[c[0]]??0}</b>${c[2]}</div>`).join("")}</div></section>`:"";
-return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك @${e(C.t)}</a></div></div>
+return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك <bdi dir="ltr">@${e(C.t)}</bdi></a></div></div>
 ${ap}
 <section class="rv"><h2>الخدمات</h2><div class="gr sg">${C.s.map((x,i)=>`<div class="bx"><div class="sv">${IC[i%IC.length]}</div><h3>${e(x.n)}</h3><p class="mu">${e(x.d)}</p></div>`).join("")}</div></section>
 <section class="rv"><h2>كيف تطلب؟</h2><div class="stp"><div class="bx"><h3>اكتب طلبك</h3><p class="mu">اختر الخدمة وشرح فكرتك مع يوزر Roblox أو تيك توك.</p></div><div class="bx"><h3>احتفظ برقم الطلب</h3><p class="mu">يظهر لك رقم طلب فور الإرسال.</p></div><div class="bx"><h3>تابع من نفس الصفحة</h3><p class="mu">تشوف الحالة والردود وتكتب رسائل إضافية على نفس الطلب.</p></div></div></section>
@@ -247,7 +247,7 @@ const r=document.documentElement.style;r.setProperty("--a",C.a);r.setProperty("-
 document.body.style.backgroundImage=C.img?`linear-gradient(#000a,#000a),url("${C.img.replace(/"/g,"")}")`:"";
 $("#nav").innerHTML='<span class="lg">SPIDER_DEV</span>'+Object.keys(PG).filter(x=>x!="admin"||adm()||k=="admin").map(x=>`<a class="${x==k?"on":""}" href="#${x}">${PG[x][0]}</a>`).join("");
 document.body.dataset.k=k;$("#fab").textContent=C.c;
-$("#ft").innerHTML=`SPIDER_DEV • <a href="#contact">طلب خدمة</a> • تيك توك: <a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener">@${e(C.t)}</a> • <a href="#admin">SPIDER ADMIN</a>`;
+$("#ft").innerHTML=`SPIDER_DEV • <a href="#contact">طلب خدمة</a> • تيك توك: <a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener"><bdi dir="ltr">@${e(C.t)}</bdi></a> • <a href="#admin">SPIDER ADMIN</a>`;
 if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
 $("#app").innerHTML=PG[k][1]();
 if(k=="contact"&&localStorage.l&&db)track();reveal()}
@@ -270,6 +270,7 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
 
 
 
