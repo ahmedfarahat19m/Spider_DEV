@@ -49,691 +49,153 @@ textarea{min-height:80px}
 footer{border-top:1px solid #fff2;margin-top:30px;padding:20px 0;color:#aaa;font-size:14px}
 .mt{min-height:70vh;display:grid;place-content:center;text-align:center;gap:10px}
 .mt h1{margin:auto}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes dr{to{transform:translate(60px,-40px) scale(1.2)}}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:-120px;bottom:-160px;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--a) 35%,transparent),transparent 65%);filter:blur(30px);animation:dr 9s ease-in-out infinite alternate}
+.hero{position:relative}
+.hero h1{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--a) 55%,transparent))}
+.hero::after{content:"🕷";position:absolute;top:30px;inset-inline-end:6%;font-size:46px;animation:fl 4s ease-in-out infinite}
+.gr>.bx{animation:up .6s both}
+.bx{transition:transform .25s,box-shadow .25s}
+.bx:hover{transform:translateY(-3px);box-shadow:0 14px 40px -16px var(--a)}
+.cv{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
+.ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ga figure{margin:0;border-radius:14px;overflow:hidden;position:relative;border:1px solid #fff2}
+.ga img{width:100%;height:150px;object-fit:cover;display:block;transition:transform .4s}
+.ga figure:hover img{transform:scale(1.08)}
+.ga figcaption{position:absolute;bottom:0;inset-inline:0;padding:6px 10px;font-size:13px;background:linear-gradient(transparent,#000c)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <nav><div class="w" id="nav"></div></nav>
-<main class="w" id="app"></main>
+<main class="w" id="app"><p class="mu" style="padding:40px 0">جاري التحميل...</p></main>
 <footer><div class="w" id="ft"></div></footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
-/* ===== إعدادات Firebase ===== */
-const FB={
-apiKey:"AIzaSyB4g-iE-CRjNOEpcu8iJ0QzUgaM9j0dZVM",
-authDomain:"spider-7d364.firebaseapp.com",
-projectId:"spider-7d364",
-appId:"1:507159418903:web:4640b231dbc6de36a86452"
-};
+/* ===== 1) الصق إعدادات Firebase هنا ===== */
+const FB={apiKey:"AIzaSyB4g-iE-CRjNOEpcu8iJ0QzUgaM9j0dZVM",authDomain:"spider-7d364.firebaseapp.com",projectId:"spider-7d364",appId:"1:507159418903:web:4640b231dbc6de36a86452"};
+const ADMIN_EMAIL="spider@spiderdev.site"; /* حساب الأدمن في Firebase Authentication */
 
-const ADMIN_EMAIL="spider@spiderdev.site";
-
-const ST=["جديد","قيد التنفيذ","مكتمل","مرفوض"];
-const TY=["ماب","GUI","سكربت","نظام"];
-
-const D={
-w:"أهلاً بك في عالم SPIDER_DEV",
-i:"مبرمج ومطوّر ألعاب Roblox. أصمّم الخرائط والواجهات وأبرمج الأنظمة داخل Roblox Studio، وأطوّر مشروعك أو أعدّل عليه.",
-c:"طلب خدمة",
-t:"spider.and.roblox.1",
-a:"#E23B4E",
-b:"#12101c",
-img:"",
-u:["إطلاق الموقع الجديد","فتح استقبال طلبات الخدمات"],
-s:[
-{n:"تصميم خرائط Roblox",d:"خرائط كاملة بتفاصيل وأجواء تناسب فكرة لعبتك."},
-{n:"تصميم واجهات GUI",d:"واجهات واضحة للقوائم والمتاجر والـ HUD."},
-{n:"برمجة أنظمة داخل Roblox Studio",d:"متاجر وحفظ وأحداث وصلاحيات."},
-{n:"تطوير وتعديل المشاريع",d:"إصلاح الأخطاء وإضافة ميزات لمشروعك."}
-],
-n:[],
-m:{on:false,msg:"الموقع تحت الصيانة، نرجع لكم قريباً."}
-};
-
-let C={...D},P=[],O=[],V=0,tb="o",user=null;
-let tUn=null,oUn=null,db,auth,ready=false;
-
-const $=s=>document.querySelector(s);
-const e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const f=t=>new Date(t).toLocaleString("ar");
-const adm=()=>!!user&&user.email===ADMIN_EMAIL;
-
-const T=m=>{
-let x=document.createElement("div");
-x.className="t";
-x.textContent=m;
-document.body.append(x);
-setTimeout(()=>x.remove(),2600);
-};
-
-const err=x=>{
-console.error(x);
-T("ما تم الحفظ. تأكد من الصلاحيات والاتصال");
-};
-
-const th=o=>(o.messages||[]).map(m=>`
-<div class="m ${m.f}">
-<small>${m.f=="a"?"SPIDER ADMIN":e(o.name)} • ${f(m.t)}</small>
-${e(m.x)}
-</div>`).join("");
-
-const inp=(id,l,v="")=>`
-<label>${l}</label><input id="${id}" value="${e(v)}">`;
-
-const ta=(id,l,v="")=>`
-<label>${l}</label><textarea id="${id}">${e(v)}</textarea>`;
-
-const done=p=>/مكتمل|completed|done/i.test(
-String(p?.s??p?.status??p?.st??"")
-);
-
-const soft=()=>{
-const a=document.activeElement;
-if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;
-route();
-};
-
-const saveC=()=>db.doc("config/site").set(C)
-.then(()=>T("تم الحفظ، ويظهر للجميع"))
-.catch(err);
+const ST=["جديد","قيد التنفيذ","مكتمل","مرفوض"],TY=["ماب","GUI","سكربت","نظام"];
+const D={w:"أهلاً بك في عالم SPIDER_DEV",i:"مبرمج ومطوّر ألعاب Roblox. أصمّم الخرائط والواجهات وأبرمج الأنظمة داخل Roblox Studio، وأطوّر مشروعك أو أعدّل عليه.",c:"طلب خدمة",t:"spider.and.roblox.1",a:"#E23B4E",b:"#12101c",img:"",u:["إطلاق الموقع الجديد","فتح استقبال طلبات الخدمات"],
+s:[{n:"تصميم خرائط Roblox",d:"خرائط كاملة بتفاصيل وأجواء تناسب فكرة لعبتك."},{n:"تصميم واجهات GUI",d:"واجهات واضحة للقوائم والمتاجر والـ HUD."},{n:"برمجة أنظمة داخل Roblox Studio",d:"متاجر وحفظ وأحداث وصلاحيات."},{n:"تطوير وتعديل المشاريع",d:"إصلاح الأخطاء وإضافة ميزات لمشروعك."}],
+n:[],m:{on:false,msg:"الموقع تحت الصيانة، نرجع لكم قريباً."}};
+let C={...D},P=[],G=[],O=[],V=0,tb="o",user=null,tUn=null,oUn=null,db,auth;
+const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),f=t=>new Date(t).toLocaleString("ar"),adm=()=>!!user&&user.email===ADMIN_EMAIL;
+const T=m=>{let x=document.createElement("div");x.className="t";x.textContent=m;document.body.append(x);setTimeout(()=>x.remove(),2600)};
+const err=x=>{console.error(x);T("ما تم الحفظ. تأكد من الصلاحيات والاتصال")};
+const th=o=>(o.messages||[]).map(m=>`<div class="m ${m.f}"><small>${m.f=="a"?"SPIDER ADMIN":e(o.name)} • ${f(m.t)}</small>${e(m.x)}</div>`).join("");
+const inp=(id,l,v="")=>`<label>${l}</label><input id="${id}" value="${e(v)}">`;
+const ta=(id,l,v="")=>`<label>${l}</label><textarea id="${id}">${e(v)}</textarea>`;
+const done=p=>/مكتمل|completed|done/i.test(String((p&&p.s)||""));
+function pick(el,max,q,cb){const f=el&&el.files[0];if(!f)return cb("");const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",q);u.length>900000?T("الصورة كبيرة، اختر صورة أصغر"):cb(u)};i.onerror=()=>T("الملف مو صورة صالحة");i.src=r.result};r.readAsDataURL(f)}
+const soft=()=>{const k=location.hash.slice(1)||"h",a=document.activeElement;if(["contact","admin"].includes(k)&&a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;route()};
+const saveC=()=>db.doc("config/site").set(C).then(()=>T("تم الحفظ، ويظهر للجميع")).catch(err);
 
 /* ---------- الصفحات ---------- */
-
 function home(){
-return `
-<div class="hero">
-<h1>🕷 ${e(C.w)}</h1>
-<p>${e(C.i)}</p>
-<a class="b" href="#contact">${e(C.c)}</a>
-<a class="b g" href="#projects">الأعمال</a>
-</div>
-
-${C.n.length?`
-<section>
-<h2>إعلانات</h2>
-${C.n.slice().reverse().map(a=>`
-<div class="bx an">
-<small class="mu">${f(a.t)}</small>
-<div>${e(a.x)}</div>
-</div>`).join("")}
-</section>`:""}
-
-<section>
-<h2>آخر التحديثات</h2>
-<div class="bx">
-${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")||
-'<span class="mu">لا توجد تحديثات.</span>'}
-</div>
-</section>
-
-<section>
-<h2>إحصائيات الموقع</h2>
-<div class="st">
-<div><b>${V}</b>زيارة</div>
-<div><b>${P.length}</b>مشروع</div>
-<div><b>${P.filter(done).length}</b>مكتمل</div>
-</div>
-</section>`;
-}
-
+return `<div class="hero"><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><a class="b" href="#contact">${e(C.c)}</a> <a class="b g" href="#projects">الأعمال</a></div>
+${C.n.length?`<section><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:""}
+<section><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")||'<span class="mu">لا توجد تحديثات.</span>'}</div></section>
+${G.length?`<section><h2>المعرض</h2><div class="ga">${G.map(g=>`<figure><img src="${e(g.src)}" alt="${e(g.cap)}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div></section>`:""}
+<section><h2>إحصائيات الموقع</h2><div class="st"><div><b>${V}</b>زيارة</div><div><b>${P.length}</b>مشروع</div><div><b>${P.filter(done).length}</b>مكتمل</div></div></section>`}
 function projects(){
-return `
-<section>
-<h2>الأعمال</h2>
-<div class="gr">
-${P.map(p=>`
-<div class="bx">
-<h3>${e(p.n)}</h3>
-<p class="mu">${e(p.d)}</p>
-<p>
-<span class="tg">${e(p.t)}</span>
-<span class="tg ${done(p)?"ok":"wp"}">${e(p.s)}</span>
-</p>
-${p.l?
-`<a class="b s" href="${e(p.l)}" target="_blank" rel="noopener">جرّب المشروع</a>`:
-'<span class="mu">رابط التجربة غير متوفر.</span>'}
-</div>`).join("")||
-'<p class="mu">لا توجد مشاريع.</p>'}
-</div>
-</section>`;
-}
-
+return `<section><h2>الأعمال</h2><div class="gr">${P.map(p=>`<div class="bx">${p.img?`<img class="cv" src="${e(p.img)}" alt="">`:""}<h3>${e(p.n)}</h3><p class="mu">${e(p.d)}</p><p><span class="tg">${e(p.t)}</span><span class="tg ${done(p)?"ok":"wp"}">${e(p.s)}</span></p>${p.l?`<a class="b s" href="${e(p.l)}" target="_blank" rel="noopener">جرّب المشروع</a>`:'<span class="mu">رابط التجربة غير متوفر.</span>'}</div>`).join("")||'<p class="mu">لا توجد مشاريع.</p>'}</div></section>`}
 function services(){
-return `
-<section>
-<h2>الخدمات</h2>
-<div class="gr">
-${C.s.map(s=>`
-<div class="bx">
-<h3>${e(s.n)}</h3>
-<p class="mu">${e(s.d)}</p>
-</div>`).join("")}
-</div>
-<a class="b" href="#contact">${e(C.c)}</a>
-</section>`;
-}
-
+return `<section><h2>الخدمات</h2><div class="gr">${C.s.map(s=>`<div class="bx"><h3>${e(s.n)}</h3><p class="mu">${e(s.d)}</p></div>`).join("")}</div><a class="b" href="#contact">${e(C.c)}</a></section>`}
 function contact(){
-return `
-<section>
-<h2>طلب جديد</h2>
-<div class="bx">
-${inp("on","الاسم")}
-${inp("oc","التواصل (يوزر Roblox أو تيك توك)")}
-<label>الخدمة</label>
-<select id="os">
-${C.s.map(s=>`<option>${e(s.n)}</option>`).join("")}
-</select>
-${ta("od","تفاصيل الطلب")}
-<p><button class="b" onclick="newO()">إرسال الطلب</button></p>
-</div>
-</section>
-
-<section>
-<h2>متابعة طلب</h2>
-<div class="bx">
-<label>رقم الطلب</label>
-<div class="r">
-<input id="tc" style="flex:1" placeholder="SP-XXXXXX"
-value="${e(sessionStorage.l||"")}">
-<button class="b g" onclick="track()">عرض</button>
-</div>
-<div id="tr"></div>
-</div>
-</section>`;
-}
-
+return `<section><h2>طلب جديد</h2><div class="bx">${inp("on","الاسم")}${inp("oc","التواصل (يوزر Roblox أو تيك توك)")}
+<label>الخدمة</label><select id="os">${C.s.map(s=>`<option>${e(s.n)}</option>`).join("")}</select>${ta("od","تفاصيل الطلب")}
+<p><button class="b" onclick="newO()">إرسال الطلب</button></p></div></section>
+<section><h2>متابعة طلب</h2><div class="bx"><label>رقم الطلب</label><div class="r"><input id="tc" style="flex:1" placeholder="SP-XXXXXX" value="${e(sessionStorage.l||"")}"><button class="b g" onclick="track()">عرض</button></div><div id="tr"></div></div></section>`}
 function newO(){
-const name=$("#on").value.trim();
-const c=$("#oc").value.trim();
-const d=$("#od").value.trim();
-
+const name=$("#on").value.trim(),c=$("#oc").value.trim(),d=$("#od").value.trim();
 if(!name||!c||!d)return T("عبّي الاسم والتواصل والتفاصيل");
-if(!db)return T("الخدمة غير متاحة حاليًا، حاول مرة ثانية");
-
 const id="SP-"+Math.random().toString(36).slice(2,8).toUpperCase();
-
-db.doc("orders/"+id).set({
-name,
-contact:c,
-service:$("#os").value,
-st:"جديد",
-created:Date.now(),
-messages:[{f:"u",x:d,t:Date.now()}]
-})
-.then(()=>{
-sessionStorage.l=id;
-T("وصل طلبك. رقمه: "+id);
-route();
-})
-.catch(err);
-}
-
+db.doc("orders/"+id).set({name,contact:c,service:$("#os").value,st:"جديد",created:Date.now(),messages:[{f:"u",x:d,t:Date.now()}]})
+.then(()=>{sessionStorage.l=id;T("وصل طلبك. رقمه: "+id);route()}).catch(err)}
 function track(){
-const id=$("#tc").value.trim().toUpperCase();
-const el=$("#tr");
-if(!id)return;
-if(!db)return T("الخدمة غير متاحة حاليًا");
-
+const id=$("#tc").value.trim().toUpperCase(),el=$("#tr");if(!id)return;
 tUn&&tUn();
-
 tUn=db.doc("orders/"+id).onSnapshot(s=>{
-if(!s.exists){
-el.innerHTML='<p class="mu">ما لقينا طلب بهذا الرقم.</p>';
-return;
-}
-
-const o=s.data();
-sessionStorage.l=id;
-const keep=($("#tm")||{}).value||"";
-
-el.innerHTML=`
-<hr style="margin:12px 0;border-color:#fff2">
-<p><b>${e(o.service)}</b>
-<span class="tg wp">${e(o.st)}</span></p>
-${th(o)}
-${ta("tm","رسالة إضافية على نفس الطلب",keep)}
-<p><button class="b" onclick="umsg('${id}')">إرسال</button></p>
-`;
-},()=>{
-el.innerHTML='<p class="mu">تعذّر عرض الطلب.</p>';
-});
-}
-
-function umsg(id){
-const t=$("#tm").value.trim();
-if(!t)return;
-
-db.doc("orders/"+id).update({
-messages:firebase.firestore.FieldValue.arrayUnion({
-f:"u",x:t,t:Date.now()
-})
-})
-.then(()=>{
-$("#tm").value="";
-T("تم الإرسال");
-})
-.catch(err);
-}
+if(!s.exists){el.innerHTML='<p class="mu">ما لقينا طلب بهذا الرقم.</p>';return}
+const o=s.data();sessionStorage.l=id;const keep=($("#tm")||{}).value||"";
+el.innerHTML=`<hr style="margin:12px 0;border-color:#fff2"><p><b>${e(o.service)}</b> <span class="tg wp">${e(o.st)}</span></p>${th(o)}${ta("tm","رسالة إضافية على نفس الطلب",keep)}<p><button class="b" onclick="umsg('${id}')">إرسال</button></p>`},()=>{el.innerHTML='<p class="mu">تعذّر عرض الطلب.</p>'})}
+function umsg(id){const t=$("#tm").value.trim();if(!t)return;db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"u",x:t,t:Date.now()})}).then(()=>{$("#tm").value="";T("تم الإرسال")}).catch(err)}
 
 /* ---------- الأدمن ---------- */
-
 const banLeft=()=>Math.max(0,(+localStorage.sp_ban||0)-Date.now());
-
 function admin(){
-if(!adm()){
-const bl=banLeft();
-
-return `
-<section>
-<h2>دخول SPIDER ADMIN</h2>
-<div class="bx" style="max-width:360px">
-${bl?
-`<p>تم حظر الدخول بسبب محاولات خاطئة. المتبقي حوالي ${Math.ceil(bl/36e5)} ساعة.</p>`:
-`${inp("au","اسم المستخدم")}
-<label>كلمة المرور</label>
-<input id="ap" type="password">
-<p><button class="b" onclick="login()">دخول</button></p>`
-}
-</div>
-</section>`;
-}
-
-const N={
-o:"الطلبات",
-s:"الإحصائيات",
-d:"التصميم",
-p:"الصفحات",
-a:"الإعلانات",
-m:"الصيانة"
-};
-
-return `
-<section>
-<div class="r" style="justify-content:space-between">
-<h2>لوحة SPIDER ADMIN</h2>
-<button class="b g s" onclick="auth.signOut();location.hash='#h'">خروج</button>
-</div>
-
-<div class="tb">
-${Object.keys(N).map(k=>`
-<button class="${tb==k?"on":""}"
-onclick="tb='${k}';route()">${N[k]}</button>
-`).join("")}
-</div>
-${tabs()}
-</section>`;
-}
-
-function fail(){
-const n=(+localStorage.sp_fail||0)+1;
-
-if(n>=4){
-localStorage.sp_ban=Date.now()+864e5;
-localStorage.sp_fail=0;
-T("تم حظرك يوم كامل");
-route();
-}else{
-localStorage.sp_fail=n;
-T("بيانات غير صحيحة. المحاولات المتبقية: "+(4-n));
-}
-}
-
+if(!adm()){const bl=banLeft();return `<section><h2>دخول SPIDER ADMIN</h2><div class="bx" style="max-width:360px">${bl?`<p>تم حظر الدخول بسبب محاولات خاطئة. المتبقي حوالي ${Math.ceil(bl/36e5)} ساعة.</p>`:`${inp("au","اسم المستخدم")}<label>كلمة المرور</label><input id="ap" type="password"><p><button class="b" onclick="login()">دخول</button></p>`}</div></section>`}
+const N={o:"الطلبات",s:"الإحصائيات",d:"التصميم",p:"الصفحات",g:"المعرض",a:"الإعلانات",m:"الصيانة"};
+return `<section><div class="r" style="justify-content:space-between"><h2>لوحة SPIDER ADMIN</h2><button class="b g s" onclick="auth.signOut();location.hash='#h'">خروج</button></div>
+<div class="tb">${Object.keys(N).map(k=>`<button class="${tb==k?"on":""}" onclick="tb='${k}';route()">${N[k]}</button>`).join("")}</div>${tabs()}</section>`}
+function fail(){const n=(+localStorage.sp_fail||0)+1;
+if(n>=4){localStorage.sp_ban=Date.now()+864e5;localStorage.sp_fail=0;T("تم حظرك يوم كامل");route()}
+else{localStorage.sp_fail=n;T("بيانات غير صحيحة. المحاولات المتبقية: "+(4-n))}}
 function login(){
 if(banLeft())return route();
-
-const u=$("#au").value.trim();
-const p=$("#ap").value;
-
+const u=$("#au").value.trim(),p=$("#ap").value;
 if(u!=="spider")return fail();
-
-auth.signInWithEmailAndPassword(ADMIN_EMAIL,p)
-.then(()=>{localStorage.sp_fail=0;})
-.catch(fail);
-}
-
+auth.signInWithEmailAndPassword(ADMIN_EMAIL,p).then(()=>{localStorage.sp_fail=0}).catch(fail)}
 function tabs(){
-
-if(tb=="o")return O.map(o=>`
-<div class="bx">
-<div class="r" style="justify-content:space-between">
-<b>${e(o.id)} • ${e(o.name)}</b>
-<span class="mu">${f(o.created)}</span>
-</div>
-<p class="mu">${e(o.service)} — ${e(o.contact)}</p>
-${th(o)}
-${ta("r"+o.id,"الرد")}
-<div class="r" style="margin-top:8px">
-<button class="b s" onclick="rep('${o.id}')">إرسال الرد</button>
-<select style="width:auto" onchange="setSt('${o.id}',this.value)">
-${ST.map(s=>`
-<option ${s==o.st?"selected":""}>${s}</option>
-`).join("")}
-</select>
-<button class="b g s" onclick="delO('${o.id}')">حذف</button>
-</div>
-</div>`).join("")||'<p class="mu">لا توجد طلبات.</p>';
-
-if(tb=="s")return `
-<div class="st">
-<div><b>${V}</b>الزيارات</div>
-<div><b>${O.length}</b>الطلبات</div>
-${ST.map(s=>`
-<div><b>${O.filter(o=>o.st==s).length}</b>${s}</div>
-`).join("")}
-</div>`;
-
-if(tb=="d")return `
-<div class="bx">
-<label>لون التمييز</label>
-<input type="color" id="da" value="${C.a}">
-<label>لون الخلفية (غامق)</label>
-<input type="color" id="db" value="${C.b}">
-${inp("di","رابط صورة الخلفية (اختياري)",C.img)}
-<p>
-<button class="b" onclick="saveD()">حفظ</button>
-<button class="b g" onclick="C.a=D.a;C.b=D.b;C.img='';saveC()">افتراضي</button>
-</p>
-</div>`;
-
-if(tb=="p")return `
-<div class="bx">
-${inp("pw","عبارة الترحيب",C.w)}
-${ta("pi","التعريف",C.i)}
-${inp("pc","نص زر الطلب",C.c)}
-${inp("pt","تيك توك (بدون @)",C.t)}
-${ta("pu","التحديثات (سطر لكل تحديث)",C.u.join("\n"))}
-${ta("ps","الخدمات (سطر لكل خدمة: العنوان | الوصف)",
-C.s.map(s=>s.n+" | "+s.d).join("\n"))}
-<p><button class="b" onclick="saveP()">حفظ النصوص</button></p>
-</div>
-
-<div class="bx">
-<h3>إضافة مشروع</h3>
-${inp("nn","الاسم")}
-${ta("nd","الوصف")}
-<label>النوع</label>
-<select id="nt">${TY.map(t=>`<option>${t}</option>`).join("")}</select>
-${inp("nl","رابط التجربة")}
-<label>الحالة</label>
-<select id="ns">
-<option>مكتمل</option>
-<option>قيد التطوير</option>
-</select>
-<p><button class="b" onclick="addP()">إضافة</button></p>
-</div>
-
-${P.map(p=>`
-<div class="bx r" style="justify-content:space-between">
-<span>
-<b>${e(p.n)}</b>
-<span class="tg">${e(p.t)}</span>
-<span class="tg">${e(p.s)}</span>
-</span>
-<span>
-<button class="b g s" onclick="togP('${p.id}','${p.s}')">الحالة</button>
-<button class="b g s" onclick="delP('${p.id}')">حذف</button>
-</span>
-</div>`).join("")}`;
-
-if(tb=="a")return `
-<div class="bx">
-${ta("an","نص الإعلان (يظهر للجميع في الرئيسية)")}
-<p><button class="b" onclick="addA()">نشر</button></p>
-</div>
-${C.n.map((a,i)=>`
-<div class="bx an r" style="justify-content:space-between">
-<span>${e(a.x)}</span>
-<button class="b g s" onclick="C.n.splice(${i},1);saveC()">حذف</button>
-</div>`).join("")}`;
-
-if(tb=="m")return `
-<div class="bx">
-<label>
-<input type="checkbox" id="mo" style="width:auto" ${C.m.on?"checked":""}>
-تفعيل وضع الصيانة (يقفل الموقع لكل الزوار)
-</label>
-${ta("mm","رسالة الصيانة",C.m.msg)}
-<p><button class="b" onclick="C.m={on:$('#mo').checked,msg:$('#mm').value};saveC()">حفظ</button></p>
-<p class="mu">الأدمن يدخل دائماً من الرابط #admin</p>
-</div>`;
-}
-
-function rep(id){
-const t=$("#r"+id).value.trim();
-if(!t)return;
-
-const o=O.find(x=>x.id==id);
-
-db.doc("orders/"+id).update({
-messages:firebase.firestore.FieldValue.arrayUnion({
-f:"a",x:t,t:Date.now()
-}),
-st:o.st=="جديد"?"قيد التنفيذ":o.st
-})
-.then(()=>T("تم الرد"))
-.catch(err);
-}
-
-function setSt(id,s){
-db.doc("orders/"+id).update({st:s})
-.then(()=>T("تم التحديث"))
-.catch(err);
-}
-
-function delO(id){
-if(confirm("حذف الطلب؟"))
-db.doc("orders/"+id).delete().catch(err);
-}
-
-function saveD(){
-C.a=$("#da").value;
-C.b=$("#db").value;
-C.img=$("#di").value.trim();
-saveC();
-}
-
-function saveP(){
-C.w=$("#pw").value;
-C.i=$("#pi").value;
-C.c=$("#pc").value;
-C.t=$("#pt").value.replace("@","").trim();
-
-C.u=$("#pu").value.split("\n")
-.map(s=>s.trim()).filter(Boolean);
-
-C.s=$("#ps").value.split("\n")
-.map(s=>s.trim()).filter(Boolean)
-.map(l=>{
-const [a,...b]=l.split("|");
-return {n:a.trim(),d:b.join("|").trim()};
-});
-
-saveC();
-}
-
-function addP(){
-const n=$("#nn").value.trim();
-if(!n)return T("اكتب اسم المشروع");
-
-db.collection("projects").add({
-n,
-d:$("#nd").value.trim(),
-t:$("#nt").value,
-l:$("#nl").value.trim(),
-s:$("#ns").value,
-ts:Date.now()
-})
-.then(()=>T("تمت الإضافة"))
-.catch(err);
-}
-
-function togP(id,s){
-db.doc("projects/"+id).update({
-s:done({s})?"قيد التطوير":"مكتمل"
-}).catch(err);
-}
-
-function delP(id){
-if(confirm("حذف المشروع؟"))
-db.doc("projects/"+id).delete().catch(err);
-}
-
-function addA(){
-const x=$("#an").value.trim();
-if(!x)return;
-
-C.n.push({x,t:Date.now()});
-saveC();
-}
+if(tb=="o")return O.map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b><span class="mu">${f(o.created)}</span></div><p class="mu">${e(o.service)} — ${e(o.contact)}</p>${th(o)}${ta("r"+o.id,"الرد")}
+<div class="r" style="margin-top:8px"><button class="b s" onclick="rep('${o.id}')">إرسال الرد</button><select style="width:auto" onchange="setSt('${o.id}',this.value)">${ST.map(s=>`<option ${s==o.st?"selected":""}>${s}</option>`).join("")}</select><button class="b g s" onclick="delO('${o.id}')">حذف</button></div></div>`).join("")||'<p class="mu">لا توجد طلبات.</p>';
+if(tb=="s")return `<div class="st"><div><b>${V}</b>الزيارات</div><div><b>${O.length}</b>الطلبات</div>${ST.map(s=>`<div><b>${O.filter(o=>o.st==s).length}</b>${s}</div>`).join("")}</div>`;
+if(tb=="d")return `<div class="bx"><label>لون التمييز</label><input type="color" id="da" value="${C.a}"><label>لون الخلفية (غامق)</label><input type="color" id="db" value="${C.b}">${inp("di","رابط صورة الخلفية (اختياري)",(C.img||"").startsWith("data:")?"":C.img)}<label>أو ارفع صورة خلفية من جهازك</label><input type="file" id="dbf" accept="image/*"><p><button class="b" onclick="saveD()">حفظ</button> <button class="b g" onclick="C.a=D.a;C.b=D.b;C.img='';saveC()">افتراضي</button></p></div>`;
+if(tb=="p")return `<div class="bx">${inp("pw","عبارة الترحيب",C.w)}${ta("pi","التعريف",C.i)}${inp("pc","نص زر الطلب",C.c)}${inp("pt","تيك توك (بدون @)",C.t)}${ta("pu","التحديثات (سطر لكل تحديث)",C.u.join("\n"))}${ta("ps","الخدمات (سطر لكل خدمة: العنوان | الوصف)",C.s.map(s=>s.n+" | "+s.d).join("\n"))}<p><button class="b" onclick="saveP()">حفظ النصوص</button></p></div>
+<div class="bx"><h3>إضافة مشروع</h3>${inp("nn","الاسم")}${ta("nd","الوصف")}<label>النوع</label><select id="nt">${TY.map(t=>`<option>${t}</option>`).join("")}</select>${inp("nl","رابط التجربة")}<label>صورة الغلاف (اختياري)</label><input type="file" id="ni" accept="image/*"><label>الحالة</label><select id="ns"><option>مكتمل</option><option>قيد التطوير</option></select><p><button class="b" onclick="addP()">إضافة</button></p></div>
+${P.map(p=>`<div class="bx r" style="justify-content:space-between"><span><b>${e(p.n)}</b> <span class="tg">${e(p.t)}</span><span class="tg">${e(p.s)}</span></span><span><label class="b g s" style="cursor:pointer">صورة<input type="file" accept="image/*" hidden onchange="setImg('${p.id}',this)"></label> <button class="b g s" onclick="togP('${p.id}','${p.s}')">الحالة</button> <button class="b g s" onclick="delP('${p.id}')">حذف</button></span></div>`).join("")}`;
+if(tb=="a")return `<div class="bx">${ta("an","نص الإعلان (يظهر للجميع في الرئيسية)")}<p><button class="b" onclick="addA()">نشر</button></p></div>${C.n.map((a,i)=>`<div class="bx an r" style="justify-content:space-between"><span>${e(a.x)}</span><button class="b g s" onclick="C.n.splice(${i},1);saveC()">حذف</button></div>`).join("")}`;
+if(tb=="g")return `<div class="bx"><label>اختر صورة من جهازك</label><input type="file" id="gf" accept="image/*">${inp("gc","وصف الصورة (اختياري)")}<p><button class="b" onclick="addG()">رفع للمعرض</button></p></div><div class="ga">${G.map(g=>`<figure><img src="${e(g.src)}" alt=""><figcaption><button class="b g s" onclick="delP('${g.id}')">حذف</button></figcaption></figure>`).join("")}</div>`;
+if(tb=="m")return `<div class="bx"><label><input type="checkbox" id="mo" style="width:auto" ${C.m.on?"checked":""}> تفعيل وضع الصيانة (يقفل الموقع لكل الزوار)</label>${ta("mm","رسالة الصيانة",C.m.msg)}<p><button class="b" onclick="C.m={on:$('#mo').checked,msg:$('#mm').value};saveC()">حفظ</button></p><p class="mu">الأدمن يدخل دائماً من الرابط #admin</p></div>`}
+function rep(id){const t=$("#r"+id).value.trim();if(!t)return;const o=O.find(x=>x.id==id);
+db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"a",x:t,t:Date.now()}),st:o.st=="جديد"?"قيد التنفيذ":o.st}).then(()=>T("تم الرد")).catch(err)}
+function setSt(id,s){db.doc("orders/"+id).update({st:s}).then(()=>T("تم التحديث")).catch(err)}
+function delO(id){if(confirm("حذف الطلب؟"))db.doc("orders/"+id).delete().catch(err)}
+function saveD(){C.a=$("#da").value;C.b=$("#db").value;const t=$("#di").value.trim();if(t||!(C.img||"").startsWith("data:"))C.img=t;pick($("#dbf"),1280,.55,u=>{if(u)C.img=u;saveC()})}
+function saveP(){C.w=$("#pw").value;C.i=$("#pi").value;C.c=$("#pc").value;C.t=$("#pt").value.replace("@","").trim();
+C.u=$("#pu").value.split("\n").map(s=>s.trim()).filter(Boolean);
+C.s=$("#ps").value.split("\n").map(s=>s.trim()).filter(Boolean).map(l=>{const [a,...b]=l.split("|");return{n:a.trim(),d:b.join("|").trim()}});saveC()}
+function addP(){const n=$("#nn").value.trim();if(!n)return T("اكتب اسم المشروع");pick($("#ni"),800,.7,img=>db.collection("projects").add({n,d:$("#nd").value.trim(),t:$("#nt").value,l:$("#nl").value.trim(),s:$("#ns").value,img:img||"",ts:Date.now()}).then(()=>T("تمت الإضافة")).catch(err))}
+function setImg(id,el){pick(el,800,.7,u=>u&&db.doc("projects/"+id).update({img:u}).then(()=>T("تم تغيير الصورة")).catch(err))}
+function addG(){pick($("#gf"),900,.7,u=>{if(!u)return T("اختر صورة أول");db.collection("projects").add({kind:"g",src:u,cap:$("#gc").value.trim(),ts:Date.now()}).then(()=>T("تم رفع الصورة")).catch(err)})}
+function togP(id,s){db.doc("projects/"+id).update({s:done({s})?"قيد التطوير":"مكتمل"}).catch(err)}
+function delP(id){if(confirm("حذف المشروع؟"))db.doc("projects/"+id).delete().catch(err)}
+function addA(){const x=$("#an").value.trim();if(!x)return;C.n.push({x,t:Date.now()});saveC()}
 
 /* ---------- التوجيه ---------- */
-
-const PG={
-h:["الرئيسية",home],
-projects:["الأعمال",projects],
-services:["الخدمات",services],
-contact:["التواصل",contact],
-admin:["الأدمن",admin]
-};
-
+const PG={h:["الرئيسية",home],projects:["الأعمال",projects],services:["الخدمات",services],contact:["التواصل",contact],admin:["الأدمن",admin]};
 function route(){
-let k=location.hash.slice(1)||"h";
-if(!PG[k])k="h";
-
-const r=document.documentElement.style;
-r.setProperty("--a",C.a);
-r.setProperty("--bg",C.b);
-
-document.body.style.backgroundImage=C.img?
-`linear-gradient(#000a,#000a),url("${C.img.replace(/"/g,"")}")`:"";
-
-$("#nav").innerHTML=
-'<span class="lg">SPIDER_DEV</span>'+
-Object.keys(PG)
-.filter(x=>x!="admin"||adm()||k=="admin")
-.map(x=>`
-<a class="${x==k?"on":""}" href="#${x}">${PG[x][0]}</a>
-`).join("");
-
-$("#ft").innerHTML=`
-SPIDER_DEV • تيك توك:
-<a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener">@${e(C.t)}</a>
-• <a href="#admin">SPIDER ADMIN</a>`;
-
-if(C.m.on&&k!="admin"&&!adm()){
-$("#app").innerHTML=`
-<div class="mt">
-<h1>🛠 تحت الصيانة</h1>
-<p class="mu">${e(C.m.msg)}</p>
-</div>`;
-return;
-}
-
+let k=location.hash.slice(1)||"h";if(!PG[k])k="h";
+const r=document.documentElement.style;r.setProperty("--a",C.a);r.setProperty("--bg",C.b);
+document.body.style.backgroundImage=C.img?`linear-gradient(#000a,#000a),url("${C.img.replace(/"/g,"")}")`:"";
+$("#nav").innerHTML='<span class="lg">SPIDER_DEV</span>'+Object.keys(PG).filter(x=>x!="admin"||adm()||k=="admin").map(x=>`<a class="${x==k?"on":""}" href="#${x}">${PG[x][0]}</a>`).join("");
+$("#ft").innerHTML=`SPIDER_DEV • تيك توك: <a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener">@${e(C.t)}</a> • <a href="#admin">SPIDER ADMIN</a>`;
+if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
 $("#app").innerHTML=PG[k][1]();
+if(k=="contact"&&sessionStorage.l)track()}
+addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
 
-if(k=="contact"&&sessionStorage.l)track();
-}
-
-addEventListener("hashchange",()=>{
-window.scrollTo(0,0);
-if(ready)route();
-});
-
-/* ---------- التشغيل الفوري ---------- */
-
-function normalizeConfig(data){
-const x={...D,...(data||{})};
-x.s=Array.isArray(x.s)?x.s:D.s;
-x.u=Array.isArray(x.u)?x.u:D.u;
-x.n=Array.isArray(x.n)?x.n:[];
-x.m={...D.m,...(x.m||{})};
-return x;
-}
-
-function startSite(){
-
-/* عرض الموقع فورًا بالبيانات الافتراضية */
-ready=true;
-window.__spiderReady=true;
+/* ---------- التشغيل ---------- */
+if(FB.apiKey.startsWith("PUT")){
+$("#app").innerHTML='<div class="bx"><h2>باقي خطوة واحدة</h2><p>الصق إعدادات Firebase في أول السكربت (const FB) عشان تظهر تغييرات الأدمن للجميع.</p></div>';
+}else{
+firebase.initializeApp(FB);db=firebase.firestore();auth=firebase.auth();
+db.doc("config/site").onSnapshot(s=>{C={...D,...(s.exists?s.data():{})};soft()},err);
+db.collection("projects").orderBy("ts").onSnapshot(s=>{const a=s.docs.map(d=>({id:d.id,...d.data()}));P=a.filter(x=>x.kind!="g");G=a.filter(x=>x.kind=="g");soft()},err);
+db.doc("stats/site").onSnapshot(s=>{V=s.exists?s.data().visits:0;soft()},()=>{});
+if(!sessionStorage.v){sessionStorage.v=1;db.doc("stats/site").set({visits:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(()=>{})}
+auth.onAuthStateChanged(u=>{user=u;oUn&&oUn();O=[];
+if(adm())oUn=db.collection("orders").orderBy("created","desc").onSnapshot(s=>{O=s.docs.map(d=>({id:d.id,...d.data()}));soft()},err);
+route()});
 route();
-
-/* تهيئة Firebase في الخلفية */
-try{
-if(!window.firebase){
-console.error("Firebase لم يتم تحميله");
-return;
 }
-
-firebase.initializeApp(FB);
-db=firebase.firestore();
-auth=firebase.auth();
-
-/* إعدادات الموقع */
-db.doc("config/site").onSnapshot(s=>{
-C=normalizeConfig(s.exists?s.data():D);
-if(ready)soft();
-},x=>console.error("Config:",x));
-
-/* المشاريع والعدادات */
-db.collection("projects").orderBy("ts").onSnapshot(s=>{
-P=s.docs.map(d=>({id:d.id,...d.data()}));
-if(ready)soft();
-},x=>console.error("Projects:",x));
-
-db.doc("stats/site").onSnapshot(s=>{
-V=s.exists?Number(s.data().visits)||0:0;
-if(ready)soft();
-},x=>console.error("Stats:",x));
-
-/* تسجيل الزيارة مرة واحدة لكل جلسة */
-if(!sessionStorage.v){
-sessionStorage.v="1";
-
-db.doc("stats/site").set({
-visits:firebase.firestore.FieldValue.increment(1)
-},{merge:true}).catch(x=>{
-console.error("Visit counter:",x);
-});
-}
-
-/* متابعة تسجيل دخول الأدمن */
-auth.onAuthStateChanged(u=>{
-user=u;
-
-if(oUn){
-oUn();
-oUn=null;
-}
-
-O=[];
-
-if(adm()){
-oUn=db.collection("orders")
-.orderBy("created","desc")
-.onSnapshot(s=>{
-O=s.docs.map(d=>({
-id:d.id,...d.data()
-}));
-if(ready)soft();
-},x=>console.error("Orders:",x));
-}
-
-if(ready)route();
-});
-
-}catch(x){
-console.error("Firebase startup error:",x);
-}
-}
-
-/* تشغيل الموقع */
-startSite();
-
 </script>
 </body>
 </html>
