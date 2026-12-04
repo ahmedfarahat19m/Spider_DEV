@@ -236,15 +236,17 @@ let LO="";
 const cp=()=>{navigator.clipboard&&navigator.clipboard.writeText(LO).then(()=>T("تم نسخ رقم الطلب"),()=>T(LO))};
 function contact(){
 return `${LO?`<section><div class="bx okb"><h2>وصل طلبك ✅</h2><p>رقم طلبك: <code>${e(LO)}</code> <button class="b g s" onclick="cp()">نسخ</button></p><p class="mu">احتفظ بالرقم، تتابع به الطلب من خانة "متابعة طلب" تحت. لو نسيته راسلني على <a href="${ttk()}" target="_blank" rel="noopener">تيك توك</a>.</p></div></section>`:""}<section><h2>طلب جديد</h2><div class="bx">${FR().on&&FR().t?`<div class="freenote">🎁 <b>${e(FR().t)}</b>، مفيش أي رسوم ولا دفع.</div>`:""}${inp("on","الاسم")}${inp("oc","التواصل (يوزر Roblox أو تيك توك)")}
-<label>الخدمة</label><select id="os">${C.s.map(s=>`<option>${e(s.n)}</option>`).join("")}</select>${ta("od","تفاصيل الطلب")}
+<label>الخدمة</label><select id="os">${C.s.map(s=>`<option>${e(s.n)}</option>`).join("")}</select>${ta("od","تفاصيل الطلب")}<label>متى تحتاجه؟ (اختياري)</label><select id="odl"><option value="">مو مستعجل</option><option>خلال أسبوع</option><option>خلال أسبوعين</option><option>خلال شهر</option></select>
 <p><button class="b" onclick="newO()">إرسال الطلب</button> <a class="b g" href="${ttk()}" target="_blank" rel="noopener">أو راسلني على تيك توك</a></p></div></section>
 <section><h2>متابعة طلب</h2><div class="bx"><label>رقم الطلب</label><div class="r"><input id="tc" style="flex:1" placeholder="SP-XXXXXX" value="${e(localStorage.l||"")}"><button class="b g" onclick="track()">عرض</button></div><div id="tr"></div></div></section>`}
 function newO(){
 const name=$("#on").value.trim(),c=$("#oc").value.trim(),d=$("#od").value.trim();
 if(!name||!c||!d)return T("عبّي الاسم والتواصل والتفاصيل");
+const dl=($("#odl")||{}).value||"",full=dl?d+"\n\nالموعد المطلوب: "+dl:d,bt=document.querySelector('button[onclick="newO()"]');if(bt){bt.disabled=true;bt.textContent="جارٍ الإرسال..."}
+const back=()=>{if(bt&&bt.isConnected){bt.disabled=false;bt.textContent="إرسال الطلب"}};setTimeout(back,12000);
 const id="SP-"+Math.random().toString(36).slice(2,8).toUpperCase();
-db.doc("orders/"+id).set({name,contact:c,service:$("#os").value,st:"جديد",created:Date.now(),messages:[{f:"u",x:d,t:Date.now()}]})
-.then(()=>{localStorage.l=id;LO=id;T("وصل طلبك. رقمه: "+id);route();window.scrollTo(0,0)}).catch(err)}
+db.doc("orders/"+id).set({name,contact:c,service:$("#os").value,st:"جديد",created:Date.now(),messages:[{f:"u",x:full,t:Date.now()}]})
+.then(()=>{localStorage.l=id;LO=id;T("وصل طلبك. رقمه: "+id);route();window.scrollTo(0,0)}).catch(x=>{back();err(x)})}
 function track(){
 const id=$("#tc").value.trim().toUpperCase(),el=$("#tr");if(!id)return;
 tUn&&tUn();
@@ -355,6 +357,7 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
 
 
 
