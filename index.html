@@ -138,6 +138,8 @@ footer{background:linear-gradient(transparent,#00000040)}
 .dc{margin-bottom:14px}.dc h3{font-size:15px;margin-bottom:6px;color:#cfc9dc}.dc svg{width:100%;height:auto;display:block}
 .nb{font-style:normal;background:var(--a);color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-inline-start:6px}
 @media (max-width:480px){.dh{grid-template-columns:1fr 1fr}}
+.ofb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.ofb input{grid-column:1/-1}.ofb .b{grid-column:1/-1;text-align:center}
+@media (min-width:640px){.ofb{grid-template-columns:2fr 1fr 1fr auto}.ofb input,.ofb .b{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -172,6 +174,15 @@ const bins=[];for(let i=5;i>=0;i--)bins.push(O.filter(o=>{const a=n-o.created;re
 const mx=Math.max(1,...bins),bw=40,g=14;
 const bars=bins.map((v,i)=>{const h=Math.round(v/mx*80),x=8+i*(bw+g);return `<rect x="${x}" y="${100-h}" width="${bw}" height="${h}" rx="6" fill="var(--a)" opacity=".85"/><text x="${x+bw/2}" y="${96-h}" fill="#fff" font-size="13" text-anchor="middle">${v||""}</text><text x="${x+bw/2}" y="116" fill="#aaa" font-size="11" text-anchor="middle">${i==5?"الحالي":"-"+(5-i)+"أ"}</text>`}).join("");
 return `<div class="dh"><div><b>${tot}</b>كل الطلبات</div><div><b>${op}</b>مفتوح</div><div><b>${cl}</b>مكتمل</div><div><b>${wk}</b>هذا الأسبوع</div></div><div class="bx dc"><h3>الطلبات آخر 6 أسابيع</h3><svg viewBox="0 0 340 124" direction="ltr" role="img" aria-label="الطلبات آخر 6 أسابيع">${bars}</svg></div>`};
+let oq="",ofs="",odt="";
+const OF=()=>O.filter(o=>(!ofs||o.st===ofs)&&(!odt||Date.now()-o.created<(odt=="d"?864e5:odt=="w"?6048e5:2592e6))&&(!oq||[o.id,o.name,o.contact].join(" ").toLowerCase().includes(oq.toLowerCase())));
+const olist=()=>OF().map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b><span class="mu">${f(o.created)}</span></div><p class="mu">${e(o.service)} — ${e(o.contact)}</p>${th(o)}${ta("r"+o.id,"الرد")}
+<div class="r" style="margin-top:8px"><button class="b s" data-id="${e(o.id)}" onclick="rep(this.dataset.id)">إرسال الرد</button><select style="width:auto" data-id="${e(o.id)}" onchange="setSt(this.dataset.id,this.value)">${ST.map(s=>`<option ${s==o.st?"selected":""}>${s}</option>`).join("")}</select><button class="b g s" data-id="${e(o.id)}" onclick="delO(this.dataset.id)">حذف</button></div></div>`).join("")||'<p class="mu">لا توجد طلبات مطابقة.</p>';
+const ofb=()=>`<div class="ofb"><input id="oqi" placeholder="بحث بالاسم أو رقم الطلب أو التواصل" value="${e(oq)}" oninput="oq=this.value;ofr()"><select id="ofs" onchange="ofs=this.value;ofr()"><option value="">كل الحالات</option>${ST.map(s=>`<option ${s==ofs?"selected":""}>${s}</option>`).join("")}</select><select id="odt" onchange="odt=this.value;ofr()"><option value="">كل التواريخ</option><option value="d" ${odt=="d"?"selected":""}>آخر 24 ساعة</option><option value="w" ${odt=="w"?"selected":""}>آخر أسبوع</option><option value="m" ${odt=="m"?"selected":""}>آخر 30 يوم</option></select><button class="b g s" onclick="csv()">تصدير CSV</button></div>`;
+const ofr=()=>{const el=$("#ol");if(el)el.innerHTML=olist()};
+function csv(){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',l=OF();if(!l.length)return T("لا توجد طلبات للتصدير");
+const rows=[["الرقم","الاسم","التواصل","الخدمة","الحالة","التاريخ","الرسالة الأولى"].map(q).join(",")].concat(l.map(o=>[o.id,o.name,o.contact,o.service,o.st,new Date(o.created).toISOString(),((o.messages||[])[0]||{}).x].map(q).join(",")));
+const u=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="orders-"+new Date().toISOString().slice(0,10)+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);T("تم تجهيز الملف")}
 const FR=()=>(C&&C.fr)||{};
 const tsTxt=()=>(Array.isArray(C.tst)?C.tst:[]).map(x=>[x.n||"",x.x||""].join(" | ")).join("\n");
 const freeBar=()=>{const f=FR();if(!f.on||!f.t)return "";return `<section class="rv" style="padding:0 0 4px"><div class="free"><b>🎁 ${e(f.t)}</b>${f.s?`<span>${e(f.s)}</span>`:""}<a class="b s" href="#contact">اطلب الآن</a></div></section>`};
@@ -243,8 +254,7 @@ const u=$("#au").value.trim(),p=$("#ap").value;
 if(u!=="spider")return fail();
 auth.signInWithEmailAndPassword(ADMIN_EMAIL,p).then(()=>{localStorage.sp_fail=0}).catch(fail)}
 function tabs(){
-if(tb=="o")return dash()+O.map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b><span class="mu">${f(o.created)}</span></div><p class="mu">${e(o.service)} — ${e(o.contact)}</p>${th(o)}${ta("r"+o.id,"الرد")}
-<div class="r" style="margin-top:8px"><button class="b s" data-id="${e(o.id)}" onclick="rep(this.dataset.id)">إرسال الرد</button><select style="width:auto" data-id="${e(o.id)}" onchange="setSt(this.dataset.id,this.value)">${ST.map(s=>`<option ${s==o.st?"selected":""}>${s}</option>`).join("")}</select><button class="b g s" data-id="${e(o.id)}" onclick="delO(this.dataset.id)">حذف</button></div></div>`).join("")||'<p class="mu">لا توجد طلبات.</p>';
+if(tb=="o")return dash()+ofb()+`<div id="ol">${olist()}</div>`;
 if(tb=="s")return `<div class="st"><div><b>${V}</b>الزيارات</div><div><b>${O.length}</b>الطلبات</div>${ST.map(s=>`<div><b>${O.filter(o=>o.st==s).length}</b>${s}</div>`).join("")}</div>`;
 if(tb=="d")return `<div class="bx"><label>لون التمييز</label><input type="color" id="da" value="${C.a}"><label>لون الخلفية (غامق)</label><input type="color" id="db" value="${C.b}">${inp("di","رابط صورة الخلفية (اختياري)",(C.img||"").startsWith("data:")?"":C.img)}<label>أو ارفع صورة خلفية من جهازك</label><input type="file" id="dbf" accept="image/*"><p><button class="b" onclick="saveD()">حفظ</button> <button class="b g" onclick="C.a=D.a;C.b=D.b;C.img='';saveC()">افتراضي</button></p></div>`;
 if(tb=="p")return `<div class="bx">${inp("pw","عبارة الترحيب",C.w)}${ta("pi","التعريف",C.i)}${inp("pc","نص زر الطلب",C.c)}${inp("pt","تيك توك (بدون @)",C.t)}${ta("pu","التحديثات (سطر لكل تحديث)",C.u.join("\n"))}${ta("ps","الخدمات (سطر لكل خدمة: العنوان | الوصف)",C.s.map(s=>s.n+" | "+s.d).join("\n"))}<p><button class="b" onclick="saveP()">حفظ النصوص</button></p></div>
@@ -303,6 +313,7 @@ route()})}catch(x){console.error(x)}}
 </script>
 </body>
 </html>
+
 
 
 
