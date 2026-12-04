@@ -158,7 +158,7 @@ function home(){
 const ap=C.n.length?`<section class="rv"><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:"";
 const up=C.u.length?`<section class="rv"><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")}</div></section>`:"";
 const gl=G.length?`<div class="ga">${G.map(g=>`<figure><img loading="lazy" src="${e(g.src)}" alt="${e(g.cap||"عمل من SPIDER_DEV")}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:`<div class="empty">المعرض قيد التجهيز. الأعمال الجديدة تنزل هنا قريباً.</div>`;
-const nd=P.filter(done).length,cs=[["p",P.length,"مشروع"],["d",nd,"مشروع مكتمل"]];if(OD>0)cs.push(["o",OD,"طلب مكتمل"]);if(V)cs.push(["v",V,"زيارة"]);
+const nd=P.filter(done).length,cs=[["d",nd+(OD>0?OD:0),"مكتمل"],["p",P.length,"مشروع"]];if(V)cs.push(["v",V,"زيارة"]);
 const st=P.length||V?`<section class="rv"><h2>إحصائيات</h2><div class="sc">${cs.map(c=>`<div><b class="cu" data-k="${c[0]}" data-n="${+c[1]||0}">${SHOWN[c[0]]??0}</b>${c[2]}</div>`).join("")}</div></section>`:"";
 return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك @${e(C.t)}</a></div></div>
 ${ap}
