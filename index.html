@@ -1,113 +1,183 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12101c"><title>SPIDER_DEV</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPIDER_DEV</title>
 <style>
-:root{--a:#e23b4e;--bg:#12101c;--panel:#ffffff0d;--line:#ffffff20;--muted:#aaa6b8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--a) 25%,transparent),transparent),var(--bg);color:#f5f2fa;font:15px system-ui,Tahoma,sans-serif;line-height:1.7}button,input,textarea,select{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{max-width:1100px;margin:auto;padding:0 16px}nav{position:sticky;top:0;z-index:8;background:#12101ceF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:8px;align-items:center;overflow:auto;padding-block:10px}.brand{font-size:20px;font-weight:900;color:var(--a);margin-inline-end:auto;white-space:nowrap}nav a,.navbtn{padding:7px 13px;border:0;border-radius:99px;background:transparent;color:#bbb;white-space:nowrap}nav a.active,nav a:hover,.navbtn:hover{background:var(--a);color:white}.hero{padding:70px 0 42px;min-height:340px;display:flex;flex-direction:column;justify-content:center}.eyebrow{color:var(--a);font-weight:800}.hero h1{font-size:clamp(34px,7vw,66px);line-height:1.15;margin:10px 0;background:linear-gradient(90deg,#fff,var(--a));color:transparent;background-clip:text}.hero p{max-width:650px;color:#c3becd;font-size:17px}.actions,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:12px;padding:9px 17px;background:var(--a);color:#fff;font-weight:750;box-shadow:0 7px 22px -10px var(--a)}.btn.secondary{background:#ffffff0d;border-color:var(--line);box-shadow:none}.btn.danger{background:#a52839}.btn.small{padding:5px 11px;font-size:13px}.section{padding:22px 0 30px}.section h2{font-size:25px;margin:0 0 14px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;backdrop-filter:blur(9px);min-width:0}.card h3{margin:0 0 7px}.card p{margin:5px 0;color:#c1bdca}.stat{font-size:30px;font-weight:900;display:block;color:#fff}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:12px;margin:2px}.good{color:#50d69b;border-color:#50d69b}.warn{color:#f4bf55;border-color:#f4bf55}.bad{color:#ff7a85;border-color:#ff7a85}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#090811;color:white;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--a)}textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}.field{margin:8px 0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.toolbar button{background:#ffffff10;color:white;border:1px solid var(--line);border-radius:99px;padding:6px 13px}.toolbar button.active{background:var(--a)}.projectimg{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:8px}.progress{height:9px;background:#ffffff18;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--a),#fff)}.notice{padding:12px 15px;border-right:4px solid var(--a);background:#ffffff0b;border-radius:12px;margin:9px 0}.chat{background:#ffffff0c;border-radius:12px;padding:9px 12px;margin:7px 0;max-width:88%;overflow-wrap:anywhere}.chat.admin{margin-right:auto;background:color-mix(in srgb,var(--a) 30%,transparent)}.adminShell{padding:22px 0}.adminHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.adminGrid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px}.side{position:sticky;top:76px;align-self:start}.side button{display:block;width:100%;text-align:right;margin:4px 0;background:transparent;color:#ccc;border:1px solid transparent;padding:9px 12px;border-radius:10px}.side button.active,.side button:hover{background:color-mix(in srgb,var(--a) 22%,transparent);border-color:var(--a);color:#fff}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:560px}.table th,.table td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}.table th{color:#aaa}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:9px 17px;border-radius:99px;z-index:30;box-shadow:0 5px 25px #0008}.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);margin-top:30px}.empty{padding:24px;text-align:center;color:var(--muted)}.bar{height:8px;border-radius:99px;background:#ffffff16;overflow:hidden}.bar i{display:block;height:100%;background:var(--a)}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gallery figure{margin:0;position:relative}.gallery img{width:100%;height:150px;object-fit:cover;border-radius:12px}.gallery figcaption{font-size:13px;color:#ccc}.maintenance{min-height:65vh;display:grid;place-content:center;text-align:center}.badge{font-size:12px;background:#fff1;padding:2px 8px;border-radius:99px}.loadingHint{font-size:12px;color:var(--muted)}@media(max-width:720px){.adminGrid{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:5px}.side button{width:auto;white-space:nowrap}.hero{padding-top:45px}.adminShell{padding-top:12px}}
-</style></head>
+:root{--a:#E23B4E;--bg:#12101c}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,Tahoma,sans-serif;color:#f2ede4;line-height:1.7;min-height:100vh;
+background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--a) 28%,transparent),transparent),var(--bg) center/cover fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='white'%3E%3Cpath d='M0 0L160 160M160 0L0 160M80 0V160M0 80H160'/%3E%3Ccircle cx='80' cy='80' r='30'/%3E%3Ccircle cx='80' cy='80' r='60'/%3E%3C/svg%3E")}
+a{color:inherit}
+.w{max-width:960px;margin:auto;padding:0 16px;position:relative}
+nav{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #fff2;position:sticky;top:0;z-index:5}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:10px;align-items:center}
+.lg{font-weight:800;font-size:20px;color:var(--a);margin-inline-end:auto;white-space:nowrap;text-shadow:0 0 18px var(--a)}
+nav a{padding:4px 14px;border-radius:99px;text-decoration:none;color:#aaa;white-space:nowrap}
+nav a.on{color:#fff;background:var(--a)}
+h1{font-size:clamp(32px,8vw,60px);line-height:1.15;max-width:14ch;background:linear-gradient(90deg,#fff,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin-bottom:12px;font-size:24px}
+.hero{padding:70px 0 40px}
+.hero p{color:#b5b0c4;max-width:55ch;margin:14px 0 24px;font-size:17px}
+.b{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;background:var(--a);color:#fff;padding:9px 22px;border-radius:12px;text-decoration:none;box-shadow:0 6px 20px -6px var(--a)}
+.b.g{background:none;border:1px solid #fff4;box-shadow:none}
+.b.s{padding:3px 14px;font-size:14px}
+section{padding:22px 0}
+.bx{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:16px;padding:16px 18px;margin-bottom:12px;backdrop-filter:blur(6px)}
+.an{border-inline-start:4px solid var(--a)}
+.mu{color:#aaa}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tg{display:inline-block;font-size:13px;padding:0 10px;border-radius:99px;border:1px solid #fff4;margin-inline-end:6px}
+.ok{color:#3fbf7f;border-color:#3fbf7f}.wp{color:#e0a93b;border-color:#e0a93b}
+.st{display:flex;gap:26px;flex-wrap:wrap}
+.st div{border-inline-start:3px solid var(--a);padding-inline-start:10px}
+.st b{display:block;font-size:30px}
+label{display:block;margin:10px 0 4px;color:#aaa;font-size:14px}
+input,select,textarea{width:100%;font:inherit;color:#fff;background:#0006;border:1px solid #fff3;border-radius:10px;padding:9px 12px}
+textarea{min-height:80px}
+.m{padding:7px 12px;border-radius:12px;margin:6px 0;max-width:85%;background:#ffffff14}
+.m.a{background:color-mix(in srgb,var(--a) 35%,transparent);margin-inline-start:auto}
+.m small{display:block;color:#aaa;font-size:12px}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tb button{font:inherit;cursor:pointer;color:#fff;background:#ffffff14;border:1px solid #fff3;border-radius:99px;padding:4px 14px}
+.tb button.on{background:var(--a);border-color:var(--a)}
+.t{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:7px 20px;border-radius:99px;z-index:9;max-width:90vw}
+footer{border-top:1px solid #fff2;margin-top:30px;padding:20px 0;color:#aaa;font-size:14px}
+.mt{min-height:70vh;display:grid;place-content:center;text-align:center;gap:10px}
+.mt h1{margin:auto}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes dr{to{transform:translate(60px,-40px) scale(1.2)}}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:-120px;bottom:-160px;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--a) 35%,transparent),transparent 65%);filter:blur(30px);animation:dr 9s ease-in-out infinite alternate}
+.hero{position:relative}
+.hero h1{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--a) 55%,transparent))}
+.hero::after{content:"🕷";position:absolute;top:30px;inset-inline-end:6%;font-size:46px;animation:fl 4s ease-in-out infinite}
+.gr>.bx{animation:up .6s both}
+.bx{transition:transform .25s,box-shadow .25s}
+.bx:hover{transform:translateY(-3px);box-shadow:0 14px 40px -16px var(--a)}
+.cv{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
+.ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.ga figure{margin:0;border-radius:14px;overflow:hidden;position:relative;border:1px solid #fff2}
+.ga img{width:100%;height:150px;object-fit:cover;display:block;transition:transform .4s}
+.ga figure:hover img{transform:scale(1.08)}
+.ga figcaption{position:absolute;bottom:0;inset-inline:0;padding:6px 10px;font-size:13px;background:linear-gradient(transparent,#000c)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body>
-<nav><div class="wrap"><span class="brand">🕷 SPIDER_DEV</span><a href="#home" data-nav="home">الرئيسية</a><a href="#projects" data-nav="projects">الأعمال</a><a href="#services" data-nav="services">الخدمات</a><a href="#contact" data-nav="contact">اطلب خدمة</a><a href="#admin" data-nav="admin" id="adminNav" class="hidden">الإدارة</a></div></nav>
-<main class="wrap" id="app"><section class="hero"><span class="eyebrow">SPIDER_DEV • ROBLOX DEVELOPER</span><h1>أهلاً بك في عالم SPIDER_DEV</h1><p>نصمّم ونطوّر تجارب Roblox بلمسة احترافية.</p><div class="actions"><a class="btn" href="#contact">اطلب خدمة</a><a class="btn secondary" href="#projects">شاهد الأعمال</a></div><p class="loadingHint" id="connection">يتم تجهيز المحتوى المباشر...</p></section></main>
-<footer class="footer"><div class="wrap row" style="justify-content:space-between"><span>SPIDER_DEV © 2026</span><span id="footerLinks">Roblox • Development</span></div></footer>
-<div id="toastRoot"></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<nav><div class="w" id="nav"></div></nav>
+<main class="w" id="app"><p class="mu" style="padding:40px 0">جاري التحميل...</p></main>
+<footer><div class="w" id="ft"></div></footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-/* إعدادات Firebase الحالية */
-const FB={apiKey:"AIzaSyB4g-I-E-CRjNOEpcu8iJ0QzUgaM9j0dZVM",authDomain:"spider-7d364.firebaseapp.com",projectId:"spider-7d364",appId:"1:507159418903:web:4640b231dbc6de36a86452"};
-const ADMIN_EMAIL="spider@spiderdev.site";
-const DEFAULT={title:"أهلاً بك في عالم SPIDER_DEV",intro:"مبرمج ومطوّر ألعاب Roblox. أصمّم الخرائط والواجهات وأبرمج الأنظمة داخل Roblox Studio.",accent:"#E23B4E",background:"#12101c",tiktok:"spider.and.roblox.1",button:"اطلب خدمة",about:"SPIDER_DEV — تطوير Roblox وصناعة الأفكار.",services:[{name:"تصميم خرائط Roblox",desc:"خرائط كاملة بتفاصيل وأجواء تناسب فكرة لعبتك."},{name:"تصميم واجهات GUI",desc:"واجهات واضحة للقوائم والمتاجر والـ HUD."},{name:"برمجة الأنظمة",desc:"متاجر وحفظ وأحداث وصلاحيات."},{name:"تطوير المشاريع",desc:"إصلاح الأخطاء وإضافة ميزات."}],updates:["إطلاق الموقع الجديد","فتح استقبال طلبات الخدمات"],skills:[{name:"Roblox Studio",value:90},{name:"Lua",value:85},{name:"تصميم GUI",value:80}],faqs:[{q:"كم يستغرق تنفيذ الطلب؟",a:"يعتمد على حجم المشروع، ويتم تحديد المدة بعد مراجعة التفاصيل."}],reviews:[],announcements:[],links:[],maintenance:{on:false,message:"الموقع تحت الصيانة، نرجع لكم قريباً."},seo:{description:"SPIDER_DEV - Roblox developer"}};
-let db,auth,user=null,config={...DEFAULT},projects=[],gallery=[],orders=[],activeTab="overview",filterStatus="",searchOrders="",projectFilter="الكل";
-const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const toast=s=>{let n=document.createElement("div");n.className="toast";n.textContent=s;$("#toastRoot").append(n);setTimeout(()=>n.remove(),2600)};
-const isAdmin=()=>!!user&&user.email===ADMIN_EMAIL;
-const fmt=t=>t?new Date(t).toLocaleString("ar-EG"):"—";
-function applyTheme(){document.documentElement.style.setProperty("--a",config.accent||DEFAULT.accent);document.documentElement.style.setProperty("--bg",config.background||DEFAULT.background)}
-function saveConfig(){return db.doc("config/site").set(config).then(()=>toast("تم حفظ التغييرات")).catch(e=>{console.error(e);toast("فشل الحفظ: راجع قواعد Firestore")})}
-function setPage(){let p=location.hash.slice(1)||"home";document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===p));if(p==="admin"){renderAdmin();return}if(config.maintenance?.on){$("#app").innerHTML=`<div class="maintenance"><h1>🛠 الموقع تحت الصيانة</h1><p>${esc(config.maintenance.message)}</p></div>`;return}if(p==="projects")renderProjects();else if(p==="services")renderServices();else if(p==="contact")renderContact();else renderHome()}
-function renderHome(){let done=projects.filter(p=>/مكتمل|completed|done/i.test(p.status||"")).length;$("#app").innerHTML=`<section class="hero"><span class="eyebrow">🕷 ROBLOX DEVELOPMENT STUDIO</span><h1>${esc(config.title)}</h1><p>${esc(config.intro)}</p><div class="actions"><a class="btn" href="#contact">${esc(config.button||"اطلب خدمة")}</a><a class="btn secondary" href="#projects">استكشف الأعمال</a><a class="btn secondary" target="_blank" rel="noopener" href="https://www.tiktok.com/@${esc(config.tiktok)}">TikTok ↗</a></div></section>
-${config.announcements?.length?`<section class="section"><h2>📢 آخر الإعلانات</h2>${config.announcements.slice().reverse().map(x=>`<div class="notice"><small class="muted">${fmt(x.time)}</small><div>${esc(x.text)}</div></div>`).join("")}</section>`:""}
-<section class="section"><h2>✨ ماذا نقدم؟</h2><div class="grid">${config.services.slice(0,4).map(s=>`<article class="card"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></article>`).join("")}</div></section>
-<section class="section"><h2>📊 أرقامنا</h2><div class="grid"><div class="card"><span class="stat">${projects.length}</span><span class="muted">مشروع</span></div><div class="card"><span class="stat">${done}</span><span class="muted">مشروع مكتمل</span></div><div class="card"><span class="stat">${config.skills.length}</span><span class="muted">مهارة</span></div></div></section>
-${projects.length?`<section class="section"><h2>🚀 أحدث الأعمال</h2><div class="grid">${projects.slice(0,3).map(projectCard).join("")}</div><p style="margin-top:14px"><a class="btn secondary" href="#projects">كل الأعمال</a></p></section>`:""}
-${config.skills.length?`<section class="section"><h2>🧠 المهارات</h2><div class="card">${config.skills.map(s=>`<div class="field"><div class="row" style="justify-content:space-between"><b>${esc(s.name)}</b><span class="muted">${+s.value||0}%</span></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,+s.value||0))}%"></i></div></div>`).join("")}</div></section>`:""}
-${gallery.length?`<section class="section"><h2>🖼️ المعرض</h2><div class="gallery">${gallery.slice(0,8).map(g=>`<figure><img loading="lazy" src="${esc(g.src)}" alt="${esc(g.caption||"عمل من المعرض")}"><figcaption>${esc(g.caption||"")}</figcaption></figure>`).join("")}</div></section>`:""}
-${config.faqs.length?`<section class="section"><h2>❔ أسئلة شائعة</h2>${config.faqs.map(x=>`<details class="card" style="margin:8px 0"><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("")}</section>`:""}
-${config.reviews.length?`<section class="section"><h2>⭐ آراء العملاء</h2><div class="grid">${config.reviews.map(r=>`<div class="card"><b>${esc(r.name)}</b><p>${esc(r.text)}</p><span class="tag">★★★★★</span></div>`).join("")}</div></section>`:""}`}
-function projectCard(p){return `<article class="card">${p.image?`<img class="projectimg" loading="lazy" src="${esc(p.image)}" alt="">`:""}<h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="row"><span class="tag">${esc(p.type||"مشروع")}</span><span class="tag ${p.status==="مكتمل"?"good":"warn"}">${esc(p.status||"قيد التطوير")}</span></div>${p.url?`<p><a class="btn small" href="${esc(p.url)}" target="_blank" rel="noopener">عرض المشروع ↗</a></p>`:""}</article>`}
-function renderProjects(){let types=["الكل",...new Set(projects.map(p=>p.type).filter(Boolean))];$("#app").innerHTML=`<section class="section"><h2>🚀 معرض الأعمال</h2><div class="toolbar">${types.map(t=>`<button class="${projectFilter===t?"active":""}" onclick="projectFilter='${esc(t)}';renderProjects()">${esc(t)}</button>`).join("")}</div><input id="projectSearch" placeholder="ابحث عن مشروع..." oninput="document.querySelectorAll('[data-project]').forEach(x=>x.classList.toggle('hidden',!x.dataset.project.includes(this.value.toLowerCase())))"><div class="grid" style="margin-top:14px">${projects.filter(p=>projectFilter==="الكل"||p.type===projectFilter).map(p=>`<div data-project="${esc((p.name+" "+p.description).toLowerCase())}">${projectCard(p)}</div>`).join("")||'<div class="empty">لا توجد مشاريع حالياً.</div>'}</div></section>`}
-function renderServices(){$("#app").innerHTML=`<section class="section"><h2>🛠️ خدمات SPIDER_DEV</h2><div class="grid">${config.services.map((s,i)=>`<div class="card"><span class="badge">خدمة ${i+1}</span><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><a class="btn small" href="#contact" onclick="sessionStorage.selectedService='${esc(s.name)}'">اطلب الخدمة</a></div>`).join("")}</div></section>`}
-function renderContact(){$("#app").innerHTML=`<section class="section"><h2>📨 إرسال طلب خدمة</h2><div class="card"><div class="formgrid"><div class="field"><label>اسمك</label><input id="orderName" maxlength="70" placeholder="اسمك"></div><div class="field"><label>طريقة التواصل (Roblox / TikTok)</label><input id="orderContact" maxlength="100" placeholder="اسم المستخدم"></div></div><label>الخدمة المطلوبة</label><select id="orderService">${config.services.map(s=>`<option ${sessionStorage.selectedService===s.name?"selected":""}>${esc(s.name)}</option>`).join("")}</select><label>تفاصيل الطلب</label><textarea id="orderDetails" maxlength="1800" placeholder="اكتب فكرتك بالتفصيل..."></textarea><p><button class="btn" onclick="sendOrder()">إرسال الطلب</button></p><p class="muted">بعد الإرسال سيظهر لك رقم طلب احتفظ به للمتابعة.</p></div><div class="card" style="margin-top:14px"><h3>🔎 متابعة طلبك</h3><label>رقم الطلب</label><input id="trackId" placeholder="SP-XXXXXX"><button class="btn" style="margin-top:9px" onclick="trackOrder()">متابعة</button><div id="trackResult"></div></div></section>`}
-async function sendOrder(){let name=$("#orderName").value.trim(),contact=$("#orderContact").value.trim(),details=$("#orderDetails").value.trim();if(!name||!contact||!details)return toast("أكمل الاسم والتواصل والتفاصيل");let id="SP-"+Math.random().toString(36).slice(2,8).toUpperCase();try{await db.doc("orders/"+id).set({name,contact,service:$("#orderService").value,st:"جديد",created:Date.now(),messages:[{f:"u",x:details,t:Date.now()}]});$("#trackId").value=id;toast("تم إرسال طلبك: "+id);trackOrder()}catch(e){console.error(e);toast("تعذر إرسال الطلب. تحقق من اتصال Firebase وقواعد Firestore")}}
-async function trackOrder(){let id=$("#trackId").value.trim().toUpperCase();if(!id)return;let box=$("#trackResult");box.innerHTML="جاري البحث...";try{let s=await db.doc("orders/"+id).get();if(!s.exists){box.innerHTML='<p class="muted">لم يتم العثور على الطلب.</p>';return}let o=s.data();box.innerHTML=`<div class="notice"><b>${esc(o.service)}</b><p>الحالة: <span class="tag">${esc(o.st)}</span></p><small class="muted">تاريخ الطلب: ${fmt(o.created)}</small></div>${(o.messages||[]).map(m=>`<div class="chat ${m.f==="a"?"admin":""}"><small class="muted">${m.f==="a"?"SPIDER ADMIN":esc(o.name)} • ${fmt(m.t)}</small><div>${esc(m.x)}</div></div>`).join("")}<label>رسالة إضافية</label><textarea id="customerMessage" maxlength="1200"></textarea><button class="btn small" onclick="sendCustomerMessage('${id}')">إرسال الرسالة</button>`}catch(e){console.error(e);box.innerHTML='<p class="muted">تعذر جلب الطلب. تحقق من الصلاحيات.</p>'}}
-async function sendCustomerMessage(id){let x=$("#customerMessage").value.trim();if(!x)return;try{await db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"u",x,t:Date.now()})});toast("تم إرسال رسالتك");trackOrder()}catch(e){toast("تعذر إرسال الرسالة")}}
-function renderAdmin(){if(!isAdmin()){$("#app").innerHTML=`<section class="section" style="max-width:430px;margin:50px auto"><div class="card"><h2>🔐 دخول SPIDER ADMIN</h2><p class="muted">سجّل الدخول بحساب الإدارة المعتمد.</p><label>البريد الإلكتروني</label><input id="adminEmail" type="email" value="${esc(ADMIN_EMAIL)}"><label>كلمة المرور</label><input id="adminPassword" type="password"><button class="btn" style="margin-top:12px;width:100%" onclick="adminLogin()">دخول آمن</button><p class="muted" id="loginError"></p></div></section>`;return}
-let tabs=[["overview","نظرة عامة","📊"],["orders","الطلبات","📨"],["projects","المشاريع","🚀"],["gallery","المعرض","🖼️"],["content","محتوى الموقع","✍️"],["services","الخدمات","🛠️"],["reviews","التقييمات","⭐"],["faqs","الأسئلة الشائعة","❔"],["announcements","الإعلانات","📢"],["design","التصميم","🎨"],["tools","الأدوات والنسخ","🧰"],["maintenance","الصيانة","🔧"]];
-$("#app").innerHTML=`<section class="adminShell"><div class="adminHead"><div><span class="eyebrow">CONTROL CENTER</span><h2>لوحة SPIDER ADMIN 🕷️</h2><span class="muted">مسجل الدخول: ${esc(user.email)}</span></div><button class="btn secondary" onclick="adminLogout()">تسجيل الخروج</button></div><div class="adminGrid" style="margin-top:16px"><aside class="card side">${tabs.map(t=>`<button class="${activeTab===t[0]?"active":""}" onclick="activeTab='${t[0]}';renderAdmin()">${t[2]} ${t[1]}</button>`).join("")}</aside><div id="adminPanel">${adminPanel()}</div></div></section>`}
-function adminPanel(){if(activeTab==="overview")return `<div class="grid"><div class="card"><span class="muted">كل الطلبات</span><b class="stat">${orders.length}</b></div><div class="card"><span class="muted">طلبات جديدة</span><b class="stat">${orders.filter(o=>o.st==="جديد").length}</b></div><div class="card"><span class="muted">مشاريع</span><b class="stat">${projects.length}</b></div><div class="card"><span class="muted">مكتمل</span><b class="stat">${orders.filter(o=>o.st==="مكتمل").length}</b></div></div><div class="card" style="margin-top:14px"><h3>توزيع حالات الطلبات</h3>${["جديد","قيد التنفيذ","مكتمل","مرفوض"].map(s=>{let n=orders.filter(o=>o.st===s).length;return `<div class="field"><div class="row" style="justify-content:space-between"><span>${s}</span><b>${n}</b></div><div class="progress"><i style="width:${orders.length?n/orders.length*100:0}%"></i></div></div>`}).join("")}</div><div class="card" style="margin-top:14px"><h3>آخر الطلبات</h3>${orders.slice(0,5).map(orderRow).join("")||'<p class="muted">لا توجد طلبات بعد.</p>'}</div>`;
-if(activeTab==="orders")return `<div class="card"><div class="row"><input placeholder="بحث بالاسم أو الرقم أو التواصل" value="${esc(searchOrders)}" oninput="searchOrders=this.value;renderAdmin()" style="flex:1;min-width:180px"><select onchange="filterStatus=this.value;renderAdmin()" style="width:auto"><option value="">كل الحالات</option>${["جديد","قيد التنفيذ","مكتمل","مرفوض"].map(s=>`<option ${filterStatus===s?"selected":""}>${s}</option>`).join("")}</select><button class="btn small secondary" onclick="exportOrders()">تصدير CSV</button></div></div>${orders.filter(o=>(!filterStatus||o.st===filterStatus)&&(!searchOrders||(o.id+o.name+o.contact+o.service).toLowerCase().includes(searchOrders.toLowerCase()))).map(o=>`<div class="card" style="margin-top:10px"><div class="row" style="justify-content:space-between"><b>${esc(o.id)} • ${esc(o.name)}</b><span class="tag">${esc(o.st)}</span></div><p class="muted">${esc(o.service)} • ${esc(o.contact)} • ${fmt(o.created)}</p>${(o.messages||[]).map(m=>`<div class="chat ${m.f==="a"?"admin":""}"><small>${m.f==="a"?"SPIDER ADMIN":esc(o.name)}</small><div>${esc(m.x)}</div></div>`).join("")}<label>الرد على العميل</label><textarea id="reply-${esc(o.id)}" placeholder="اكتب الرد..."></textarea><div class="row"><button class="btn small" onclick="replyOrder('${esc(o.id)}')">إرسال الرد</button><select style="width:auto" onchange="changeOrderStatus('${esc(o.id)}',this.value)">${["جديد","قيد التنفيذ","مكتمل","مرفوض"].map(s=>`<option ${o.st===s?"selected":""}>${s}</option>`).join("")}</select><button class="btn small danger" onclick="deleteOrder('${esc(o.id)}')">حذف الطلب</button></div></div>`).join("")||'<div class="empty">لا توجد طلبات مطابقة.</div>'}`;
-if(activeTab==="projects")return `<div class="card"><h3>إضافة مشروع جديد</h3><div class="formgrid"><div><label>اسم المشروع</label><input id="newProjectName"></div><div><label>نوع المشروع</label><input id="newProjectType" placeholder="ماب / GUI / سكربت"></div></div><label>الوصف</label><textarea id="newProjectDesc"></textarea><div class="formgrid"><div><label>رابط المشروع</label><input id="newProjectUrl" placeholder="https://..."></div><div><label>الحالة</label><select id="newProjectStatus"><option>مكتمل</option><option>قيد التطوير</option></select></div></div><label>صورة المشروع</label><input id="newProjectImage" type="file" accept="image/*"><button class="btn" style="margin-top:10px" onclick="addProject()">إضافة المشروع</button></div><h3 style="margin-top:15px">إدارة المشاريع (${projects.length})</h3>${projects.map(p=>`<div class="card" style="margin-top:9px"><b>${esc(p.name)}</b><p class="muted">${esc(p.type)} • ${esc(p.status)}</p><div class="row"><button class="btn small secondary" onclick="editProject('${p.id}')">تعديل</button><button class="btn small danger" onclick="removeProject('${p.id}')">حذف</button></div></div>`).join("")}`;
-if(activeTab==="gallery")return `<div class="card"><h3>إضافة صورة للمعرض</h3><label>الصورة</label><input type="file" id="galleryFile" accept="image/*"><label>وصف الصورة</label><input id="galleryCaption"><button class="btn" style="margin-top:10px" onclick="addGallery()">رفع الصورة</button></div><div class="gallery" style="margin-top:12px">${gallery.map(g=>`<figure class="card"><img src="${esc(g.src)}"><figcaption>${esc(g.caption||"")}</figcaption><button class="btn small danger" onclick="removeGallery('${g.id}')">حذف</button></figure>`).join("")}</div>`;
-if(activeTab==="content")return `<div class="card"><h3>تعديل الصفحة الرئيسية</h3><label>العنوان الرئيسي</label><input id="cTitle" value="${esc(config.title)}"><label>الوصف</label><textarea id="cIntro">${esc(config.intro)}</textarea><label>نبذة عن الموقع</label><textarea id="cAbout">${esc(config.about)}</textarea><label>نص زر الطلب</label><input id="cButton" value="${esc(config.button)}"><label>اسم TikTok بدون @</label><input id="cTikTok" value="${esc(config.tiktok)}"><label>وصف محركات البحث</label><textarea id="cSeo">${esc(config.seo?.description||"")}</textarea><button class="btn" style="margin-top:10px" onclick="saveContent()">حفظ المحتوى</button></div><div class="card" style="margin-top:12px"><h3>التحديثات</h3><textarea id="cUpdates">${esc(config.updates.join("\\n"))}</textarea><button class="btn small" onclick="saveUpdates()">حفظ التحديثات</button></div>`;
-if(activeTab==="services")return `<div class="card"><h3>إضافة خدمة</h3><label>اسم الخدمة</label><input id="serviceName"><label>الوصف</label><textarea id="serviceDesc"></textarea><button class="btn" onclick="addService()">إضافة</button></div>${config.services.map((s,i)=>`<div class="card" style="margin-top:9px"><b>${esc(s.name)}</b><p>${esc(s.desc)}</p><button class="btn small secondary" onclick="editService(${i})">تعديل</button> <button class="btn small danger" onclick="removeService(${i})">حذف</button></div>`).join("")}`;
-if(activeTab==="reviews")return `<div class="card"><h3>إضافة تقييم</h3><label>اسم العميل / اللقب</label><input id="reviewName"><label>نص التقييم</label><textarea id="reviewText"></textarea><button class="btn" onclick="addReview()">إضافة التقييم</button></div>${config.reviews.map((r,i)=>`<div class="card" style="margin-top:8px"><b>${esc(r.name)}</b><p>${esc(r.text)}</p><button class="btn small danger" onclick="removeReview(${i})">حذف</button></div>`).join("")}`;
-if(activeTab==="faqs")return `<div class="card"><h3>إضافة سؤال شائع</h3><label>السؤال</label><input id="faqQ"><label>الإجابة</label><textarea id="faqA"></textarea><button class="btn" onclick="addFaq()">إضافة</button></div>${config.faqs.map((x,i)=>`<div class="card" style="margin-top:8px"><b>${esc(x.q)}</b><p>${esc(x.a)}</p><button class="btn small secondary" onclick="editFaq(${i})">تعديل</button> <button class="btn small danger" onclick="removeFaq(${i})">حذف</button></div>`).join("")}`;
-if(activeTab==="announcements")return `<div class="card"><h3>نشر إعلان</h3><textarea id="announcementText" placeholder="اكتب إعلانك..."></textarea><button class="btn" onclick="addAnnouncement()">نشر</button></div>${config.announcements.map((x,i)=>`<div class="card" style="margin-top:8px"><small class="muted">${fmt(x.time)}</small><p>${esc(x.text)}</p><button class="btn small danger" onclick="removeAnnouncement(${i})">حذف</button></div>`).join("")}`;
-if(activeTab==="design")return `<div class="card"><h3>تخصيص الهوية</h3><label>لون التمييز</label><input type="color" id="accentColor" value="${esc(config.accent)}"><label>لون الخلفية</label><input type="color" id="backgroundColor" value="${esc(config.background)}"><div class="toolbar" style="margin-top:12px">${[["أحمر العنكبوت","#E23B4E","#12101c"],["نيون","#00D9FF","#07101c"],["بنفسجي","#A855F7","#120a22"],["ذهبي","#E5AE28","#171207"],["أخضر","#39D98A","#07170f"]].map(t=>`<button onclick="setPreset('${t[1]}','${t[2]}')">${t[0]}</button>`).join("")}</div><button class="btn" onclick="saveDesign()">حفظ التصميم</button></div>`;
-if(activeTab==="tools")return `<div class="card"><h3>🧰 أدوات الإدارة</h3><p class="muted">احتفظ بنسخة من محتوى الموقع والمشاريع والمعرض. النسخة لا تتضمن كلمات المرور أو بيانات تسجيل الدخول.</p><div class="row"><button class="btn" onclick="backupData()">تنزيل نسخة احتياطية JSON</button><button class="btn secondary" onclick="exportOrders()">تصدير الطلبات CSV</button></div><hr style="border-color:var(--line);margin:16px 0"><h3>إحصائيات سريعة</h3><p>عدد الطلبات: ${orders.length}</p><p>عدد المشاريع: ${projects.length}</p><p>عدد صور المعرض: ${gallery.length}</p><button class="btn secondary" onclick="location.reload()">إعادة تحميل البيانات</button></div>`;
-if(activeTab==="maintenance")return `<div class="card"><h3>🔧 وضع الصيانة</h3><label><input type="checkbox" id="maintenanceOn" style="width:auto" ${config.maintenance?.on?"checked":""}> تفعيل الصيانة للزوار</label><label>رسالة الصيانة</label><textarea id="maintenanceMessage">${esc(config.maintenance?.message||"")}</textarea><button class="btn" onclick="saveMaintenance()">حفظ إعدادات الصيانة</button><p class="muted">الأدمن المسجل دخوله يظل قادراً على فتح لوحة التحكم.</p></div>`;
-return ""}
-function orderRow(o){return `<div class="notice"><b>${esc(o.id)} — ${esc(o.name)}</b><span class="tag">${esc(o.st)}</span><div class="muted">${esc(o.service)} • ${fmt(o.created)}</div></div>`}
-async function adminLogin(){let email=$("#adminEmail").value.trim(),pass=$("#adminPassword").value;try{await auth.signInWithEmailAndPassword(email,pass);toast("تم تسجيل الدخول")}catch(e){$("#loginError").textContent="تعذر تسجيل الدخول. راجع البريد وكلمة المرور وحالة حساب Firebase.";}}
-async function adminLogout(){await auth.signOut();activeTab="overview";location.hash="#home"}
-async function replyOrder(id){let x=$("#reply-"+CSS.escape(id)).value.trim();if(!x)return;let o=orders.find(o=>o.id===id);try{await db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"a",x,t:Date.now()}),st:o.st==="جديد"?"قيد التنفيذ":o.st});toast("تم إرسال الرد")}catch(e){toast("فشل إرسال الرد")}}
-async function changeOrderStatus(id,st){try{await db.doc("orders/"+id).update({st});toast("تم تحديث الحالة")}catch(e){toast("فشل التحديث")}}
-async function deleteOrder(id){if(!confirm("هل تريد حذف الطلب نهائياً؟"))return;try{await db.doc("orders/"+id).delete();toast("تم حذف الطلب")}catch(e){toast("فشل الحذف")}}
-function readImage(file,max=900){return new Promise((resolve,reject)=>{if(!file)return resolve("");let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);let u=c.toDataURL("image/jpeg",.72);if(u.length>850000)reject(Error("الصورة كبيرة، اختر صورة أصغر"));else resolve(u)};im.onerror=reject;im.src=r.result};r.onerror=reject;r.readAsDataURL(file)})}
-async function addProject(){let name=$("#newProjectName").value.trim();if(!name)return toast("اكتب اسم المشروع");try{let image=await readImage($("#newProjectImage").files[0]);let url=$("#newProjectUrl").value.trim();if(url&&!/^https?:\/\//i.test(url))return toast("الرابط يجب أن يبدأ بـ https://");await db.collection("projects").add({name,description:$("#newProjectDesc").value.trim(),type:$("#newProjectType").value.trim()||"مشروع",url,status:$("#newProjectStatus").value,image,ts:Date.now()});toast("تمت إضافة المشروع")}catch(e){toast("تعذرت إضافة المشروع: "+e.message)}}
-async function editProject(id){let p=projects.find(x=>x.id===id);if(!p)return;let name=prompt("اسم المشروع",p.name);if(name===null)return;let description=prompt("الوصف",p.description||"");if(description===null)return;let status=prompt("الحالة: مكتمل أو قيد التطوير",p.status||"قيد التطوير");if(status===null)return;try{await db.doc("projects/"+id).update({name,description,status});toast("تم التعديل")}catch(e){toast("فشل التعديل")}}
-async function removeProject(id){if(!confirm("حذف المشروع؟"))return;try{await db.doc("projects/"+id).delete();toast("تم الحذف")}catch(e){toast("فشل الحذف")}}
-async function addGallery(){try{let src=await readImage($("#galleryFile").files[0]);if(!src)return toast("اختر صورة");await db.collection("projects").add({kind:"g",src,caption:$("#galleryCaption").value.trim(),ts:Date.now()});toast("تمت إضافة الصورة")}catch(e){toast("فشل رفع الصورة: "+e.message)}}
-async function removeGallery(id){if(!confirm("حذف الصورة؟"))return;try{await db.doc("projects/"+id).delete();toast("تم الحذف")}catch(e){toast("فشل الحذف")}}
-async function saveContent(){config.title=$("#cTitle").value;config.intro=$("#cIntro").value;config.about=$("#cAbout").value;config.button=$("#cButton").value;config.tiktok=$("#cTikTok").value.replace("@","");config.seo={description:$("#cSeo").value};await saveConfig()}
-async function saveUpdates(){config.updates=$("#cUpdates").value.split("\n").map(x=>x.trim()).filter(Boolean);await saveConfig()}
-async function addService(){let name=$("#serviceName").value.trim(),desc=$("#serviceDesc").value.trim();if(!name)return toast("اكتب اسم الخدمة");config.services.push({name,desc});await saveConfig();renderAdmin()}
-async function editService(i){let s=config.services[i],name=prompt("اسم الخدمة",s.name);if(name===null)return;let desc=prompt("وصف الخدمة",s.desc);if(desc===null)return;config.services[i]={name,desc};await saveConfig();renderAdmin()}
-async function removeService(i){if(!confirm("حذف الخدمة؟"))return;config.services.splice(i,1);await saveConfig();renderAdmin()}
-async function addReview(){let name=$("#reviewName").value.trim(),text=$("#reviewText").value.trim();if(!name||!text)return toast("أكمل بيانات التقييم");config.reviews.push({name,text});await saveConfig();renderAdmin()}
-async function removeReview(i){config.reviews.splice(i,1);await saveConfig();renderAdmin()}
-async function addFaq(){let q=$("#faqQ").value.trim(),a=$("#faqA").value.trim();if(!q||!a)return toast("أكمل السؤال والإجابة");config.faqs.push({q,a});await saveConfig();renderAdmin()}
-async function editFaq(i){let q=prompt("السؤال",config.faqs[i].q);if(q===null)return;let a=prompt("الإجابة",config.faqs[i].a);if(a===null)return;config.faqs[i]={q,a};await saveConfig();renderAdmin()}
-async function removeFaq(i){config.faqs.splice(i,1);await saveConfig();renderAdmin()}
-async function addAnnouncement(){let text=$("#announcementText").value.trim();if(!text)return;config.announcements.push({text,time:Date.now()});await saveConfig();renderAdmin()}
-async function removeAnnouncement(i){config.announcements.splice(i,1);await saveConfig();renderAdmin()}
-function setPreset(a,b){$("#accentColor").value=a;$("#backgroundColor").value=b}
-async function saveDesign(){config.accent=$("#accentColor").value;config.background=$("#backgroundColor").value;applyTheme();await saveConfig()}
-async function saveMaintenance(){config.maintenance={on:$("#maintenanceOn").checked,message:$("#maintenanceMessage").value};await saveConfig();setPage()}
-function download(name,data,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function backupData(){download("spider-dev-backup.json",JSON.stringify({config,projects,gallery},null,2),"application/json")}
-function exportOrders(){let q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';let rows=[["رقم الطلب","الاسم","التواصل","الخدمة","الحالة","التاريخ","الرسائل"],...orders.map(o=>[o.id,o.name,o.contact,o.service,o.st,fmt(o.created),(o.messages||[]).map(m=>m.x).join(" | ")])];download("spider-orders.csv","\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n"),"text/csv;charset=utf-8")}
-function subscribe(){db.doc("config/site").onSnapshot(s=>{const raw=s.exists?s.data():{};
-config={...DEFAULT,...raw,
-title:raw.title||raw.w||DEFAULT.title,
-intro:raw.intro||raw.i||DEFAULT.intro,
-accent:raw.accent||raw.a||DEFAULT.accent,
-background:raw.background||raw.b||DEFAULT.background,
-tiktok:raw.tiktok||raw.t||DEFAULT.tiktok,
-button:raw.button||raw.c||DEFAULT.button,
-services:raw.services||raw.s||DEFAULT.services,
-updates:raw.updates||raw.u||DEFAULT.updates,
-skills:raw.skills||raw.k||DEFAULT.skills,
-faqs:raw.faqs||raw.q||DEFAULT.faqs,
-announcements:raw.announcements||((raw.n||[]).map(x=>({text:x.x,time:x.t}))),
-maintenance:raw.maintenance||{on:!!raw.m?.on,message:raw.m?.msg||DEFAULT.maintenance.message}
-};config.services ||= [];config.updates ||= [];config.skills ||= [];config.faqs ||= [];config.reviews ||= [];config.announcements ||= [];config.maintenance ||= DEFAULT.maintenance;applyTheme();$("#connection").textContent="متصل بالمحتوى المباشر";setPage()},e=>{console.error(e);$("#connection").textContent="تعذر تحميل إعدادات Firebase؛ تحقق من الاتصال والقواعد."});
-db.collection("projects").orderBy("ts","desc").onSnapshot(s=>{let all=s.docs.map(d=>{const x=d.data();return {id:d.id,...x,
-name:x.name||x.n||"",description:x.description||x.d||"",type:x.type||x.t||"مشروع",
-url:x.url||x.l||"",status:x.status||x.s||"قيد التطوير",image:x.image||x.img||"",
-caption:x.caption||x.cap||""}});projects=all.filter(x=>x.kind!=="g");gallery=all.filter(x=>x.kind==="g");setPage()},e=>console.error(e));
-auth.onAuthStateChanged(u=>{user=u;$("#adminNav").classList.toggle("hidden",!isAdmin());if(isAdmin()){db.collection("orders").orderBy("created","desc").onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));if(location.hash==="#admin")renderAdmin()},e=>console.error(e))}else{orders=[]}if(location.hash==="#admin")renderAdmin()})}
-try{firebase.initializeApp(FB);db=firebase.firestore();auth=firebase.auth();subscribe();}catch(e){console.error(e);$("#connection").textContent="تعذر بدء Firebase. راجع إعدادات المشروع."}
-window.addEventListener("hashchange",setPage);setPage();
-</script></body></html>
+/* ===== 1) الصق إعدادات Firebase هنا ===== */
+const FB={apiKey:"AIzaSyB4g-iE-CRjNOEpcu8iJ0QzUgaM9j0dZVM",authDomain:"spider-7d364.firebaseapp.com",projectId:"spider-7d364",appId:"1:507159418903:web:4640b231dbc6de36a86452"};
+const ADMIN_EMAIL="spider@spiderdev.site"; /* حساب الأدمن في Firebase Authentication */
+
+const ST=["جديد","قيد التنفيذ","مكتمل","مرفوض"],TY=["ماب","GUI","سكربت","نظام"];
+const D={w:"أهلاً بك في عالم SPIDER_DEV",i:"مبرمج ومطوّر ألعاب Roblox. أصمّم الخرائط والواجهات وأبرمج الأنظمة داخل Roblox Studio، وأطوّر مشروعك أو أعدّل عليه.",c:"طلب خدمة",t:"spider.and.roblox.1",a:"#E23B4E",b:"#12101c",img:"",u:["إطلاق الموقع الجديد","فتح استقبال طلبات الخدمات"],
+s:[{n:"تصميم خرائط Roblox",d:"خرائط كاملة بتفاصيل وأجواء تناسب فكرة لعبتك."},{n:"تصميم واجهات GUI",d:"واجهات واضحة للقوائم والمتاجر والـ HUD."},{n:"برمجة أنظمة داخل Roblox Studio",d:"متاجر وحفظ وأحداث وصلاحيات."},{n:"تطوير وتعديل المشاريع",d:"إصلاح الأخطاء وإضافة ميزات لمشروعك."}],
+n:[],m:{on:false,msg:"الموقع تحت الصيانة، نرجع لكم قريباً."}};
+let C={...D},P=[],G=[],O=[],V=0,tb="o",user=null,tUn=null,oUn=null,db,auth;
+const $=s=>document.querySelector(s),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),f=t=>new Date(t).toLocaleString("ar"),adm=()=>!!user&&user.email===ADMIN_EMAIL;
+const T=m=>{let x=document.createElement("div");x.className="t";x.textContent=m;document.body.append(x);setTimeout(()=>x.remove(),2600)};
+const err=x=>{console.error(x);T("ما تم الحفظ. تأكد من الصلاحيات والاتصال")};
+const th=o=>(o.messages||[]).map(m=>`<div class="m ${m.f}"><small>${m.f=="a"?"SPIDER ADMIN":e(o.name)} • ${f(m.t)}</small>${e(m.x)}</div>`).join("");
+const inp=(id,l,v="")=>`<label>${l}</label><input id="${id}" value="${e(v)}">`;
+const ta=(id,l,v="")=>`<label>${l}</label><textarea id="${id}">${e(v)}</textarea>`;
+const done=p=>/مكتمل|completed|done/i.test(String((p&&p.s)||""));
+function pick(el,max,q,cb){const f=el&&el.files[0];if(!f)return cb("");const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",q);u.length>900000?T("الصورة كبيرة، اختر صورة أصغر"):cb(u)};i.onerror=()=>T("الملف مو صورة صالحة");i.src=r.result};r.readAsDataURL(f)}
+const soft=()=>{const k=location.hash.slice(1)||"h",a=document.activeElement;if(["contact","admin"].includes(k)&&a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;route()};
+const saveC=()=>db.doc("config/site").set(C).then(()=>T("تم الحفظ، ويظهر للجميع")).catch(err);
+
+/* ---------- الصفحات ---------- */
+function home(){
+return `<div class="hero"><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><a class="b" href="#contact">${e(C.c)}</a> <a class="b g" href="#projects">الأعمال</a></div>
+${C.n.length?`<section><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:""}
+<section><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")||'<span class="mu">لا توجد تحديثات.</span>'}</div></section>
+${G.length?`<section><h2>المعرض</h2><div class="ga">${G.map(g=>`<figure><img src="${e(g.src)}" alt="${e(g.cap)}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div></section>`:""}
+<section><h2>إحصائيات الموقع</h2><div class="st"><div><b>${V}</b>زيارة</div><div><b>${P.length}</b>مشروع</div><div><b>${P.filter(done).length}</b>مكتمل</div></div></section>`}
+function projects(){
+return `<section><h2>الأعمال</h2><div class="gr">${P.map(p=>`<div class="bx">${p.img?`<img class="cv" src="${e(p.img)}" alt="">`:""}<h3>${e(p.n)}</h3><p class="mu">${e(p.d)}</p><p><span class="tg">${e(p.t)}</span><span class="tg ${done(p)?"ok":"wp"}">${e(p.s)}</span></p>${p.l?`<a class="b s" href="${e(p.l)}" target="_blank" rel="noopener">جرّب المشروع</a>`:'<span class="mu">رابط التجربة غير متوفر.</span>'}</div>`).join("")||'<p class="mu">لا توجد مشاريع.</p>'}</div></section>`}
+function services(){
+return `<section><h2>الخدمات</h2><div class="gr">${C.s.map(s=>`<div class="bx"><h3>${e(s.n)}</h3><p class="mu">${e(s.d)}</p></div>`).join("")}</div><a class="b" href="#contact">${e(C.c)}</a></section>`}
+function contact(){
+return `<section><h2>طلب جديد</h2><div class="bx">${inp("on","الاسم")}${inp("oc","التواصل (يوزر Roblox أو تيك توك)")}
+<label>الخدمة</label><select id="os">${C.s.map(s=>`<option>${e(s.n)}</option>`).join("")}</select>${ta("od","تفاصيل الطلب")}
+<p><button class="b" onclick="newO()">إرسال الطلب</button></p></div></section>
+<section><h2>متابعة طلب</h2><div class="bx"><label>رقم الطلب</label><div class="r"><input id="tc" style="flex:1" placeholder="SP-XXXXXX" value="${e(sessionStorage.l||"")}"><button class="b g" onclick="track()">عرض</button></div><div id="tr"></div></div></section>`}
+function newO(){
+const name=$("#on").value.trim(),c=$("#oc").value.trim(),d=$("#od").value.trim();
+if(!name||!c||!d)return T("عبّي الاسم والتواصل والتفاصيل");
+const id="SP-"+Math.random().toString(36).slice(2,8).toUpperCase();
+db.doc("orders/"+id).set({name,contact:c,service:$("#os").value,st:"جديد",created:Date.now(),messages:[{f:"u",x:d,t:Date.now()}]})
+.then(()=>{sessionStorage.l=id;T("وصل طلبك. رقمه: "+id);route()}).catch(err)}
+function track(){
+const id=$("#tc").value.trim().toUpperCase(),el=$("#tr");if(!id)return;
+tUn&&tUn();
+tUn=db.doc("orders/"+id).onSnapshot(s=>{
+if(!s.exists){el.innerHTML='<p class="mu">ما لقينا طلب بهذا الرقم.</p>';return}
+const o=s.data();sessionStorage.l=id;const keep=($("#tm")||{}).value||"";
+el.innerHTML=`<hr style="margin:12px 0;border-color:#fff2"><p><b>${e(o.service)}</b> <span class="tg wp">${e(o.st)}</span></p>${th(o)}${ta("tm","رسالة إضافية على نفس الطلب",keep)}<p><button class="b" onclick="umsg('${id}')">إرسال</button></p>`},()=>{el.innerHTML='<p class="mu">تعذّر عرض الطلب.</p>'})}
+function umsg(id){const t=$("#tm").value.trim();if(!t)return;db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"u",x:t,t:Date.now()})}).then(()=>{$("#tm").value="";T("تم الإرسال")}).catch(err)}
+
+/* ---------- الأدمن ---------- */
+const banLeft=()=>Math.max(0,(+localStorage.sp_ban||0)-Date.now());
+function admin(){
+if(!adm()){const bl=banLeft();return `<section><h2>دخول SPIDER ADMIN</h2><div class="bx" style="max-width:360px">${bl?`<p>تم حظر الدخول بسبب محاولات خاطئة. المتبقي حوالي ${Math.ceil(bl/36e5)} ساعة.</p>`:`${inp("au","اسم المستخدم")}<label>كلمة المرور</label><input id="ap" type="password"><p><button class="b" onclick="login()">دخول</button></p>`}</div></section>`}
+const N={o:"الطلبات",s:"الإحصائيات",d:"التصميم",p:"الصفحات",g:"المعرض",a:"الإعلانات",m:"الصيانة"};
+return `<section><div class="r" style="justify-content:space-between"><h2>لوحة SPIDER ADMIN</h2><button class="b g s" onclick="auth.signOut();location.hash='#h'">خروج</button></div>
+<div class="tb">${Object.keys(N).map(k=>`<button class="${tb==k?"on":""}" onclick="tb='${k}';route()">${N[k]}</button>`).join("")}</div>${tabs()}</section>`}
+function fail(){const n=(+localStorage.sp_fail||0)+1;
+if(n>=4){localStorage.sp_ban=Date.now()+864e5;localStorage.sp_fail=0;T("تم حظرك يوم كامل");route()}
+else{localStorage.sp_fail=n;T("بيانات غير صحيحة. المحاولات المتبقية: "+(4-n))}}
+function login(){
+if(banLeft())return route();
+const u=$("#au").value.trim(),p=$("#ap").value;
+if(u!=="spider")return fail();
+auth.signInWithEmailAndPassword(ADMIN_EMAIL,p).then(()=>{localStorage.sp_fail=0}).catch(fail)}
+function tabs(){
+if(tb=="o")return O.map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b><span class="mu">${f(o.created)}</span></div><p class="mu">${e(o.service)} — ${e(o.contact)}</p>${th(o)}${ta("r"+o.id,"الرد")}
+<div class="r" style="margin-top:8px"><button class="b s" onclick="rep('${o.id}')">إرسال الرد</button><select style="width:auto" onchange="setSt('${o.id}',this.value)">${ST.map(s=>`<option ${s==o.st?"selected":""}>${s}</option>`).join("")}</select><button class="b g s" onclick="delO('${o.id}')">حذف</button></div></div>`).join("")||'<p class="mu">لا توجد طلبات.</p>';
+if(tb=="s")return `<div class="st"><div><b>${V}</b>الزيارات</div><div><b>${O.length}</b>الطلبات</div>${ST.map(s=>`<div><b>${O.filter(o=>o.st==s).length}</b>${s}</div>`).join("")}</div>`;
+if(tb=="d")return `<div class="bx"><label>لون التمييز</label><input type="color" id="da" value="${C.a}"><label>لون الخلفية (غامق)</label><input type="color" id="db" value="${C.b}">${inp("di","رابط صورة الخلفية (اختياري)",(C.img||"").startsWith("data:")?"":C.img)}<label>أو ارفع صورة خلفية من جهازك</label><input type="file" id="dbf" accept="image/*"><p><button class="b" onclick="saveD()">حفظ</button> <button class="b g" onclick="C.a=D.a;C.b=D.b;C.img='';saveC()">افتراضي</button></p></div>`;
+if(tb=="p")return `<div class="bx">${inp("pw","عبارة الترحيب",C.w)}${ta("pi","التعريف",C.i)}${inp("pc","نص زر الطلب",C.c)}${inp("pt","تيك توك (بدون @)",C.t)}${ta("pu","التحديثات (سطر لكل تحديث)",C.u.join("\n"))}${ta("ps","الخدمات (سطر لكل خدمة: العنوان | الوصف)",C.s.map(s=>s.n+" | "+s.d).join("\n"))}<p><button class="b" onclick="saveP()">حفظ النصوص</button></p></div>
+<div class="bx"><h3>إضافة مشروع</h3>${inp("nn","الاسم")}${ta("nd","الوصف")}<label>النوع</label><select id="nt">${TY.map(t=>`<option>${t}</option>`).join("")}</select>${inp("nl","رابط التجربة")}<label>صورة الغلاف (اختياري)</label><input type="file" id="ni" accept="image/*"><label>الحالة</label><select id="ns"><option>مكتمل</option><option>قيد التطوير</option></select><p><button class="b" onclick="addP()">إضافة</button></p></div>
+${P.map(p=>`<div class="bx r" style="justify-content:space-between"><span><b>${e(p.n)}</b> <span class="tg">${e(p.t)}</span><span class="tg">${e(p.s)}</span></span><span><label class="b g s" style="cursor:pointer">صورة<input type="file" accept="image/*" hidden onchange="setImg('${p.id}',this)"></label> <button class="b g s" onclick="togP('${p.id}','${p.s}')">الحالة</button> <button class="b g s" onclick="delP('${p.id}')">حذف</button></span></div>`).join("")}`;
+if(tb=="a")return `<div class="bx">${ta("an","نص الإعلان (يظهر للجميع في الرئيسية)")}<p><button class="b" onclick="addA()">نشر</button></p></div>${C.n.map((a,i)=>`<div class="bx an r" style="justify-content:space-between"><span>${e(a.x)}</span><button class="b g s" onclick="C.n.splice(${i},1);saveC()">حذف</button></div>`).join("")}`;
+if(tb=="g")return `<div class="bx"><label>اختر صورة من جهازك</label><input type="file" id="gf" accept="image/*">${inp("gc","وصف الصورة (اختياري)")}<p><button class="b" onclick="addG()">رفع للمعرض</button></p></div><div class="ga">${G.map(g=>`<figure><img src="${e(g.src)}" alt=""><figcaption><button class="b g s" onclick="delP('${g.id}')">حذف</button></figcaption></figure>`).join("")}</div>`;
+if(tb=="m")return `<div class="bx"><label><input type="checkbox" id="mo" style="width:auto" ${C.m.on?"checked":""}> تفعيل وضع الصيانة (يقفل الموقع لكل الزوار)</label>${ta("mm","رسالة الصيانة",C.m.msg)}<p><button class="b" onclick="C.m={on:$('#mo').checked,msg:$('#mm').value};saveC()">حفظ</button></p><p class="mu">الأدمن يدخل دائماً من الرابط #admin</p></div>`}
+function rep(id){const t=$("#r"+id).value.trim();if(!t)return;const o=O.find(x=>x.id==id);
+db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"a",x:t,t:Date.now()}),st:o.st=="جديد"?"قيد التنفيذ":o.st}).then(()=>T("تم الرد")).catch(err)}
+function setSt(id,s){db.doc("orders/"+id).update({st:s}).then(()=>T("تم التحديث")).catch(err)}
+function delO(id){if(confirm("حذف الطلب؟"))db.doc("orders/"+id).delete().catch(err)}
+function saveD(){C.a=$("#da").value;C.b=$("#db").value;const t=$("#di").value.trim();if(t||!(C.img||"").startsWith("data:"))C.img=t;pick($("#dbf"),1280,.55,u=>{if(u)C.img=u;saveC()})}
+function saveP(){C.w=$("#pw").value;C.i=$("#pi").value;C.c=$("#pc").value;C.t=$("#pt").value.replace("@","").trim();
+C.u=$("#pu").value.split("\n").map(s=>s.trim()).filter(Boolean);
+C.s=$("#ps").value.split("\n").map(s=>s.trim()).filter(Boolean).map(l=>{const [a,...b]=l.split("|");return{n:a.trim(),d:b.join("|").trim()}});saveC()}
+function addP(){const n=$("#nn").value.trim();if(!n)return T("اكتب اسم المشروع");pick($("#ni"),800,.7,img=>db.collection("projects").add({n,d:$("#nd").value.trim(),t:$("#nt").value,l:$("#nl").value.trim(),s:$("#ns").value,img:img||"",ts:Date.now()}).then(()=>T("تمت الإضافة")).catch(err))}
+function setImg(id,el){pick(el,800,.7,u=>u&&db.doc("projects/"+id).update({img:u}).then(()=>T("تم تغيير الصورة")).catch(err))}
+function addG(){pick($("#gf"),900,.7,u=>{if(!u)return T("اختر صورة أول");db.collection("projects").add({kind:"g",src:u,cap:$("#gc").value.trim(),ts:Date.now()}).then(()=>T("تم رفع الصورة")).catch(err)})}
+function togP(id,s){db.doc("projects/"+id).update({s:done({s})?"قيد التطوير":"مكتمل"}).catch(err)}
+function delP(id){if(confirm("حذف المشروع؟"))db.doc("projects/"+id).delete().catch(err)}
+function addA(){const x=$("#an").value.trim();if(!x)return;C.n.push({x,t:Date.now()});saveC()}
+
+/* ---------- التوجيه ---------- */
+const PG={h:["الرئيسية",home],projects:["الأعمال",projects],services:["الخدمات",services],contact:["التواصل",contact],admin:["الأدمن",admin]};
+function route(){
+let k=location.hash.slice(1)||"h";if(!PG[k])k="h";
+const r=document.documentElement.style;r.setProperty("--a",C.a);r.setProperty("--bg",C.b);
+document.body.style.backgroundImage=C.img?`linear-gradient(#000a,#000a),url("${C.img.replace(/"/g,"")}")`:"";
+$("#nav").innerHTML='<span class="lg">SPIDER_DEV</span>'+Object.keys(PG).filter(x=>x!="admin"||adm()||k=="admin").map(x=>`<a class="${x==k?"on":""}" href="#${x}">${PG[x][0]}</a>`).join("");
+$("#ft").innerHTML=`SPIDER_DEV • تيك توك: <a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener">@${e(C.t)}</a> • <a href="#admin">SPIDER ADMIN</a>`;
+if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
+$("#app").innerHTML=PG[k][1]();
+if(k=="contact"&&sessionStorage.l)track()}
+addEventListener("hashchange",(
