@@ -70,7 +70,7 @@ body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%
 </head>
 <body>
 <nav><div class="w" id="nav"></div></nav>
-<main class="w" id="app"><p class="mu" style="padding:40px 0">جاري التحميل...</p></main>
+<main class="w" id="app"></main>
 <footer><div class="w" id="ft"></div></footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -180,4 +180,22 @@ $("#ft").innerHTML=`SPIDER_DEV • تيك توك: <a href="https://www.tiktok.co
 if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
 $("#app").innerHTML=PG[k][1]();
 if(k=="contact"&&sessionStorage.l)track()}
-addEventListener("hashchange",(
+addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
+
+/* ---------- التشغيل ---------- */
+if(FB.apiKey.startsWith("PUT")){
+$("#app").innerHTML='<div class="bx"><h2>باقي خطوة واحدة</h2><p>الصق إعدادات Firebase في أول السكربت (const FB) عشان تظهر تغييرات الأدمن للجميع.</p></div>';
+}else{
+firebase.initializeApp(FB);db=firebase.firestore();auth=firebase.auth();
+db.doc("config/site").onSnapshot(s=>{C={...D,...(s.exists?s.data():{})};soft()},err);
+db.collection("projects").orderBy("ts").onSnapshot(s=>{const a=s.docs.map(d=>({id:d.id,...d.data()}));P=a.filter(x=>x.kind!="g");G=a.filter(x=>x.kind=="g");soft()},err);
+db.doc("stats/site").onSnapshot(s=>{V=s.exists?s.data().visits:0;soft()},()=>{});
+if(!sessionStorage.v){sessionStorage.v=1;db.doc("stats/site").set({visits:firebase.firestore.FieldValue.increment(1)},{merge:true}).catch(()=>{})}
+auth.onAuthStateChanged(u=>{user=u;oUn&&oUn();O=[];
+if(adm())oUn=db.collection("orders").orderBy("created","desc").onSnapshot(s=>{O=s.docs.map(d=>({id:d.id,...d.data()}));soft()},err);
+route()});
+route();
+}
+</script>
+</body>
+</html>
