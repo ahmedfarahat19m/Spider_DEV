@@ -168,12 +168,20 @@ html{scroll-behavior:smooth}
 #top{position:fixed;left:14px;bottom:22px;width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--a) 55%,#ffffff22);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);color:var(--a);font-size:20px;line-height:1;cursor:pointer;z-index:7;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;box-shadow:0 6px 20px -8px color-mix(in srgb,var(--a) 70%,transparent)}#top.on{opacity:1;pointer-events:auto;transform:none}
 @media (max-width:640px){#top{bottom:88px;width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.gr>.bx:hover{transform:none}}
+/* هيكل تحميل مؤقت قبل ما توصل بيانات الموقع */
+.skl{display:block;position:relative;overflow:hidden;background:#ffffff12;border:1px solid #ffffff1c;border-radius:14px}
+.skl::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--a) 18%,#ffffff12),transparent);animation:sklsh 1.5s linear infinite}
+@keyframes sklsh{to{transform:translateX(100%)}}
+#skel>.skl+.skl{margin-top:12px}
+#nav .skl{display:inline-block;vertical-align:middle;margin-inline-start:10px;height:14px;border-radius:99px}
+#fab:empty{display:none!important}
+@media (prefers-reduced-motion:reduce){.skl::after{display:none}}
 </style>
 </head>
 <body>
 <noscript><div class="w" style="padding:40px 16px;text-align:center"><h1 style="margin:auto">SPIDER_DEV</h1><p>مبرمج ومطوّر ألعاب Roblox. فعّل JavaScript لعرض الموقع، أو راسلني على تيك توك: <a href="https://www.tiktok.com/@spider.and.roblox.1">@spider.and.roblox.1</a></p></div></noscript>
-<nav><div class="w" id="nav"></div></nav>
-<main class="w" id="app"></main>
+<nav><div class="w" id="nav"><span class="lg">SPIDER_DEV</span><span class="skl" style="width:58px"></span><span class="skl" style="width:64px"></span><span class="skl" style="width:58px"></span><span class="skl" style="width:52px"></span></div></nav>
+<main class="w" id="app"><div class="hero" id="skel" aria-hidden="true"><span class="skl" style="width:132px;height:26px;border-radius:99px"></span><div class="skl" style="height:44px;max-width:440px;margin-top:16px"></div><div class="skl" style="height:44px;max-width:320px"></div><div class="skl" style="height:15px;max-width:540px;margin-top:24px"></div><div class="skl" style="height:15px;max-width:450px"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><span class="skl" style="width:140px;height:46px;border-radius:12px"></span><span class="skl" style="width:108px;height:46px;border-radius:12px"></span><span class="skl" style="width:120px;height:46px;border-radius:12px"></span></div></div><div class="gr" aria-hidden="true" style="margin-top:40px"><div class="skl" style="height:132px;border-radius:16px"></div><div class="skl" style="height:132px;border-radius:16px"></div><div class="skl" style="height:132px;border-radius:16px"></div></div><p id="sklmsg" style="display:none;color:#b5b0c4;margin-top:20px;font-size:15px">الاتصال بطيء، جاري التحميل…</p></main><script>setTimeout(function(){var m=document.getElementById("sklmsg");if(m&&document.querySelector("#app #skel"))m.style.display="block"},9000)</script>
 <footer><div class="w" id="ft"></div></footer>
 <a class="b fab" id="fab" href="#contact"></a>
 
@@ -401,6 +409,7 @@ fit();ac();draw();addEventListener("resize",function(){fit();draw()});addEventLi
 </script>
 </body>
 </html>
+
 
 
 
