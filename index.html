@@ -195,6 +195,9 @@ html{scroll-behavior:smooth}
 #nav .skl{display:inline-block;vertical-align:middle;margin-inline-start:10px;height:14px;border-radius:99px}
 #fab:empty{display:none!important}
 @media (prefers-reduced-motion:reduce){.skl::after{display:none}}
+.trk{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.trk .s{flex:1 1 88px;text-align:center;font-size:12.5px;padding:6px 8px;border-radius:10px;border:1px solid #ffffff1f;background:#ffffff08;color:#8b98a5}
+.trk .s.on{color:var(--a);border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent);font-weight:700}
 </style>
 </head>
 <body>
@@ -230,8 +233,10 @@ const mx=Math.max(1,...bins),bw=40,g=14;
 const bars=bins.map((v,i)=>{const h=Math.round(v/mx*80),x=8+i*(bw+g);return `<rect x="${x}" y="${100-h}" width="${bw}" height="${h}" rx="6" fill="var(--a)" opacity=".85"/><text x="${x+bw/2}" y="${96-h}" fill="#fff" font-size="13" text-anchor="middle">${v||""}</text><text x="${x+bw/2}" y="116" fill="#aaa" font-size="11" text-anchor="middle">${i==5?"الحالي":"-"+(5-i)+"أ"}</text>`}).join("");
 return `<div class="dh"><div><b>${tot}</b>كل الطلبات</div><div><b>${op}</b>مفتوح</div><div><b>${cl}</b>مكتمل</div><div><b>${wk}</b>هذا الأسبوع</div></div><div class="bx dc"><h3>الطلبات آخر 6 أسابيع</h3><svg viewBox="0 0 340 124" direction="ltr" role="img" aria-label="الطلبات آخر 6 أسابيع">${bars}</svg></div>`};
 let oq="",ofs="",odt="";
+function ago(t){const m=Math.max(1,Math.round((Date.now()-(+t||0))/6e4));return m<60?"قبل "+m+" دقيقة":m<1440?"قبل "+Math.round(m/60)+" ساعة":"قبل "+Math.round(m/1440)+" يوم"}
+const lastT=o=>{const m=o.messages||[];const l=m[m.length-1];return Math.max(+o.created||0,+((l&&l.t)||0))};
 let ow=false;const isWait=o=>{const m=o.messages||[];const l=m[m.length-1];return !!l&&l.f==="u"};const OF=()=>O.filter(o=>(!ow||isWait(o))&&(!ofs||o.st===ofs)&&(!odt||Date.now()-o.created<(odt=="d"?864e5:odt=="w"?6048e5:2592e6))&&(!oq||[o.id,o.name,o.contact].join(" ").toLowerCase().includes(oq.toLowerCase())));
-const olist=()=>OF().map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b>${isWait(o)?'<span class="tg wp">بانتظار ردك</span>':""}<span class="mu">${f(o.created)}</span></div><div class="r" style="justify-content:space-between"><p class="mu" style="margin:0">${e(o.service)} — ${e(o.contact)}</p><button type="button" class="b g s" data-c="${e(o.contact)}" onclick="cpC(this.dataset.c)">نسخ التواصل</button></div>${th(o)}${ta("r"+o.id,"الرد")}
+const olist=()=>OF().map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b>${isWait(o)?'<span class="tg wp">بانتظار ردك</span>':""}<span class="mu">${f(o.created)}</span><span class="tg">آخر نشاط ${ago(lastT(o))}</span></div><div class="r" style="justify-content:space-between"><p class="mu" style="margin:0">${e(o.service)} — ${e(o.contact)}</p><button type="button" class="b g s" data-c="${e(o.contact)}" onclick="cpC(this.dataset.c)">نسخ التواصل</button></div>${th(o)}${ta("r"+o.id,"الرد")}
 <div class="r" style="margin-top:8px"><button class="b s" data-id="${e(o.id)}" onclick="rep(this.dataset.id)">إرسال الرد</button><select style="width:auto" data-id="${e(o.id)}" onchange="setSt(this.dataset.id,this.value)">${ST.map(s=>`<option ${s==o.st?"selected":""}>${s}</option>`).join("")}</select><button class="b g s" data-id="${e(o.id)}" onclick="delO(this.dataset.id)">حذف</button></div></div>`).join("")||'<p class="mu">لا توجد طلبات مطابقة.</p>';
 const ofb=()=>`<div class="ofb"><input id="oqi" placeholder="بحث بالاسم أو رقم الطلب أو التواصل" value="${e(oq)}" oninput="oq=this.value;ofr()"><select id="ofs" onchange="ofs=this.value;ofr()"><option value="">كل الحالات</option>${ST.map(s=>`<option ${s==ofs?"selected":""}>${s}</option>`).join("")}</select><select id="odt" onchange="odt=this.value;ofr()"><option value="">كل التواريخ</option><option value="d" ${odt=="d"?"selected":""}>آخر 24 ساعة</option><option value="w" ${odt=="w"?"selected":""}>آخر أسبوع</option><option value="m" ${odt=="m"?"selected":""}>آخر 30 يوم</option></select><button type="button" class="b${ow?"":" g"} s" onclick="ow=!ow;ofr();this.className='b s'+(ow?'':' g');this.textContent=(ow?'✔ ':'')+'بانتظار ردك ('+O.filter(isWait).length+')'">${ow?"✔ ":""}بانتظار ردك (${O.filter(isWait).length})</button><button class="b g s" onclick="csv()">تصدير CSV</button></div>`;
 const ofr=()=>{const el=$("#ol");if(el)el.innerHTML=olist()};
@@ -292,13 +297,14 @@ const back=()=>{if(bt&&bt.isConnected){bt.disabled=false;bt.textContent="إرس�
 const id="SP-"+Math.random().toString(36).slice(2,8).toUpperCase();
 db.doc("orders/"+id).set({name,contact:c,service:$("#os").value,st:"جديد",created:Date.now(),messages:[{f:"u",x:full,t:Date.now()}]})
 .then(()=>{localStorage.l=id;LO=id;T("وصل طلبك. رقمه: "+id);route();window.scrollTo(0,0)}).catch(x=>{back();err(x)})}
+function stp(st){const i=ST.indexOf(st);if(i<0||i>2)return "";return `<div class="trk" aria-label="حالة الطلب">${ST.slice(0,3).map((n,k)=>`<span class="s${k<=i?" on":""}">${n}</span>`).join("")}</div>`}
 function track(){
 const id=$("#tc").value.trim().toUpperCase(),el=$("#tr");if(!id)return;
 tUn&&tUn();
 tUn=db.doc("orders/"+id).onSnapshot(s=>{
 if(!s.exists){el.innerHTML='<p class="mu">ما لقينا طلب بهذا الرقم.</p>';return}
 const o=s.data();localStorage.l=id;const keep=($("#tm")||{}).value||"";
-el.innerHTML=`<hr style="margin:12px 0;border-color:#fff2"><p><b>${e(o.service)}</b> <span class="tg wp">${e(o.st)}</span></p>${th(o)}${ta("tm","رسالة إضافية على نفس الطلب",keep)}<p><button class="b" data-id="${e(id)}" onclick="umsg(this.dataset.id)">إرسال</button></p>`},()=>{el.innerHTML='<p class="mu">تعذّر عرض الطلب.</p>'})}
+el.innerHTML=`<hr style="margin:12px 0;border-color:#fff2"><p><b>${e(o.service)}</b>${ST.indexOf(o.st)<0||ST.indexOf(o.st)===3?' <span class="tg wp">'+e(o.st)+'</span>':""}</p>${stp(o.st)}${th(o)}${ta("tm","رسالة إضافية على نفس الطلب",keep)}<p><button class="b" data-id="${e(id)}" onclick="umsg(this.dataset.id)">إرسال</button></p>`},()=>{el.innerHTML='<p class="mu">تعذّر عرض الطلب.</p>'})}
 function umsg(id){const t=$("#tm").value.trim();if(!t)return;db.doc("orders/"+id).update({messages:firebase.firestore.FieldValue.arrayUnion({f:"u",x:t,t:Date.now()})}).then(()=>{$("#tm").value="";T("تم الإرسال")}).catch(err)}
 
 /* ---------- الأدمن ---------- */
