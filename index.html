@@ -66,7 +66,18 @@ textarea{min-height:80px}
 .tb button{font:inherit;cursor:pointer;color:#fff;background:#ffffff14;border:1px solid #fff3;border-radius:99px;padding:4px 14px}
 .tb button.on{background:var(--a);border-color:var(--a)}
 .t{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:7px 20px;border-radius:99px;z-index:9;max-width:90vw}
-footer{border-top:1px solid #fff2;margin-top:30px;padding:20px 0;color:#aaa;font-size:14px}
+footer{border-top:1px solid #ffffff1a;margin-top:40px;padding:0;color:#cfc9dc;font-size:14px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:26px;padding:36px 0 20px;text-align:start}
+.fg h4{margin:0 0 10px;font-size:13px;font-weight:800;color:#fff;letter-spacing:.4px}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.fg a{color:#b5b0c4;text-decoration:none;transition:color .2s}
+.fg a:hover{color:var(--a)}
+.fb{font-weight:800;font-size:22px;color:var(--a);text-shadow:0 0 18px var(--a);letter-spacing:.5px}
+.fd{color:#b5b0c4;line-height:1.85;margin:10px 0 0;max-width:34ch;font-size:14px}
+.fbot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #ffffff14;padding:14px 0 20px;color:#8f8a9e;font-size:13px}
+.fbot a{color:#8f8a9e;text-decoration:none}
+.fbot a:hover{color:var(--a)}
+@media (max-width:640px){.fg{grid-template-columns:1fr 1fr;gap:20px;padding:28px 0 16px}.fg>div:first-child{grid-column:1/-1}.fd{max-width:none}.fb{font-size:20px}}
 .mt{min-height:70vh;display:grid;place-content:center;text-align:center;gap:10px}
 .mt h1{margin:auto}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
@@ -328,7 +339,7 @@ const r=document.documentElement.style;r.setProperty("--a",C.a);r.setProperty("-
 document.body.style.backgroundImage=C.img?`linear-gradient(#000a,#000a),url("${C.img.replace(/"/g,"")}")`:"";
 $("#nav").innerHTML='<span class="lg">SPIDER_DEV</span>'+Object.keys(PG).filter(x=>x!="admin"||adm()||k=="admin").map(x=>`<a class="${x==k?"on":""}"${x==k?' aria-current="page"':""} href="#${x}">${PG[x][0]}</a>`).join("");
 document.body.dataset.k=k;$("#fab").textContent=C.c;
-$("#ft").innerHTML=`SPIDER_DEV • <a href="#contact">طلب خدمة</a> • تيك توك: <a href="https://www.tiktok.com/@${e(C.t)}" target="_blank" rel="noopener"><bdi dir="ltr">@${e(C.t)}</bdi></a> • <a href="#admin">SPIDER ADMIN</a>`;
+$("#ft").innerHTML=`<div class="fg"><div><div class="fb">SPIDER_DEV</div><p class="fd">${e(C.i)}</p></div><div><h4>روابط</h4><ul><li><a href="#h">الرئيسية</a></li><li><a href="#projects">الأعمال</a></li><li><a href="#services">الخدمات</a></li><li><a href="#contact">التواصل</a></li></ul></div><div><h4>تواصل</h4><ul><li><a href="${ttk()}" target="_blank" rel="noopener">تيك توك <bdi dir="ltr">@${e(C.t)}</bdi></a></li><li><a href="#contact">${e(C.c)}</a></li></ul></div></div><div class="fbot"><span><bdi dir="ltr">© ${new Date().getFullYear()} SPIDER_DEV</bdi></span><a href="#admin">SPIDER ADMIN</a></div>`;
 if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
 $("#app").innerHTML=PG[k][1]();
 if(k=="contact"&&localStorage.l&&db)track();reveal()}
