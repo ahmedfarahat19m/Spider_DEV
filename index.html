@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SPIDER_DEV | مبرمج ومطوّر ألعاب Roblox</title>
 <meta name="description" content="SPIDER_DEV: تصميم خرائط Roblox، واجهات GUI، وبرمجة أنظمة داخل Roblox Studio. اطلب خدمتك وتابع طلبك من نفس الصفحة.">
-<meta name="theme-color" content="#12101c">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="8-apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--a:#E23B4E;--bg:#12101c}
+:root{--a:#00BFFF;--bg:#000000;--as:color-mix(in srgb,var(--a) 58%,#00161f);--ah:color-mix(in srgb,var(--a) 66%,#00161f);--ag:color-mix(in srgb,var(--a) 30%,transparent)}
 *{box-sizing:border-box;margin:0}
 body{font-family:Cairo,system-ui,Tahoma,sans-serif;color:#f2ede4;line-height:1.7;min-height:100vh;
 background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--a) 28%,transparent),transparent),var(--bg) center/cover fixed}
@@ -37,12 +37,12 @@ nav{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur
 nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:10px;align-items:center}
 .lg{font-weight:800;font-size:20px;color:var(--a);margin-inline-end:auto;white-space:nowrap;text-shadow:0 0 18px var(--a)}
 nav a{padding:4px 14px;border-radius:99px;text-decoration:none;color:#aaa;white-space:nowrap}
-nav a.on{color:#fff;background:var(--a)}
+nav a.on{color:#fff;background:var(--as);box-shadow:0 0 18px -6px var(--a)}
 h1{font-size:clamp(32px,8vw,60px);line-height:1.15;max-width:14ch;background:linear-gradient(90deg,#fff,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{margin-bottom:12px;font-size:24px}
 .hero{padding:70px 0 40px}
 .hero p{color:#b5b0c4;max-width:55ch;margin:14px 0 24px;font-size:17px}
-.b{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;background:var(--a);color:#fff;padding:9px 22px;border-radius:12px;text-decoration:none;box-shadow:0 6px 20px -6px var(--a)}
+.b{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;background:var(--as);color:#fff;padding:9px 22px;border-radius:12px;text-decoration:none;box-shadow:0 6px 20px -8px color-mix(in srgb,var(--a) 75%,transparent),inset 0 1px 0 #ffffff2e}
 .b.g{background:none;border:1px solid #fff4;box-shadow:none}
 .b.s{padding:3px 14px;font-size:14px}
 section{padding:22px 0}
@@ -64,7 +64,7 @@ textarea{min-height:80px}
 .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .tb button{font:inherit;cursor:pointer;color:#fff;background:#ffffff14;border:1px solid #fff3;border-radius:99px;padding:4px 14px}
-.tb button.on{background:var(--a);border-color:var(--a)}
+.tb button.on{background:var(--as);border-color:var(--a);color:#fff}
 .t{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:7px 20px;border-radius:99px;z-index:9;max-width:90vw}
 footer{border-top:1px solid #ffffff1a;margin-top:40px;padding:0;color:#cfc9dc;font-size:14px}
 .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:26px;padding:36px 0 20px;text-align:start}
@@ -78,12 +78,18 @@ footer{border-top:1px solid #ffffff1a;margin-top:40px;padding:0;color:#cfc9dc;fo
 .fbot a{color:#8f8a9e;text-decoration:none}
 .fbot a:hover{color:var(--a)}
 @media (max-width:640px){.fg{grid-template-columns:1fr 1fr;gap:20px;padding:28px 0 16px}.fg>div:first-child{grid-column:1/-1}.fd{max-width:none}.fb{font-size:20px}}
+.tk{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;border:1px solid color-mix(in srgb,var(--a) 38%,#ffffff1f);background:linear-gradient(135deg,color-mix(in srgb,var(--a) 12%,transparent),#ffffff06)}
+.tk b{display:block;font-size:16px;color:#fff}
+.tk .mu{display:block;font-size:14px;margin-top:4px}
+.tk .r{flex:1;justify-content:flex-end;min-width:240px;gap:8px}
+.tk input{flex:1;min-width:120px}
+@media (max-width:480px){.tk{padding:12px 14px}.tk .r{min-width:0;width:100%}}
 .mt{min-height:70vh;display:grid;place-content:center;text-align:center;gap:10px}
 .mt h1{margin:auto}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes dr{to{transform:translate(60px,-40px) scale(1.2)}}
-body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:-120px;bottom:-160px;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--a) 35%,transparent),transparent 65%);filter:blur(30px);animation:dr 9s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%;left:-120px;bottom:-160px;pointer-events:none;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--a) 30%,transparent),transparent 65%);filter:blur(30px);animation:dr 9s ease-in-out infinite alternate}
 .hero{position:relative}
 .hero h1{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--a) 55%,transparent))}
 .hero::after{content:"🕷";position:absolute;top:30px;inset-inline-end:6%;font-size:46px;animation:fl 4s ease-in-out infinite}
@@ -105,11 +111,11 @@ body::after{content:"";position:fixed;width:520px;height:520px;border-radius:50%
 .hero h1{max-width:16ch}
 .bdg{display:inline-block;font-size:14px;color:var(--a);border:1px solid var(--a);padding:2px 14px;border-radius:99px;margin-bottom:14px;background:color-mix(in srgb,var(--a) 10%,transparent)}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
-.b{transition:transform .2s,box-shadow .2s}.b:hover{transform:translateY(-2px)}
+.b{transition:transform .2s,box-shadow .2s,background .2s}.b:hover{transform:translateY(-2px);background:var(--ah);box-shadow:0 10px 28px -10px var(--a),inset 0 1px 0 #ffffff3d}
 .hero::after{display:none}
 .sv{font-size:34px;line-height:1;margin-bottom:8px}
 .stp{counter-reset:s}.stp .bx{position:relative;padding-inline-start:64px}
-.stp .bx::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--a);display:grid;place-items:center;font-weight:800}
+.stp .bx::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:16px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--as);display:grid;place-items:center;font-weight:800}
 details.bx{cursor:pointer}details summary{font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
 details summary::after{content:"+";color:var(--a);font-size:22px;line-height:1}details[open] summary::after{content:"\2212"}
 details p{margin-top:8px;color:#b5b0c4}
@@ -130,9 +136,9 @@ section{padding:28px 0}
 .hero p{line-height:1.9}
 .bx{background:linear-gradient(160deg,#ffffff16,#ffffff06);border-color:#ffffff24;box-shadow:0 1px 0 #ffffff12 inset,0 12px 32px -20px #000}
 .bx:hover{border-color:color-mix(in srgb,var(--a) 55%,#ffffff24)}
-nav a{transition:background .2s,color .2s}nav a:hover{color:#fff;background:#ffffff14}nav a.on:hover{background:var(--a)}
+nav a{transition:background .2s,color .2s}nav a:hover{color:#fff;background:#ffffff14}nav a.on:hover{background:var(--ah)}
 .b:active{transform:scale(.97)}
-a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:12px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 30%,transparent)}
 footer{background:linear-gradient(transparent,#00000040)}
 .sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
@@ -153,7 +159,7 @@ footer{background:linear-gradient(transparent,#00000040)}
 .dh div{padding:12px 8px;border-radius:14px;border:1px solid #ffffff24;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 20%,transparent),#ffffff08);text-align:center;color:#cfc9dc;font-size:14px}
 .dh b{display:block;font-size:26px;color:#fff;font-variant-numeric:tabular-nums}
 .dc{margin-bottom:14px}.dc h3{font-size:15px;margin-bottom:6px;color:#cfc9dc}.dc svg{width:100%;height:auto;display:block}
-.nb{font-style:normal;background:var(--a);color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-inline-start:6px}
+.nb{font-style:normal;background:var(--as);color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-inline-start:6px}
 @media (max-width:480px){.dh{grid-template-columns:1fr 1fr}}
 .ofb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.ofb input{grid-column:1/-1}.ofb .b{grid-column:1/-1;text-align:center}
 @media (min-width:640px){.ofb{grid-template-columns:2fr 1fr 1fr auto}.ofb input,.ofb .b{grid-column:auto}}
@@ -205,7 +211,7 @@ const FB={apiKey:"AIzaSyB4g-iE-CRjNOEpcu8iJ0QzUgaM9j0dZVM",authDomain:"spider-7d
 const ADMIN_EMAIL="spider@spiderdev.site"; /* حساب الأدمن في Firebase Authentication */
 
 const ST=["جديد","قيد التنفيذ","مكتمل","مرفوض"],TY=["ماب","GUI","سكربت","نظام"];
-const D={w:"أهلاً بك في عالم SPIDER_DEV",i:"مبرمج ومطوّر ألعاب Roblox. أصمّم الخرائط والواجهات وأبرمج الأنظمة داخل Roblox Studio، وأطوّر مشروعك أو أعدّل عليه.",c:"طلب خدمة",t:"spider.and.roblox.1",a:"#E23B4E",b:"#12101c",img:"",u:["إطلاق الموقع الجديد","فتح استقبال طلبات الخدمات"],
+const D={w:"أهلاً بك في عالم SPIDER_DEV",i:"مبرمج ومطوّر ألعاب Roblox. أصمّم الخرائط والواجهات وأبرمج الأنظمة داخل Roblox Studio، وأطوّر مشروعك أو أعدّل عليه.",c:"طلب خدمة",t:"spider.and.roblox.1",a:"#00BFFF",b:"#000000",img:"",u:["إطلاق الموقع الجديد","فتح استقبال طلبات الخدمات"],
 s:[{n:"تصميم خرائط Roblox",d:"خرائط كاملة بتفاصيل وأجواء تناسب فكرة لعبتك."},{n:"تصميم واجهات GUI",d:"واجهات واضحة للقوائم والمتاجر والـ HUD."},{n:"برمجة أنظمة داخل Roblox Studio",d:"متاجر وحفظ وأحداث وصلاحيات."},{n:"تطوير وتعديل المشاريع",d:"إصلاح الأخطاء وإضافة ميزات لمشروعك."}],
 n:[],fr:{on:true,t:"كل الخدمات مجانية دلوقتي",s:"مفيش أي رسوم ولا دفع، أرسل طلبك وخلنا نبدأ."},tst:[],m:{on:false,msg:"الموقع تحت الصيانة، نرجع لكم قريباً."}};
 let C={...D},P=[],G=[],O=[],V=0,OD=null,SHOWN={},tb="o",user=null,tUn=null,oUn=null,db,auth;
@@ -243,6 +249,8 @@ const IC=["🗺️","🎛️","⚙️","🛠️"],ttk=()=>`https://www.tiktok.co
 const FQ=[["كيف أطلب خدمة؟","افتح صفحة طلب خدمة، اكتب اسمك ووسيلة التواصل (يوزر Roblox أو تيك توك) واختر الخدمة واشرح فكرتك، ثم اضغط إرسال."],["كيف أعرف حالة طلبي؟","بعد الإرسال يظهر لك رقم طلب. احتفظ به وادخله في خانة متابعة طلب لتشوف الحالة والردود وتكتب رسائل إضافية."],["نسيت رقم الطلب، وش أسوي؟","راسلني على تيك توك <bdi dir=\"ltr\">@"+"${e(C.t)}"+"</bdi> وقل لي اسمك وتفاصيل طلبك."],["كم السعر؟","كل الخدمات مجانية حالياً، ما فيه أي دفع. اكتب فكرتك في الطلب وخلنا نبدأ."]];
 const tests=()=>{const t=Array.isArray(C.tst)?C.tst.filter(x=>x&&x.x):[];if(!t.length)return "";
 return `<section class="rv"><h2>آراء العملاء</h2><div class="gr">${t.map(x=>`<div class="bx ts"><p>${e(x.x)}</p><b>${e(x.n||"عميل")}</b></div>`).join("")}</div></section>`};
+const trackBar=()=>`<section class="rv" style="padding:0 0 4px"><div class="tk"><div><b>عندك طلب سابق؟</b><span class="mu">اكتب رقم الطلب وتشوف حالته وردودي عليه.</span></div><div class="r"><input id="htc" placeholder="SP-XXXXXX" value="${e(localStorage.l||"")}"><button class="b g s" onclick="htrack()">متابعة</button></div></div></section>`;
+function htrack(){const el=$("#htc"),v=((el&&el.value)||"").trim().toUpperCase();if(!v)return T("اكتب رقم الطلب");localStorage.l=v;if(location.hash==="#contact")route();else location.hash="#contact"}
 function home(){
 const ap=C.n.length?`<section class="rv"><h2>إعلانات</h2>${C.n.slice().reverse().map(a=>`<div class="bx an"><small class="mu">${f(a.t)}</small><div>${e(a.x)}</div></div>`).join("")}</section>`:"";
 const up=C.u.length?`<section class="rv"><h2>آخر التحديثات</h2><div class="bx">${C.u.map(u=>`<div>• ${e(u)}</div>`).join("")}</div></section>`:"";
@@ -252,6 +260,7 @@ const st=P.length||V?`<section class="rv"><h2>إحصائيات</h2><div class="s
 return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك <bdi dir="ltr">@${e(C.t)}</bdi></a></div></div>
 ${ap}
 ${freeBar()}
+${trackBar()}
 <section class="rv"><h2>الخدمات</h2><div class="gr sg">${C.s.map((x,i)=>`<div class="bx"><div class="sv">${IC[i%IC.length]}</div><h3>${e(x.n)}</h3><p class="mu">${e(x.d)}</p></div>`).join("")}</div></section>
 <section class="rv"><h2>كيف تطلب؟</h2><div class="stp"><div class="bx"><h3>اكتب طلبك</h3><p class="mu">اختر الخدمة وشرح فكرتك مع يوزر Roblox أو تيك توك.</p></div><div class="bx"><h3>احتفظ برقم الطلب</h3><p class="mu">يظهر لك رقم طلب فور الإرسال.</p></div><div class="bx"><h3>تابع من نفس الصفحة</h3><p class="mu">تشوف الحالة والردود وتكتب رسائل إضافية على نفس الطلب.</p></div></div></section>
 <section class="rv"><h2>المعرض</h2>${gl}</section>
@@ -289,6 +298,7 @@ function umsg(id){const t=$("#tm").value.trim();if(!t)return;db.doc("orders/"+id
 
 /* ---------- الأدمن ---------- */
 const banLeft=()=>Math.max(0,(+localStorage.sp_ban||0)-Date.now());
+function expCSV(){const rows=OF();if(!rows.length)return T("لا توجد طلبات للتصدير");const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const head=["رقم الطلب","الاسم","التواصل","الخدمة","الحالة","التاريخ","عدد الرسائل"];const lines=rows.map(o=>[o.id,o.name,o.contact,o.service,o.st,o.created?new Date(o.created).toLocaleString("ar"):"",(o.messages||[]).length].map(q).join(","));const csv="\ufeff"+[head.map(q).join(",")].concat(lines).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="spider-orders-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);T("تم تصدير "+rows.length+" طلب")}
 function admin(){
 if(!adm()){const bl=banLeft();return `<section><h2>دخول SPIDER ADMIN</h2><div class="bx" style="max-width:360px">${bl?`<p>تم حظر الدخول بسبب محاولات خاطئة. المتبقي حوالي ${Math.ceil(bl/36e5)} ساعة.</p>`:`${inp("au","اسم المستخدم")}<label>كلمة المرور</label><input id="ap" type="password"><p><button class="b" onclick="login()">دخول</button></p>`}</div></section>`}
 const N={o:"الطلبات",s:"الإحصائيات",d:"التصميم",p:"الصفحات",g:"المعرض",a:"الإعلانات",m:"الصيانة"};
@@ -303,7 +313,7 @@ const u=$("#au").value.trim(),p=$("#ap").value;
 if(u!=="spider")return fail();
 auth.signInWithEmailAndPassword(ADMIN_EMAIL,p).then(()=>{localStorage.sp_fail=0}).catch(fail)}
 function tabs(){
-if(tb=="o")return dash()+ofb()+`<div id="ol">${olist()}</div>`;
+if(tb=="o")return dash()+ofb()+`<div class="r" style="justify-content:flex-end;margin:0 0 10px"><button class="b g s" onclick="expCSV()">⬇ تصدير الطلبات CSV</button></div><div id="ol">${olist()}</div>`;
 if(tb=="s")return `<div class="st"><div><b>${V}</b>الزيارات</div><div><b>${O.length}</b>الطلبات</div>${ST.map(s=>`<div><b>${O.filter(o=>o.st==s).length}</b>${s}</div>`).join("")}</div>`;
 if(tb=="d")return `<div class="bx"><label>لون التمييز</label><input type="color" id="da" value="${C.a}"><label>لون الخلفية (غامق)</label><input type="color" id="db" value="${C.b}">${inp("di","رابط صورة الخلفية (اختياري)",(C.img||"").startsWith("data:")?"":C.img)}<label>أو ارفع صورة خلفية من جهازك</label><input type="file" id="dbf" accept="image/*"><p><button class="b" onclick="saveD()">حفظ</button> <button class="b g" onclick="C.a=D.a;C.b=D.b;C.img='';saveC()">افتراضي</button></p></div>`;
 if(tb=="p")return `<div class="bx">${inp("pw","عبارة الترحيب",C.w)}${ta("pi","التعريف",C.i)}${inp("pc","نص زر الطلب",C.c)}${inp("pt","تيك توك (بدون @)",C.t)}${ta("pu","التحديثات (سطر لكل تحديث)",C.u.join("\n"))}${ta("ps","الخدمات (سطر لكل خدمة: العنوان | الوصف)",C.s.map(s=>s.n+" | "+s.d).join("\n"))}<p><button class="b" onclick="saveP()">حفظ النصوص</button></p></div>
