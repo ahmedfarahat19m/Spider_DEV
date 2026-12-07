@@ -298,7 +298,7 @@ function umsg(id){const t=$("#tm").value.trim();if(!t)return;db.doc("orders/"+id
 
 /* ---------- الأدمن ---------- */
 const banLeft=()=>Math.max(0,(+localStorage.sp_ban||0)-Date.now());
-function expCSV(){const rows=OF();if(!rows.length)return T("لا توجد طلبات للتصدير");const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const head=["رقم الطلب","الاسم","التواصل","الخدمة","الحالة","التاريخ","عدد الرسائل"];const lines=rows.map(o=>[o.id,o.name,o.contact,o.service,o.st,o.created?new Date(o.created).toLocaleString("ar"):"",(o.messages||[]).length].map(q).join(","));const csv="\ufeff"+[head.map(q).join(",")].concat(lines).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="spider-orders-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);T("تم تصدير "+rows.length+" طلب")}
+const todayBar=()=>{const d0=new Date();d0.setHours(0,0,0,0);const t=O.filter(o=>(+o.created||0)>=d0.getTime()).length;const last=O.length?Math.max.apply(null,O.map(o=>+o.created||0)):0;const m=last?Math.max(1,Math.round((Date.now()-last)/6e4)):0;const ag=!last?"لا يوجد":m<60?("قبل "+m+" دقيقة"):m<1440?("قبل "+Math.round(m/60)+" ساعة"):("قبل "+Math.round(m/1440)+" يوم");return `<div class="tk" style="margin-bottom:12px"><div><b>طلبات اليوم: ${t}</b><span class="mu">آخر طلب: ${ag} • إجمالي الطلبات: ${O.length}</span></div></div>`};
 function admin(){
 if(!adm()){const bl=banLeft();return `<section><h2>دخول SPIDER ADMIN</h2><div class="bx" style="max-width:360px">${bl?`<p>تم حظر الدخول بسبب محاولات خاطئة. المتبقي حوالي ${Math.ceil(bl/36e5)} ساعة.</p>`:`${inp("au","اسم المستخدم")}<label>كلمة المرور</label><input id="ap" type="password"><p><button class="b" onclick="login()">دخول</button></p>`}</div></section>`}
 const N={o:"الطلبات",s:"الإحصائيات",d:"التصميم",p:"الصفحات",g:"المعرض",a:"الإعلانات",m:"الصيانة"};
@@ -313,7 +313,7 @@ const u=$("#au").value.trim(),p=$("#ap").value;
 if(u!=="spider")return fail();
 auth.signInWithEmailAndPassword(ADMIN_EMAIL,p).then(()=>{localStorage.sp_fail=0}).catch(fail)}
 function tabs(){
-if(tb=="o")return dash()+ofb()+`<div class="r" style="justify-content:flex-end;margin:0 0 10px"><button class="b g s" onclick="expCSV()">⬇ تصدير الطلبات CSV</button></div><div id="ol">${olist()}</div>`;
+if(tb=="o")return dash()+todayBar()+ofb()+`<div id="ol">${olist()}</div>`;
 if(tb=="s")return `<div class="st"><div><b>${V}</b>الزيارات</div><div><b>${O.length}</b>الطلبات</div>${ST.map(s=>`<div><b>${O.filter(o=>o.st==s).length}</b>${s}</div>`).join("")}</div>`;
 if(tb=="d")return `<div class="bx"><label>لون التمييز</label><input type="color" id="da" value="${C.a}"><label>لون الخلفية (غامق)</label><input type="color" id="db" value="${C.b}">${inp("di","رابط صورة الخلفية (اختياري)",(C.img||"").startsWith("data:")?"":C.img)}<label>أو ارفع صورة خلفية من جهازك</label><input type="file" id="dbf" accept="image/*"><p><button class="b" onclick="saveD()">حفظ</button> <button class="b g" onclick="C.a=D.a;C.b=D.b;C.img='';saveC()">افتراضي</button></p></div>`;
 if(tb=="p")return `<div class="bx">${inp("pw","عبارة الترحيب",C.w)}${ta("pi","التعريف",C.i)}${inp("pc","نص زر الطلب",C.c)}${inp("pt","تيك توك (بدون @)",C.t)}${ta("pu","التحديثات (سطر لكل تحديث)",C.u.join("\n"))}${ta("ps","الخدمات (سطر لكل خدمة: العنوان | الوصف)",C.s.map(s=>s.n+" | "+s.d).join("\n"))}<p><button class="b" onclick="saveP()">حفظ النصوص</button></p></div>
