@@ -291,7 +291,7 @@ function contact(){
 return `${LO?`<section><div class="bx okb"><h2>وصل طلبك ✅</h2><p>رقم طلبك: <code>${e(LO)}</code> <button class="b g s" onclick="cp()">نسخ</button></p><p class="mu">احتفظ بالرقم، تتابع به الطلب من خانة "متابعة طلب" تحت. لو نسيته راسلني على <a href="${ttk()}" target="_blank" rel="noopener">تيك توك</a>.</p></div></section>`:""}<section><h2>طلب جديد</h2><div class="bx">${FR().on&&FR().t?`<div class="freenote">🎁 <b>${e(FR().t)}</b>، مفيش أي رسوم ولا دفع.</div>`:""}${inp("on","الاسم","","اكتب اسمك")}${inp("oc","التواصل (يوزر Roblox أو تيك توك)","","مثال: @spider.and.roblox.1")}
 <label>الخدمة</label><select id="os" onchange="PICK=this.value;osd()">${C.s.map(s=>`<option ${s.n===PICK?"selected":""}>${e(s.n)}</option>`).join("")}</select><p class="mu" id="osd" style="margin:6px 0 10px"></p>${ta("od","تفاصيل الطلب","","اشرح فكرتك: نوع اللعبة، اللي محتاجه، وأي تفاصيل تساعدني أبدأ")}<label>متى تحتاجه؟ (اختياري)</label><select id="odl"><option value="">مو مستعجل</option><option>خلال أسبوع</option><option>خلال أسبوعين</option><option>خلال شهر</option></select>
 <p><button class="b" onclick="newO()">إرسال الطلب</button> <a class="b g" href="${ttk()}" target="_blank" rel="noopener">أو راسلني على تيك توك</a></p></div></section>
-<section><h2>متابعة طلب</h2><div class="bx"><label>رقم الطلب</label><div class="r"><input id="tc" style="flex:1" placeholder="اكتب رقم طلبك" value="${e(localStorage.l||"")}"><button class="b g" onclick="track()">عرض</button></div><div id="tr"></div></div></section>`}
+<section><h2>متابعة طلب</h2><div class="bx"><label>رقم الطلب</label><div class="r"><input id="tc" style="flex:1" placeholder="اكتب رقم طلبك" value=""><button class="b g" onclick="track()">عرض</button></div><div id="tr"></div></div></section>`}
 function newO(){
 const name=$("#on").value.trim(),c=$("#oc").value.trim(),d=$("#od").value.trim();
 if(!name||!c||!d)return T("عبّي الاسم والتواصل والتفاصيل");
@@ -301,8 +301,8 @@ const id="SP-"+Math.random().toString(36).slice(2,8).toUpperCase();
 db.doc("orders/"+id).set({name,contact:c,service:$("#os").value,st:"جديد",created:Date.now(),messages:[{f:"u",x:full,t:Date.now()}]})
 .then(()=>{localStorage.l=id;LO=id;T("وصل طلبك. رقمه: "+id);route();window.scrollTo(0,0)}).catch(x=>{back();err(x)})}
 function stp(st){const i=ST.indexOf(st);if(i<0||i>2)return "";return `<div class="trk" aria-label="حالة الطلب">${ST.slice(0,3).map((n,k)=>`<span class="s${k<=i?" on":""}">${n}</span>`).join("")}</div>`}
-function track(){
-const id=$("#tc").value.trim().toUpperCase(),el=$("#tr");if(!id)return;
+function track(pid){
+const id=String(pid||$("#tc").value).trim().toUpperCase(),el=$("#tr");if(!id)return;
 tUn&&tUn();
 tUn=db.doc("orders/"+id).onSnapshot(s=>{
 if(!s.exists){el.innerHTML='<p class="mu">ما لقينا طلب بهذا الرقم.</p>';return}
@@ -368,7 +368,7 @@ document.body.dataset.k=k;$("#fab").textContent=C.c;
 $("#ft").innerHTML=`<div class="fg"><div><div class="fb">SPIDER_DEV</div><p class="fd">${e(C.i)}</p></div><div><h4>روابط</h4><ul><li><a href="#h">الرئيسية</a></li><li><a href="#projects">الأعمال</a></li><li><a href="#services">الخدمات</a></li><li><a href="#contact">التواصل</a></li></ul></div><div><h4>تواصل</h4><ul><li><a href="${ttk()}" target="_blank" rel="noopener">تيك توك <bdi dir="ltr">@${e(C.t)}</bdi></a></li><li><a href="#contact">${e(C.c)}</a></li><li><button type="button" class="fsh" onclick="shareSite()">🔗 شارك الموقع</button></li></ul></div></div><div class="fbot"><span><bdi dir="ltr">© ${new Date().getFullYear()} SPIDER_DEV</bdi></span><a href="#admin">SPIDER ADMIN</a></div>`;
 if(C.m.on&&k!="admin"&&!adm()){$("#app").innerHTML=`<div class="mt"><h1>🛠 تحت الصيانة</h1><p class="mu">${e(C.m.msg)}</p></div>`;return}
 $("#app").innerHTML=PG[k][1]();
-if(k=="contact"){osd();if(localStorage.l&&db)track()}reveal()}
+if(k=="contact"){osd();if(localStorage.l&&db)track(localStorage.l)}reveal()}
 function countUp(){document.querySelectorAll('.cu').forEach(el=>{const k=el.dataset.k,n=+el.dataset.n,from=SHOWN[k]??0;if(from===n){el.textContent=n;return}const go=()=>{SHOWN[k]=n;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=n;return}const t0=performance.now(),d=1100;(function tick(t){const p=Math.min(1,(t-t0)/d),v=Math.round(from+(n-from)*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(tick)})(t0)};if(!('IntersectionObserver' in window)){go();return}const o=new IntersectionObserver(l=>{if(l[0].isIntersecting){o.disconnect();go()}},{threshold:.4});o.observe(el)})}
 function reveal(){countUp();const x=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){x.forEach(n=>n.classList.add('in'));return}const o=new IntersectionObserver(l=>l.forEach(y=>{if(y.isIntersecting){y.target.classList.add('in');o.unobserve(y.target)}}),{threshold:.08});x.forEach(n=>o.observe(n));setTimeout(()=>x.forEach(n=>n.classList.add('in')),1800)}
 /* ---------- تثبيت التطبيق ---------- */
