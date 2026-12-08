@@ -65,7 +65,7 @@ textarea{min-height:80px}
 .tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .tb button{font:inherit;cursor:pointer;color:#fff;background:#ffffff14;border:1px solid #fff3;border-radius:99px;padding:4px 14px}
 .tb button.on{background:var(--as);border-color:var(--a);color:#fff}
-.t{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:7px 20px;border-radius:99px;z-index:9;max-width:90vw}
+.t{position:fixed;bottom:84px;pointer-events:none;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:7px 20px;border-radius:99px;z-index:9;max-width:90vw}
 footer{border-top:1px solid #ffffff1a;margin-top:40px;padding:0;color:#cfc9dc;font-size:14px}
 .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:26px;padding:36px 0 20px;text-align:start}
 .fg h4{margin:0 0 10px;font-size:13px;font-weight:800;color:#fff;letter-spacing:.4px}
@@ -215,8 +215,15 @@ input,select,textarea{max-width:100%;min-width:0}
 .lb .cl{position:absolute;top:12px;inset-inline-end:12px;background:#ffffff1f;border:1px solid #fff3;color:#fff;font:inherit;font-size:18px;line-height:1;padding:8px 12px;border-radius:12px;cursor:pointer}
 .lb .nv{display:flex;gap:14px;align-items:center}
 .ga figure.z,.cv.z{cursor:zoom-in}
+:root{--nh:52px}
+#ol{padding-bottom:18px}
+body.hasIns{padding-bottom:158px}
+@media (max-width:640px){body[data-k=admin] #ol{padding-bottom:44px}}
+.qk{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.qk .tg{background:#ffffff10;color:#d8d3e6}
+.lb .dl{background:#ffffff1f;border:1px solid #fff3;color:#fff;font:inherit;font-size:14px;padding:7px 14px;border-radius:12px;cursor:pointer;text-decoration:none}
 /* شريط حالة الطلبات الثابت في الأدمن */
-.ost{position:sticky;top:50px;z-index:3;display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:8px 12px;margin:0 0 12px;border-radius:12px;border:1px solid #ffffff26;background:color-mix(in srgb,var(--bg) 90%,#000);backdrop-filter:blur(8px);font-size:13px;color:#cfc9dc}
+.ost{position:sticky;top:var(--nh,52px);z-index:3;display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:8px 12px;margin:0 0 12px;border-radius:12px;border:1px solid #ffffff26;background:color-mix(in srgb,var(--bg) 90%,#000);backdrop-filter:blur(8px);font-size:13px;color:#cfc9dc}
 .ost b{color:var(--a);font-variant-numeric:tabular-nums}
 .ost .wn b{color:#ffb02e}
 .ost .dl b{color:#ff6b6b}
@@ -258,12 +265,12 @@ let oq="",ofs="",odt="";
 function plur(n,one,two,few,many){n=Math.abs(n);return n===1?one:n===2?two:(n>=3&&n<=10?n+" "+few:n+" "+many)}
 function ago(t){const m=Math.max(1,Math.round((Date.now()-(+t||0))/6e4));return m<60?"قبل "+plur(m,"دقيقة","دقيقتين","دقائق","دقيقة"):m<1440?"قبل "+plur(Math.round(m/60),"ساعة","ساعتين","ساعات","ساعة"):"قبل "+plur(Math.round(m/1440),"يوم","يومين","أيام","يوم")}
 const lastT=o=>{const m=o.messages||[];const l=m[m.length-1];return Math.max(+o.created||0,+((l&&l.t)||0))};
-let ow=false;const isWait=o=>{const m=o.messages||[];const l=m[m.length-1];return !!l&&l.f==="u"};const waitH=o=>{const m=o.messages||[];const l=m[m.length-1];return l&&l.f==="u"?Math.max(0,(Date.now()-(+l.t||0))/36e5):-1};const OF=()=>O.filter(o=>(!ow||isWait(o))&&(!ofs||o.st===ofs)&&(!odt||Date.now()-o.created<(odt=="d"?864e5:odt=="w"?6048e5:2592e6))&&(!oq||[o.id,o.name,o.contact].join(" ").toLowerCase().includes(oq.toLowerCase())));
+let ow=false;const isWait=o=>{const m=o.messages||[];const l=m[m.length-1];return !!l&&l.f==="u"};const waitH=o=>{const m=o.messages||[];const l=m[m.length-1];return l&&l.f==="u"?Math.max(0,(Date.now()-(+l.t||0))/36e5):-1};const OF=()=>O.filter(o=>(!ow||isWait(o))&&(!ofs||o.st===ofs)&&(!odt||Date.now()-o.created<(odt=="d"?864e5:odt=="w"?6048e5:2592e6))&&(!oq||[o.id,o.name,o.contact,(o.messages||[]).map(m=>m.x||"").join(" ")].join(" ").toLowerCase().includes(oq.toLowerCase())));
 const prev=o=>{const m=o.messages||[];const l=m[m.length-1];return l?"آخر رسالة: "+String(l.x||"").slice(0,140):"لا توجد رسائل بعد"};
 function togC(b){const c=b.closest(".bx"),x=c&&c.querySelector(".ocol");if(!x)return;x.hidden=!x.hidden;const p=c.querySelector(".prev");if(p)p.hidden=!x.hidden;b.textContent=x.hidden?"فتح":"طي"}
-const olist=()=>OF().map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b>${isWait(o)?(waitH(o)>48?'<span class="tg dl">متأخر</span>':'<span class="tg wp">بانتظار ردك</span>'):""}${(o.messages||[]).length?'<span class="tg">'+plur(o.messages.length,"رسالة واحدة","رسالتان","رسائل","رسالة")+'</span>':""}<span class="mu">${f(o.created)}</span><span class="tg">آخر نشاط ${ago(lastT(o))}</span></div><div class="r" style="justify-content:space-between"><p class="mu" style="margin:0">${e(o.service)} — ${e(o.contact)}</p><button type="button" class="b g s" data-c="${e(o.contact)}" onclick="cpC(this.dataset.c)">نسخ التواصل</button><button type="button" class="b g s tgb" onclick="togC(this)">طي</button></div><div class="ocol">${th(o)}${ta("r"+o.id,"الرد")}
+const olist=()=>OF().map(o=>`<div class="bx"><div class="r" style="justify-content:space-between"><b>${e(o.id)} • ${e(o.name)}</b>${isWait(o)?(waitH(o)>48?'<span class="tg dl">متأخر</span>':'<span class="tg wp">بانتظار ردك</span>'):""}${(o.messages||[]).length?'<span class="tg">'+plur(o.messages.length,"رسالة واحدة","رسالتان","رسائل","رسالة")+'</span>':""}<span class="mu">${f(o.created)}</span><span class="tg">آخر نشاط ${ago(lastT(o))}</span></div><div class="r" style="justify-content:space-between"><p class="mu" style="margin:0">${e(o.service)} — ${e(o.contact)}</p><button type="button" class="b g s" data-c="${e(o.contact)}" onclick="cpC(this.dataset.c)">نسخ التواصل</button><button type="button" class="b g s" data-id="${e(o.id)}" onclick="cpSum(this.dataset.id)">نسخ الملخص</button><button type="button" class="b g s tgb" onclick="togC(this)">طي</button></div><div class="ocol">${th(o)}${ta("r"+o.id,"الرد")}
 <div class="r" style="margin-top:8px"><button class="b s" data-id="${e(o.id)}" onclick="rep(this.dataset.id)">إرسال الرد</button><select style="width:auto" data-id="${e(o.id)}" onchange="setSt(this.dataset.id,this.value)">${ST.map(s=>`<option ${s==o.st?"selected":""}>${s}</option>`).join("")}</select><button class="b g s" data-id="${e(o.id)}" onclick="delO(this.dataset.id)">حذف</button></div></div><p class="mu prev" hidden style="margin:6px 0 0">${e(prev(o))}</p></div>`).join("")||'<p class="mu">لا توجد طلبات مطابقة.</p>';
-const ofb=()=>`<div class="ofb"><input id="oqi" placeholder="بحث بالاسم أو رقم الطلب أو التواصل" value="${e(oq)}" oninput="oq=this.value;ofr()"><select id="ofs" onchange="ofs=this.value;ofr()"><option value="">كل الحالات</option>${ST.map(s=>`<option ${s==ofs?"selected":""}>${s}</option>`).join("")}</select><select id="odt" onchange="odt=this.value;ofr()"><option value="">كل التواريخ</option><option value="d" ${odt=="d"?"selected":""}>آخر 24 ساعة</option><option value="w" ${odt=="w"?"selected":""}>آخر أسبوع</option><option value="m" ${odt=="m"?"selected":""}>آخر 30 يوم</option></select><button type="button" class="b${ow?"":" g"} s" onclick="ow=!ow;ofr();this.className='b s'+(ow?'':' g');this.textContent=(ow?'✔ ':'')+'بانتظار ردك ('+O.filter(isWait).length+')'">${ow?"✔ ":""}بانتظار ردك (${O.filter(isWait).length})</button><button type="button" class="b g s" onclick="togAll()">طي الكل</button><button class="b g s" onclick="csv()">تصدير CSV</button></div>`;
+const ofb=()=>`<div class="ofb"><input id="oqi" placeholder="بحث بالاسم أو الرقم أو التواصل أو نص الرسائل" value="${e(oq)}" oninput="oq=this.value;ofr()"><select id="ofs" onchange="ofs=this.value;ofr()"><option value="">كل الحالات</option>${ST.map(s=>`<option ${s==ofs?"selected":""}>${s}</option>`).join("")}</select><select id="odt" onchange="odt=this.value;ofr()"><option value="">كل التواريخ</option><option value="d" ${odt=="d"?"selected":""}>آخر 24 ساعة</option><option value="w" ${odt=="w"?"selected":""}>آخر أسبوع</option><option value="m" ${odt=="m"?"selected":""}>آخر 30 يوم</option></select><button type="button" class="b${ow?"":" g"} s" onclick="ow=!ow;ofr();this.className='b s'+(ow?'':' g');this.textContent=(ow?'✔ ':'')+'بانتظار ردك ('+O.filter(isWait).length+')'">${ow?"✔ ":""}بانتظار ردك (${O.filter(isWait).length})</button><button type="button" class="b g s" onclick="togAll()">طي الكل</button><button class="b g s" onclick="csv()">تصدير CSV</button></div>`;
 const ofr=()=>{const el=$("#ol");if(el)el.innerHTML=olist();const s=$("#ostrip");if(s)s.outerHTML=strip()};
 function csv(){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',l=OF();if(!l.length)return T("لا توجد طلبات للتصدير");
 const rows=[["الرقم","الاسم","التواصل","الخدمة","الحالة","التاريخ","الرسالة الأولى"].map(q).join(",")].concat(l.map(o=>[o.id,o.name,o.contact,o.service,o.st,new Date(o.created).toISOString(),((o.messages||[])[0]||{}).x].map(q).join(",")));
@@ -286,11 +293,14 @@ function copyLink(){const u=location.origin+location.pathname;const i=document.c
 function shareSite(){const u=location.origin+location.pathname;if(navigator.share){navigator.share({title:"SPIDER_DEV",text:"SPIDER_DEV — "+C.w,url:u}).catch(e=>{if(!e||e.name!=="AbortError")copyLink()});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(()=>T("تم نسخ رابط الموقع")).catch(()=>copyLink());return}copyLink()}
 function htrack(){const el=$("#htc"),v=((el&&el.value)||"").trim().toUpperCase();if(!v)return T("اكتب رقم الطلب");localStorage.l=v;if(location.hash==="#contact")route();else location.hash="#contact"}
 /* عارض الصور */
+const qkChips=()=>{const c=[];if(C.s.length)c.push(plur(C.s.length,"خدمة واحدة","خدمتان","خدمات","خدمة"));if(P.length)c.push(plur(P.length,"مشروع واحد","مشروعان","مشاريع","مشروع"));if(FR().on&&FR().t)c.push("مجاني دلوقتي");return c.length?`<div class="qk">${c.map(x=>`<span class="tg">${e(x)}</span>`).join("")}</div>`:""};
+function cpSum(id){const o=O.find(x=>x.id===id);if(!o)return;const t=["الطلب: "+o.id,"الاسم: "+o.name,"التواصل: "+o.contact,"الخدمة: "+o.service,"الحالة: "+o.st,"عدد الرسائل: "+((o.messages||[]).length),"التاريخ: "+f(o.created)].join("\n");
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>T("تم نسخ ملخص الطلب"),()=>T("تعذّر النسخ"));return}T("تعذّر النسخ")}
 let LBL=[],LBI=0;
-function lbShow(){const o=document.getElementById("lb");if(!o)return;const it=LBL[LBI]||{};const im=o.querySelector("img");im.src=it.src||"";im.alt=it.cap||"";o.querySelector(".cap").textContent=it.cap||"";o.querySelector(".cnt").textContent=LBL.length>1?(LBI+1)+" / "+LBL.length:""}
+function lbShow(){const o=document.getElementById("lb");if(!o)return;const it=LBL[LBI]||{};const im=o.querySelector("img");im.src=it.src||"";im.alt=it.cap||"";o.querySelector(".cap").textContent=it.cap||"";o.querySelector(".cnt").textContent=LBL.length>1?(LBI+1)+" / "+LBL.length:"";const dl=o.querySelector("#lbdl");if(dl)dl.href=it.src||""}
 function lbOpen(list,i){LBL=Array.isArray(list)?list:[];if(!LBL.length)return;LBI=Math.max(0,Math.min(i||0,LBL.length-1));
 let o=document.getElementById("lb");
-if(!o){o=document.createElement("div");o.id="lb";o.className="lb";o.innerHTML='<button type="button" class="cl" onclick="lbClose()" aria-label="إغلاق">✕</button><img src="" alt=""><div class="cap"></div><div class="nv"><button type="button" class="b g s" onclick="lbGo(-1)" aria-label="السابق">‹</button><span class="cnt"></span><button type="button" class="b g s" onclick="lbGo(1)" aria-label="التالي">›</button></div>';o.addEventListener("click",function(ev){if(ev.target===o)lbClose()});document.body.appendChild(o);document.documentElement.style.overflow="hidden"}
+if(!o){o=document.createElement("div");o.id="lb";o.className="lb";o.innerHTML='<button type="button" class="cl" onclick="lbClose()" aria-label="إغلاق">✕</button><img src="" alt=""><div class="cap"></div><div class="nv"><button type="button" class="b g s" onclick="lbGo(-1)" aria-label="السابق">‹</button><span class="cnt"></span><button type="button" class="b g s" onclick="lbGo(1)" aria-label="التالي">›</button><a class="dl" id="lbdl" href="" download="spider-dev-image.jpg">تحميل الصورة</a></div>';o.addEventListener("click",function(ev){if(ev.target===o)lbClose()});document.body.appendChild(o);document.documentElement.style.overflow="hidden"}
 lbShow()}
 function lbGo(d){if(LBL.length<2)return;LBI=(LBI+d+LBL.length)%LBL.length;lbShow()}
 function lbClose(){const o=document.getElementById("lb");if(o)o.remove();document.documentElement.style.overflow=""}
@@ -313,7 +323,7 @@ const lp=P.length?(()=>{const p=P[P.length-1];return `<section class="rv"><h2>أ
 const gl=G.length?`<div class="ga">${G.map(g=>`<figure class="z" onclick="galOpen(${G.indexOf(g)})"><img loading="lazy" decoding="async" src="${e(g.src)}" alt="${e(g.cap||"عمل من SPIDER_DEV")}">${g.cap?`<figcaption>${e(g.cap)}</figcaption>`:""}</figure>`).join("")}</div>`:`<div class="empty">المعرض قيد التجهيز. الأعمال الجديدة تنزل هنا قريباً.</div>`;
 const cs=[["p",P.length,"مشروع"]];if(OD>0)cs.push(["o",OD,"طلب مكتمل"]);if(V)cs.push(["v",V,"زيارة"]);
 const st=P.length||V?`<section class="rv"><h2>إحصائيات</h2><div class="sc">${cs.map(c=>`<div><b class="cu" data-k="${c[0]}" data-n="${+c[1]||0}">${SHOWN[c[0]]??0}</b>${c[2]}</div>`).join("")}</div></section>`:"";
-return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك <bdi dir="ltr">@${e(C.t)}</bdi></a></div></div>
+return `<div class="hero"><span class="bdg">Roblox Developer</span><h1>🕷 ${e(C.w)}</h1><p>${e(C.i)}</p><div class="cta"><a class="b" href="#contact">${e(C.c)}</a><a class="b g" href="#projects">الأعمال</a><a class="b g" href="${ttk()}" target="_blank" rel="noopener">تيك توك <bdi dir="ltr">@${e(C.t)}</bdi></a></div>${qkChips()}</div>
 ${ap}
 ${freeBar()}
 ${trackBar()}
@@ -443,11 +453,11 @@ addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(r=>{
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
 let ev=null;
-const hide=()=>{const n=document.getElementById("ins");n&&n.remove()};
+const hide=()=>{const n=document.getElementById("ins");n&&n.remove();document.body.classList.remove("hasIns")};
 const show=ios=>{if(document.getElementById("ins")||standalone()||localStorage.pwa_x||location.hash=="#admin")return;
 const d=document.createElement("div");d.className="ins";d.id="ins";d.setAttribute("role","dialog");
 d.innerHTML='<img src="8-apple-touch-icon.png" alt="">'+(ios?'<div><b>ثبّت الموقع</b>اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".</div>':'<div><b>ثبّت الموقع</b>افتحه مثل أي تطبيق من شاشتك.</div><button class="b" id="insb">تثبيت</button>')+'<button class="x" id="insx" aria-label="إغلاق">×</button>';
-document.body.append(d);
+document.body.append(d);document.body.classList.add("hasIns");
 document.getElementById("insx").onclick=()=>{localStorage.pwa_x=1;hide()};
 const b=document.getElementById("insb");if(b)b.onclick=()=>{if(!ev)return;ev.prompt();ev.userChoice.finally(()=>{ev=null;hide()})}};
 addEventListener("beforeinstallprompt",x=>{x.preventDefault();ev=x;setTimeout(()=>show(false),4000)});
@@ -463,7 +473,8 @@ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return T("🕷 اكتش
 T("🕷 اكتشفت السر!");
 for(let i=0;i<16;i++){const s=document.createElement("span");s.className="rain";s.textContent="🕷";s.style.left=Math.random()*94+"%";s.style.fontSize=(18+Math.random()*22)+"px";s.style.animationDelay=(Math.random()*.9)+"s";document.body.append(s);setTimeout(()=>s.remove(),3600)}})
 })();
-addEventListener("hashchange",()=>{window.scrollTo(0,0);route();const a=document.getElementById("app");a.classList.remove("pg");void a.offsetWidth;a.classList.add("pg")});
+addEventListener("hashchange",()=>{window.scrollTo(0,0);route();const a=document.getElementById("app");a.classList.remove("pg");void a.offsetWidth;a.classList.add("pg");setNH()});
+const setNH=()=>{const n=document.querySelector("nav");if(n)document.documentElement.style.setProperty("--nh",n.offsetHeight+"px")};addEventListener("resize",setNH);addEventListener("load",setNH);setTimeout(setNH,500);
 (function(){const b=document.createElement("div");b.id="pb";document.body.append(b);let q=0;
 const u=()=>{q=0;const h=document.documentElement.scrollHeight-innerHeight;b.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")"};
 addEventListener("scroll",()=>{q||(q=requestAnimationFrame(u))},{passive:true});addEventListener("resize",u)})();
