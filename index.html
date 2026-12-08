@@ -428,10 +428,10 @@ function addA(){const x=$("#an").value.trim();if(!x)return;C.n.push({x,t:Date.no
 /* ---------- التوجيه ---------- */
 const PG={h:["الرئيسية",home],projects:["الأعمال",projects],services:["الخدمات",services],contact:["التواصل",contact],admin:["الأدمن",admin]};
 let fabObs=null;
-function wireFab(){const t=document.querySelector("#app .tk"),f=document.getElementById("fab");if(!t||!f||!("IntersectionObserver" in window))return;
-if(fabObs)fabObs.disconnect();
-fabObs=new IntersectionObserver(es=>{es.forEach(en=>f.classList.toggle("off",en.isIntersecting))},{threshold:.12});
-fabObs.observe(t);f.classList.remove("off")}
+function wireFab(){const els=[...document.querySelectorAll("#app .tk,#app .free,#app .band")],f=document.getElementById("fab");if(!els.length||!f||!("IntersectionObserver" in window))return;
+if(fabObs)fabObs.disconnect();const on=new Set();
+fabObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)on.add(en.target);else on.delete(en.target)});f.classList.toggle("off",on.size>0)},{threshold:.05});
+els.forEach(el=>fabObs.observe(el));f.classList.remove("off")}
 function route(){
 let k=location.hash.slice(1)||"h";if(!PG[k])k="h";
 const r=document.documentElement.style;r.setProperty("--a",C.a);r.setProperty("--bg",C.b);
